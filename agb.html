@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="AGB und Hausordnung der Alten Hettner Fabrik.">
+    <title>AGB und Hausordnung | Alte Hettner Fabrik</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,400&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        body.legal-body {
+            font-size: 18px;
+            background: linear-gradient(180deg, rgba(229, 215, 196, 0.88) 0%, rgba(255, 255, 255, 1) 18%, rgba(248, 248, 248, 1) 100%);
+            color: var(--color-text-dark);
+        }
+
+        .legal-shell {
+            max-width: 1180px;
+            margin: 0 auto;
+            padding: 48px 24px 72px;
+        }
+
+        .legal-back-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 24px;
+            font-family: var(--font-sans);
+            font-size: 0.85rem;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            color: var(--color-kombu-green);
+        }
+
+        .legal-back-link:hover {
+            color: var(--color-cafe-noir);
+        }
+
+        .legal-hero,
+        .legal-card {
+            background: rgba(255, 255, 255, 0.88);
+            border: 1px solid rgba(76, 61, 25, 0.12);
+            border-radius: 24px;
+            box-shadow: 0 18px 55px rgba(76, 61, 25, 0.08);
+            backdrop-filter: blur(12px);
+        }
+
+        .legal-hero {
+            padding: 42px;
+            margin-bottom: 28px;
+        }
+
+        .legal-eyebrow {
+            margin-bottom: 10px;
+            font-family: var(--font-sans);
+            font-size: 0.85rem;
+            letter-spacing: 0.18em;
+            text-transform: uppercase;
+            color: var(--color-moss-green);
+        }
+
+        .legal-hero h1 {
+            margin-bottom: 14px;
+            font-size: clamp(2.8rem, 4.5vw, 4.4rem);
+            line-height: 1;
+            color: var(--color-cafe-noir);
+        }
+
+        .legal-lead {
+            max-width: 760px;
+            margin-bottom: 0;
+            font-size: 1.1rem;
+            line-height: 1.75;
+        }
+
+        .legal-summary {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 20px;
+            margin-top: 28px;
+        }
+
+        .legal-summary-item {
+            padding: 20px 22px;
+            border-radius: 18px;
+            background: rgba(207, 187, 153, 0.18);
+            border: 1px solid rgba(136, 144, 99, 0.2);
+        }
+
+        .legal-summary-item h2 {
+            margin-bottom: 10px;
+            font-family: var(--font-sans);
+            font-size: 0.9rem;
+            font-weight: 600;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            color: var(--color-kombu-green);
+        }
+
+        .legal-summary-item p:last-child,
+        .legal-note p:last-child,
+        .legal-section p:last-child {
+            margin-bottom: 0;
+        }
+
+        .legal-note {
+            padding: 24px 26px;
+            margin-bottom: 28px;
+        }
+
+        .legal-note h2 {
+            font-size: 2rem;
+            color: var(--color-cafe-noir);
+        }
+
+        .legal-grid {
+            display: grid;
+            grid-template-columns: minmax(240px, 300px) minmax(0, 1fr);
+            gap: 28px;
+            align-items: start;
+        }
+
+        .legal-toc {
+            position: sticky;
+            top: 24px;
+            padding: 26px 24px;
+        }
+
+        .legal-toc h2 {
+            margin-bottom: 14px;
+            font-size: 2rem;
+            color: var(--color-cafe-noir);
+        }
+
+        .legal-toc ul {
+            display: grid;
+            gap: 10px;
+        }
+
+        .legal-toc a {
+            display: block;
+            padding: 10px 12px;
+            border-radius: 12px;
+            font-family: var(--font-sans);
+            font-size: 0.9rem;
+            line-height: 1.4;
+            color: var(--color-kombu-green);
+            background: rgba(229, 215, 196, 0.34);
+        }
+
+        .legal-toc a:hover {
+            color: var(--color-white);
+            background: var(--color-kombu-green);
+        }
+
+        .legal-content {
+            padding: 32px;
+        }
+
+        .legal-section + .legal-section {
+            margin-top: 36px;
+            padding-top: 32px;
+            border-top: 1px solid rgba(76, 61, 25, 0.12);
+        }
+
+        .legal-section h2 {
+            margin-bottom: 12px;
+            font-size: clamp(2rem, 3.2vw, 2.75rem);
+            color: var(--color-cafe-noir);
+        }
+
+        .legal-section h3 {
+            margin-top: 18px;
+            margin-bottom: 10px;
+            font-family: var(--font-sans);
+            font-size: 1rem;
+            font-weight: 600;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            color: var(--color-kombu-green);
+        }
+
+        .legal-section p {
+            font-size: 1rem;
+            line-height: 1.8;
+        }
+
+        .legal-list {
+            padding-left: 24px;
+            margin: 12px 0 16px;
+            list-style: disc;
+        }
+
+        .legal-list li {
+            margin-bottom: 10px;
+            line-height: 1.75;
+        }
+
+        .legal-sublist {
+            margin-top: 12px;
+        }
+
+        .legal-footnote {
+            margin-top: 40px;
+            padding-top: 18px;
+            border-top: 1px solid rgba(76, 61, 25, 0.12);
+            font-size: 0.92rem;
+            color: rgba(26, 26, 26, 0.8);
+        }
+
+        .legal-footer {
+            margin-top: 40px;
+            text-align: center;
+            font-family: var(--font-sans);
+            font-size: 0.88rem;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            color: var(--color-kombu-green);
+        }
+
+        @media (max-width: 992px) {
+            .legal-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .legal-toc {
+                position: static;
+            }
+        }
+
+        @media (max-width: 768px) {
+            body.legal-body {
+                font-size: 17px;
+            }
+
+            .legal-shell {
+                padding: 28px 18px 56px;
+            }
+
+            .legal-hero,
+            .legal-note,
+            .legal-content,
+            .legal-toc {
+                padding: 24px 20px;
+            }
+
+            .legal-summary {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body class="legal-body">
+    <main class="legal-shell">
+        <a class="legal-back-link" href="index.html">← Zurück zur Startseite</a>
+
+        <section class="legal-hero">
+            <p class="legal-eyebrow">Rechtliches</p>
+            <h1>AGB und Hausordnung</h1>
+            <p class="legal-lead">
+                Allgemeine Geschäftsbedingungen (AGBs) für die Anmietung von Veranstaltungsräumen und die
+                Durchführung von Feierlichkeiten in der Alten Hettnerfabrik, an der B51, 53902 Bad Münstereifel.
+                Die dazugehörige Hausordnung ist Bestandteil dieses Dokuments und am Ende des Textes aufgeführt.
+            </p>
+
+            <div class="legal-summary">
+                <section class="legal-summary-item" aria-labelledby="vermieter-info">
+                    <h2 id="vermieter-info">Vermieter</h2>
+                    <p>Vermieter im Sinne dieser AGB ist (nachfolgend „Vermieter“ genannt):</p>
+                    <p>„Events by Vanessa“, vertreten durch Vanessa Düster, Alte Landstraße 23, 53902 Bad Münstereifel</p>
+                    <p>oder gleichwertig</p>
+                    <p>„Burggraf Garten und Stein“, vertreten durch Sebastian Burggraf</p>
+                </section>
+
+                <section class="legal-summary-item" aria-labelledby="mieter-info">
+                    <h2 id="mieter-info">Mieter / Veranstalter</h2>
+                    <p>Mieter/Veranstalter im Sinne dieser AGB ist (nachfolgend „Mieter“ oder „Veranstalter“ genannt):</p>
+                    <p>der durch Veranstaltungsvertrag, Auftragsbestätigung, Bestellung oder Rechnungsstellung spezifizierte Vertragspartner</p>
+                    <p>oder gleichwertig</p>
+                    <p>eine Person oder Personen, die ohne Vertragsunterlagen und/oder monetären Ausgleich ein zweckbestimmtes, ausdrückliches Zugangs- und Veranstaltungsrecht vom Vermieter erhalten haben.</p>
+                </section>
+            </div>
+        </section>
+
+        <section class="legal-card legal-note" aria-labelledby="grundsaetzliche-regelung">
+            <h2 id="grundsaetzliche-regelung">Grundsätzliche Regelung für Anmietverhältnisse</h2>
+            <p>Weisungsbefugt ist der Vermieter oder durch diesen ausdrücklich beauftragte Personen. Vermieterkontakt für alle schriftlich erforderlichen Meldungen/Absprachen: <a href="mailto:vanessa@events-altehettnerfabrik.de">vanessa@events-altehettnerfabrik.de</a>.</p>
+            <p>Wenn hier der Kürze halber von Mieter/Veranstalter gesprochen wird, dann sind damit selbstverständlich auch Mieterin/Veranstalterin gemeint.</p>
+            <p>Der Mieter/Veranstalter ist in allen Fällen alleiniger verantwortlicher Ansprechpartner im Falle von notwendigen Klärungen vor, nach und während der Unterkunft/Veranstaltung für den Vermieter und gegebenenfalls auch für Anforderungen aus dem öffentlichen Bereich (Ordnungsamt, Polizei, Notarzt usw.). Der Mieter/Veranstalter ist weiterhin verantwortlich für die Einhaltung von gegebenenfalls aushängenden Sicherheitsvorschriften, für die Gefährdungsvermeidung, für die Einhaltung der rechtlichen Ruhegebote sowie für den übergebenen Schlüssel und damit für den Zugang zu den übergebenen Räumlichkeiten. Andere Gäste sind dieser Sonderstellung des Mieters/Veranstalters im Sinne dieser Aussage untergeordnet.</p>
+        </section>
+
+        <div class="legal-grid">
+            <nav class="legal-card legal-toc" aria-labelledby="inhalt">
+                <h2 id="inhalt">Inhalt</h2>
+                <ul>
+                    <li><a href="#vertragsverhaeltnis">Vertragsverhältnis</a></li>
+                    <li><a href="#pflichten">Pflichten des Mieters / Veranstalters</a></li>
+                    <li><a href="#haftung">Haftung</a></li>
+                    <li><a href="#stornierung">Kündigung / Stornierung</a></li>
+                    <li><a href="#reinigung">Reinigungsgebühr / Müllbeseitigung</a></li>
+                    <li><a href="#widerruf">Widerrufsbelehrung</a></li>
+                    <li><a href="#eingriffsrechte">Eingriffsrechte des Vermieters</a></li>
+                    <li><a href="#hausordnung">Hausordnung</a></li>
+                    <li><a href="#salvatorische-klausel">Salvatorische Klausel</a></li>
+                    <li><a href="#haftung-fuer-inhalte">Haftung für Inhalte</a></li>
+                    <li><a href="#haftung-fuer-links">Haftung für Links</a></li>
+                    <li><a href="#urheberrecht">Urheberrecht</a></li>
+                </ul>
+            </nav>
+
+            <article class="legal-card legal-content">
+                <section id="vertragsverhaeltnis" class="legal-section">
+                    <h2>Vertragsverhältnis</h2>
+                    <p>Ein Angebot unsererseits (Vermieter) gilt 14 Tage nach Zustellung an den Mieter. Nach Ablauf der 14 Tage sind wir nicht mehr an das Angebot gebunden.</p>
+                    <p>Das Nutzungsverhältnis versteht sich in der Regel, wenn nicht vertraglich anders festgehalten, folgendermaßen:</p>
+                    <ul class="legal-list">
+                        <li>Freitag 15:00 Uhr bis Samstag 10:00 Uhr</li>
+                        <li>Samstag 13:00 Uhr bis Sonntag 10:00 Uhr</li>
+                        <li>Tagsüber an Wochentagen 10:00 Uhr bis 20:00 Uhr</li>
+                    </ul>
+                    <p>Das Vertragsverhältnis kommt mit der Auftragsbestätigung, der Bestellung oder ohne diese durch die Rechnungsstellung für eine geplante Veranstaltung zustande, sofern die Schlüsselübergabe nach der Auftragsbestätigung/Rechnungsstellung erfolgt. Spätestens kommt das Vertragsverhältnis aber mit der Schlüsselübergabe zustande.</p>
+                    <p>Der Vertrag kommt zwischen dem Vermieter und dem Mieter/Veranstalter (Rechnungsanschrift) zustande.</p>
+                    <p>Die Untervermietung oder sonstige Überlassung der Räume und Flächen vom Mieter/Veranstalter an Dritte bedürfen der vorherigen schriftlichen Zustimmung des Vermieters. Sie sind ohne diese Bestätigung nicht gestattet.</p>
+                    <p>Sofern bei der vom Mieter/Veranstalter beabsichtigten Veranstaltung besondere Gefahren eintreten können oder das Risiko hoher Schäden bestehen kann, muss dies dem Vermieter spätestens bei Vertragsabschluss mitgeteilt werden. Diese Pflicht zur Mitteilung gilt auch, wenn die Leistungserbringung und/oder die Veranstaltung des Mieters/Veranstalters aufgrund ihres Inhaltes oder Charakters (z. B. politisch, religiös, öffentlichkeitswirksam etc.) geeignet ist, öffentliches Interesse hervorzurufen oder die Belange unseres Hauses zu beeinträchtigen oder zu gefährden.</p>
+                    <p>Eine Veranstaltungsbuchung gilt für den Mieter als verbindlich angenommen, wenn er die Auftragsbestätigung unterschrieben hat und diese unterschriebene Version beim Vermieter eingegangen ist.</p>
+                    <p>Eine Veranstaltungsbuchung gilt für den Vermieter bis zur vollständigen Bezahlung der Abschlagsrechnung als Reservierung, von der der Vermieter ohne Begründung und zu jedem Zeitpunkt bis zur Rechnungsbegleichung (Geldeingang Vermieterkonto) zurücktreten kann. Erst mit der vollständigen Zahlung des Rechnungsbetrags durch den Mieter/Veranstalter wird für den Vermieter aus der Reservierung eine verbindliche Veranstaltungsbuchung.</p>
+                </section>
+
+                <section id="pflichten" class="legal-section">
+                    <h2>Pflichten des Mieters / Veranstalters</h2>
+                    <h3>Besondere Gefahrenabwendung</h3>
+                    <p>Das Entzünden von offenem Feuer, Dekorationen mit Tischfeuerwerken, Feuerwerken, Wunderkerzen und anderen brennbaren Gegenständen ist ausdrücklich nicht gestattet.</p>
+                    <p>Wenn Mieter oder Veranstalter Räume selber für ihre Feier/Veranstaltung ausstatten (z. B. schmücken), dann dürfen nur schwer entflammbare Gegenstände/Materialien verwendet werden und diese müssen sicher eingebracht/angebracht werden. Darauf hat der Mieter/Veranstalter ausdrücklich zu achten und er hat die Verantwortung und Haftung dafür zu übernehmen (Feuer, Unfälle, Verletzungen). Der Vermieter übernimmt ausdrücklich nur die Haftung für vermietete Räume/Gegenstände, die zum Vermietgegenstand gehören.</p>
+                    <p>Feuerwerke im Freien (Parkplatz/um das Haus herum) können gegebenenfalls bei Vorlage einer behördlichen Genehmigung vom Vermieter erlaubt werden. Bei einer Erlaubnis trägt der Mieter/Veranstalter das volle Risiko der Durchführung des Feuerwerks. Dies gilt für Personen- sowie für Sachschäden im und um das Haus herum (auch außerhalb des Grundstücks des Vermieters, sofern dies vom Feuerwerk beeinträchtigt oder beschädigt wird). Der Mieter/Veranstalter hat dafür Sorge zu tragen, dass alle Rückstände auf dem Gelände des Vermieters und auch außerhalb des Geländes beseitigt werden. Für Folgen einer Nichtbeachtung der Rückstandsfreiheit haftet er vollständig.</p>
+                    <p>Der Mieter/Veranstalter versichert, dass er/sie nicht im Auftrag eines anderen Veranstalters handelt.</p>
+                    <p>Der Mieter/Veranstalter hat für einen ordnungsgemäßen Ablauf der Veranstaltung Sorge zu tragen. Der Mieter/Veranstalter trägt das gesamte Risiko der Veranstaltung einschließlich der Vor- und Nachbereitung. Er/sie ist für die Sicherheit der Veranstaltung und die Einhaltung aller einschlägigen Vorschriften und behördlichen Auflagen verantwortlich. Der Mieter/Veranstalter haftet in diesem Sinne gegenüber dem Vermieter für alle seine Gäste/Besucher vollständig mit.</p>
+                    <p>Der Mieter/Veranstalter beachtet die gesetzlichen Bestimmungen zum Jugendschutz und übernimmt die Haftung für deren Einhaltung. Sofern für die vereinbarte Veranstaltung eine behördliche Genehmigung erforderlich ist, hat der Mieter/Veranstalter diese den Vermietern auf Verlangen rechtzeitig vor Veranstaltungsbeginn nachzuweisen.</p>
+                    <p>Die Anmeldung und Gebührenzahlung bei der GEMA (Gesellschaft für musikalische Aufführungs- und mechanische Vervielfältigungsrechte) ist Angelegenheit des Mieters/Veranstalters. Auf Verlangen der Vermieter hat der Mieter/Veranstalter den Nachweis der Entrichtung der GEMA-Gebühren zu erbringen.</p>
+                    <p>Der Mieter/Veranstalter hat dafür Sorge zu tragen, dass die für die angemieteten Räume zugelassene gleichzeitige Personenzahl von 200 Personen nicht überschritten wird. Bei Überschreitung haftet der Mieter für alle daraus entstehenden Schäden.</p>
+                    <p>Der Mieter/Veranstalter verpflichtet sich zu einer Abnahme der Räume und der Ausstattung nach der Veranstaltung mit dem Vermieter oder einer vom Vermieter autorisierten Person. Diese Abnahme muss zeitnah und persönlich erfolgen und ist durch eine Terminvereinbarung zwischen Mieter/Veranstalter und dem Vermieter abzustimmen und durchzuführen.</p>
+                    <p>Der Mieter/Veranstalter ist verpflichtet, eine gegebenenfalls vereinbarte Kaution spätestens vor Veranstaltungsbeginn beim Vermieter zu hinterlegen. Diese ist gleichzeitig mit der Raummiete, spätestens aber mit der Schlüsselübergabe fällig und wird bei mängelfreier Rückgabe innerhalb von 5 Werktagen zurückerstattet.</p>
+                </section>
+
+                <section id="haftung" class="legal-section">
+                    <h2>Haftung</h2>
+                    <h3>3.1 Haftung des Mieters / Veranstalters</h3>
+                    <p>Der Mieter/Veranstalter haftet für alle Personen- oder Sachschäden, die er/sie oder ihre Mitarbeiter/-innen oder sonstige Vertragspartner/-innen sowie Teilnehmende an der Veranstaltung verursachen.</p>
+                    <p>Insbesondere haftet der Mieter/Veranstalter für Schäden an Einrichtungsgegenständen und technischer Ausstattung der Mieträume, die durch fahrlässigen beziehungsweise unsachgemäßen Umgang entstanden sind.</p>
+                    <p>Der Vermieter behält sich vor, bis 5 Tage nach der Veranstaltung Schäden zu beanstanden, sofern zwischenzeitlich keine andere Veranstaltung in den gleichen Räumen stattgefunden hat.</p>
+                    <p>Wenn Schäden entstanden sind, für die der Mieter/Veranstalter nach dem hier Gesagten haftet, dann werden diese vom Vermieter benannt und bewertet (gegebenenfalls durch Expertise von sachverständigen Personen) und dem Mieter/Veranstalter mit der Schlussrechnung oder bei Bewertungsverzug mit einer manuellen Rechnung nach der Schlussrechnung abgerechnet. Der Mieter/Veranstalter verpflichtet sich, diese Rechnung unter Einhaltung der Zahlungsfrist auszugleichen.</p>
+
+                    <h3>3.2 Haftung des Vermieters</h3>
+                    <p>Der Vermieter stellt dem Mieter/Veranstalter die Mieträume zum vereinbarten Zeitpunkt in ordnungsgemäßem Zustand zur Verfügung. Sollten offensichtliche Mängel vorliegen, so werden diese vom Vermieter unverzüglich nach Kenntnis beseitigt.</p>
+                    <p>Der Vermieter haftet auf Grundlage der gesetzlichen Bestimmungen nur bei Vorsatz und grober Fahrlässigkeit. Der Vermieter haftet nicht für von dem Mieter/Veranstalter eingebrachte Gegenstände (Wertsachen, Garderobe, Geschirr, technische Geräte usw.).</p>
+                    <p>Der Mieter/Veranstalter stellt dem Vermieter gegenüber Dritten von der Haftung für wie oben beschriebene Schäden frei.</p>
+                    <p>Alle Veranstaltungsräume, Nebenräume, Zugänge, Fluchtwege und Außenanlagen sind behördlich genehmigt. Die Alte Hettnerhalle ist eine alte Industriehalle und unterliegt somit einer besonderen Betrachtung. Daraus resultierende besondere Gegebenheiten (Unebenheiten, Durchgangshöhen, Raumhöhen usw.) sind keine relevante Grundlage für Beschwerden oder Haftungen des Vermieters. Dies gilt als vom Mieter/Veranstalter ausdrücklich so akzeptiert.</p>
+                </section>
+
+                <section id="stornierung" class="legal-section">
+                    <h2>Kündigung / Stornierung</h2>
+                    <h3>4.1 Stornierungsbedingungen</h3>
+                    <p>Für den Fall der Kündigung des Vertrags seitens des Mieters/der Mieterin vor Veranstaltungsbeginn hat der Vermieter einen Anspruch auf folgende Vergütung (bezogen auf die Gesamtsumme der vertraglich vereinbarten Vergütung unter Berücksichtigung des Datums des Vertragsabschlusses, also des Datums der Auftragsbestätigung oder, falls keine Auftragsbestätigung vorliegt, des Datums der ersten Rechnung):</p>
+                    <ul class="legal-list">
+                        <li>Stornierung bis 3 Monate vor Veranstaltungsbeginn: 50 % der Vertragssumme werden fällig.</li>
+                        <li>Stornierung bis 7 Tage vor Veranstaltungsbeginn: 80 % der Vertragssumme werden fällig.</li>
+                        <li>Danach (weniger als 7 Tage vor Veranstaltungsbeginn): 90 % der Vertragssumme werden fällig.</li>
+                    </ul>
+                    <p>* Vertragssumme ist immer die Bruttosumme.</p>
+
+                    <h3>4.2 Höhere Gewalt</h3>
+                    <p>Höhere Gewalt, Arbeitskämpfe, Unruhen, behördliche Maßnahmen und sonstige unvorhersehbare, unabwendbare und schwerwiegende Ereignisse befreien die Vertragspartner für die Dauer der Störung und im Umfang ihrer Wirkung von den Leistungspflichten. Dies gilt auch, wenn diese Ereignisse zu einem Zeitpunkt eintreten, in dem sich der betroffene Vertragspartner in Verzug befindet. Die Vertragspartner sind verpflichtet, im Rahmen des Zumutbaren unverzüglich die erforderlichen Informationen zu geben und ihre Verpflichtungen den veränderten Verhältnissen nach Treu und Glauben anzupassen. Das bedeutet auch, dass der Mieter, falls notwendig, die Anzahl der Personen auf das zum Zeitpunkt der Veranstaltung erlaubte Maß entsprechend den behördlichen Auflagen reduziert. Für die Einhaltung der behördlichen Auflagen trägt der Mieter die alleinige Verantwortung.</p>
+
+                    <h3>4.3 Außerordentliche Kündigung</h3>
+                    <p>Der Vermieter ist berechtigt, den Nutzungsvertrag bei Vorliegen eines wichtigen Grundes fristlos zu kündigen. Ein wichtiger Grund liegt insbesondere dann vor, wenn der Mieter/Veranstalter die vertraglichen Verpflichtungen in erheblicher Weise verletzt und/oder wenn eine andere als die vereinbarte Veranstaltung durchgeführt wird oder zu befürchten ist. Diese außerordentliche Kündigung enthebt den Mieter aber nicht von seiner gegebenenfalls noch offenen Zahlungsverpflichtung, die als Stornierung im Rahmen der Stornierungsbedingungen aus dieser AGB behandelt wird.</p>
+                </section>
+
+                <section id="reinigung" class="legal-section">
+                    <h2>Reinigungsgebühr / Müllbeseitigung</h2>
+                    <p>Die Räume sind nach der Anmietung vom Mieter/Veranstalter aufgeräumt und besenrein zurückzugeben. Sie werden dann durch das hauseigene Personal des Vermieters vollständig gereinigt (hierfür berechnen wir intern eine Gebühr von 29,00 €/Std. netto). Je nach Veranstaltungsumfang fällt eine pauschale Reinigungsgebühr zwischen 29,00 € und 290,00 € an. Sie deckt den Normalfall der Endreinigung nach Erfahrung ab und ist mit der Veranstaltungsgebühr abgegolten. Nur in speziellen Fällen (wenn der Vermieter mit den Pauschalansätzen nicht auskommt) entsteht gegebenenfalls ein abzurechnender Mehraufwand, der dem Mieter/Veranstalter nachberechnet wird.</p>
+                    <p>In jedem Falle stellt der Vermieter einen Reinigungszustand auf Basis der gesetzlichen Grundlage sicher.</p>
+                    <p>Die pauschale Reinigungsgebühr wird vor der Veranstaltung an den Vermieter oder einen ermächtigten Vertreter übergeben.</p>
+                    <p>Der Mieter/Veranstalter hat den angefallenen Müll selbst mitzunehmen und zu entsorgen, da der Vermieter diesbezüglich keine Kapazitäten vorhält. Nur nach Abstimmung mit dem Vermieter können gegebenenfalls Kleinstmengen Müll vor Ort gegen einen Aufpreis belassen werden.</p>
+                </section>
+
+                <section id="widerruf" class="legal-section">
+                    <h2>Widerrufsbelehrung</h2>
+                    <p>Sie (Mieter/Veranstalter) haben als Verbraucher das Recht, binnen 14 Tagen ohne Angabe von Gründen diesen Vertrag, sofern er nicht in unseren Geschäftsräumen geschlossen wurde, zu widerrufen. Die Widerrufsfrist beträgt vierzehn Tage ab dem Tag des Vertragsabschlusses (Auftragsbestätigung/Bestellung). Um Ihr Widerrufsrecht auszuüben, müssen Sie uns mittels einer eindeutigen Erklärung (z. B. mit der Post versandter Brief oder E-Mail) über Ihren Entschluss, diesen Vertrag zu widerrufen, informieren. Zur Wahrung der Widerrufsfrist reicht es aus, dass Sie die Mitteilung über die Ausübung des Widerrufsrechts vor Ablauf der Widerrufsfrist absenden.</p>
+                    <p>Der Widerruf ist zu richten an: Events by Vanessa, Alte Landstraße 23, 53902 Bad Münstereifel, <a href="mailto:vanessa@events-altehettnerfabrik.de">vanessa@events-altehettnerfabrik.de</a>.</p>
+
+                    <h3>6.1 Folgen des Widerrufs</h3>
+                    <p>Wenn Sie diesen Vertrag widerrufen, haben wir Ihnen alle Zahlungen, die wir von Ihnen erhalten haben, unverzüglich und spätestens binnen vierzehn Tagen ab dem Tag zurückzuzahlen, an dem die Mitteilung über Ihren Widerruf dieses Vertrags bei uns eingegangen ist. Für diese Rückzahlung verwenden wir die von Ihnen anzugebende Bankverbindung.</p>
+                    <p>In keinem Fall werden Ihnen wegen dieser Rückzahlung Entgelte berechnet.</p>
+                    <p>Haben Sie, ohne bisherigen Verzicht auf das Widerrufsrecht, ausdrücklich verlangt, dass die Dienstleistungen während der Widerrufsfrist beginnen sollen, so haben Sie uns einen angemessenen Betrag zu zahlen, der dem Anteil der bis zu dem Zeitpunkt, zu dem Sie uns von der Ausübung des Widerrufsrechts hinsichtlich dieses Vertrags unterrichten, bereits erbrachten Dienstleistungen im Vergleich zum Gesamtumfang der im Vertrag vorgesehenen Dienstleistungen entspricht. Sie sind zur Zahlung von Wertersatz für die bis zum Widerruf erbrachte Dienstleistung nur verpflichtet, wenn Sie vor Abgabe Ihrer Vertragserklärung auf diese Rechtsfolge hingewiesen wurden und ausdrücklich zugestimmt haben, dass wir vor dem Ende der Widerrufsfrist mit der Ausführung der Gegenleistung beginnen. Besteht eine Verpflichtung zur Zahlung von Wertersatz, kann dies dazu führen, dass Sie die vertraglichen Zahlungsverpflichtungen für den Zeitraum bis zum Widerruf dennoch erfüllen müssen. Verpflichtungen zur Erstattung von Zahlungen müssen innerhalb von 30 Tagen erfüllt werden. Die Frist beginnt für Sie mit der Absendung Ihrer Widerrufserklärung, für uns mit deren Empfang.</p>
+
+                    <h3>6.2 Erlöschen des Widerrufsrechts</h3>
+                    <p>Ihr Widerrufsrecht erlischt bei einem Vertrag zur Erbringung von Dienstleistungen vorzeitig, wenn wir die Dienstleistung vollständig erbracht haben und mit der Ausführung der Dienstleistung erst begonnen haben, nachdem Sie dazu Ihre ausdrückliche Zustimmung gegeben haben und gleichzeitig Ihre Kenntnis davon bestätigt haben, dass Sie Ihr Widerrufsrecht bei vollständiger Vertragserfüllung durch uns verlieren.</p>
+                </section>
+
+                <section id="eingriffsrechte" class="legal-section">
+                    <h2>Fälle für ein einseitiges Eingriffsrecht des Vermieters in einen laufenden Vertrag</h2>
+                    <p>Die folgenden Regelungen betreffen Angebot, Auftragsbestätigung und Rechnungen des laufenden Vertrags.</p>
+
+                    <h3>Preisanpassung</h3>
+                    <p>Der Vermieter ist bei sich schnell ändernden Märkten, die zu kurzfristigen Preiserhöhungen auf der Einkaufsseite führen (z. B. bei Lebensmitteln und Getränken), berechtigt, nachträgliche, vom vertraglich vereinbarten Preis abweichende Preisanpassungen vorzunehmen. Grundlage sind Angebot, Auftragsbestätigung oder daraus vorliegende Rechnungen des gültigen Vertrages. Der Vermieter muss den Mieter (Vertragspartner) bei Eintreten einer solchen Situation informieren und die Anpassung begründen. Der Mieter kann den Mehrbetrag nur dann ablehnen, wenn dieser weit über der Inflationsrate (Statistisches Bundesamt) liegt und nicht nachvollziehbar begründet wurde. In dem Fall wird eine geeignete Schiedsstelle zur Klärung aufgefordert (eine dritte Person, die zu einer fundierten Expertise in der Lage ist). In jedem Fall ist aber der bestehende Vertrag dadurch nicht anzweifelbar und hier gelten alle Zahlungspflichten so, wie sie im Vertrag geregelt sind.</p>
+
+                    <h3>Speisenanpassung</h3>
+                    <p>Bei Lebensmittelknappheit und Lieferengpässen ist der Vermieter berechtigt, die angebotenen Speisen und Getränke anzupassen und/oder Zutaten auszutauschen. Der Vermieter muss den Mieter (Vertragspartner) bei Eintreten einer solchen Situation ab einer relevanten Größenordnung/Änderung informieren und die Anpassung begründen. Relevant sind Abweichungen, die der ursprünglichen Absicht nicht mehr entsprechen. Der Mieter kann die Anpassung nur dann ablehnen, wenn diese vom Niveau und der Geschmacksvorstellung weit neben der ursprünglich verabredeten Vorstellung liegt und nicht nachvollziehbar begründet wurde. Zur störungsfreien Durchführung der geplanten Veranstaltung ist es notwendig und wünschenswert, dass die Mieterpartei tolerant auf eine solche notwendige Situation reagiert. Im Falle eines Konfliktes wird eine geeignete Schiedsstelle zur Klärung aufgefordert (eine dritte Person, die zu einer fundierten Expertise in der Lage ist, z. B. ein ausgebildeter Koch). In jedem Fall ist aber der bestehende Vertrag dadurch nicht anzweifelbar und hier gelten alle Zahlungspflichten so, wie sie im Vertrag geregelt sind.</p>
+
+                    <h3>Anpassung der Personenzahl</h3>
+                    <p>Ein Maßstab für den Vergütungsanspruch des Vermieters ist die vertraglich beauftragte Personenzahl. Eine Erhöhung oder Verminderung der Personenzahl von bis zu 10 % ist spätestens sieben Werktage vor Veranstaltungstermin vom Mieter schriftlich an den Vermieter zu melden. Der Vermieter passt dann die davon betroffenen Auftragspositionen preislich und organisatorisch entsprechend an, sofern die eingeplanten Räumlichkeiten dies zulassen. Im Falle einer nicht möglichen Überbelegung ist eine Erhöhung nur bis zur Grenzzahl für die Belegung des Raumes/der Räume möglich. Der Mieter hat nicht das Recht, die Veranstaltung wegen eines Beschnittes der Personenzahl aus der Erhöhungsmeldung in Frage zu stellen oder sonstige einschränkende, nicht abgestimmte Maßnahmen vorzunehmen oder einzuleiten.</p>
+
+                    <h3>Berechnung des Mehrwertsteuersatzes</h3>
+                    <p>Es wird immer der zum Zeitpunkt der tatsächlichen Durchführung der Veranstaltung gültige Mehrwertsteuersatz für den gesamten Auftrag angesetzt und am Ende abgerechnet. Dies gilt für alle Aufträge, auch wenn der Auftragsabschluss zeitlich in der Vergangenheit gelegen hat.</p>
+                </section>
+
+                <section id="hausordnung" class="legal-section">
+                    <h2>Hausordnung</h2>
+                    <p>Die nachfolgende Hausordnung ist anzuerkennender Bestandteil dieser AGB.</p>
+                    <p><strong>Hausordnung für die alte Hettnerfabrik</strong><br>Stand März 2026.</p>
+                    <p>Unser Haus ist eine historische Industriehalle, in dem vielfältige und interessante Nutzungen stattfinden. Dieses Konzept und ein harmonischer Ablauf sind nur möglich, wenn sich alle Mieter/Veranstalter/Kunden/Gäste/Kursteilnehmer rücksichtsvoll und verantwortungsvoll verhalten.</p>
+                    <p>Der Vermieter achtet sehr darauf, dass das Anwesen gepflegt und in Ordnung gehalten wird und ein sicherer Aufenthalt aller Gäste möglich ist. Bitte haben Sie Verständnis dafür, dass das Betreten des Grundstücks und des Hauses auf eigene Gefahr erfolgt. Unebenheiten der Böden und manchmal ungewöhnliche Materialien liegen in der Natur unseres Anwesens. Die Alte Hettnerfabrik haftet nur für Vorsatz und grobe Fahrlässigkeit. Eine Haftung für Folgeschäden ist ausgeschlossen.</p>
+
+                    <h3>Allgemeines</h3>
+                    <p>Das Gebäude der alten Hettnerfabrik und das zugehörige Außengelände mit Parkplatz sind Privatgrund. Die Hausordnung gilt in allen Räumen und auf dem Gelände der alten Hettnerfabrik. Das Hausrecht gegenüber Veranstaltungsmietern und Dritten wird durch den Vermieter, von dessen beauftragtem Personal oder durch die Eigentümer selber ausgeübt. Den Anordnungen ist unbedingt Folge zu leisten.</p>
+                    <p>Regelungen für den Aufenthalt im Gebäude und auf dem Gelände der alten Hettnerfabrik: In den Räumlichkeiten sowie auf dem frei zugänglichen Gelände der alten Hettnerfabrik hat sich jeder Besucher und jede Besucherin so zu verhalten, dass keine andere Person gefährdet, behindert, geschädigt, bedroht oder belästigt wird.</p>
+                    <p>In den Bereichen innerhalb der alten Hettnerfabrik, die speziell für Mitarbeiterinnen und Mitarbeiter der im Hause ansässigen Nutzer und deren Besucherinnen/Besuchern vorbehalten sind, ist der Aufenthalt für unbefugte Personen nicht gestattet.</p>
+                    <p>Rettungswege sind frei zu halten. Die gekennzeichneten Fluchtwege sind im Gefahrenfall zu benutzen.</p>
+                    <p>Bis 22:00 Uhr darf draußen auf dem zugeteilten Außengelände der alten Hettnerfabrik gefeiert werden. Von 22:00 Uhr bis 24:00 Uhr darf man sich dort aufhalten, jedoch ist Zimmerlautstärke einzuhalten (keine lauten Geräusche wie Singen, Grölen, Autotürenknallen). Ab 24:00 Uhr müssen alle Gäste in das Gebäude und es müssen die Fenster geschlossen werden. Dann darf bis 5:00 Uhr in der Früh gefeiert werden.</p>
+                    <p>Es ist nicht gestattet, ohne Erlaubnis der Vermieter im Haus und auf dem Gelände Waren zu verkaufen, veranstaltungsunabhängig zu musizieren, Drucksachen zu verteilen, politisch zu agieren oder Werbeaktionen und Sammlungen durchzuführen.</p>
+                    <p>Es ist untersagt, bauliche Anlagen, sonstige Einrichtungen oder Wege zu beschriften, zu bemalen oder zu bekleben.</p>
+                    <p>Sämtliche Flächen und Räume der alten Hettnerfabrik sind sauber zu halten. Die Sanitärbereiche dürfen nicht zweckentfremdet werden.</p>
+                    <p>In den Veranstaltungsräumlichkeiten ist das Verzehren mitgebrachter Speisen und Getränke ohne ausdrückliche Genehmigung untersagt. Die im Hause zubereiteten oder angelieferten Speisen und Getränke dürfen nur in den dafür vorgesehenen Bereichen verzehrt werden.</p>
+                    <p>Das Rauchen ist im gesamten Gebäude nicht gestattet. Auf dem Außengelände ist das Rauchen erlaubt, wenn das Gelände sauber gehalten wird.</p>
+                    <p>Müll ist vom Mieter ordnungsgemäß zu entsorgen. Die gemieteten Räumlichkeiten sind, sofern keine anderen Absprachen vorliegen, besenrein und aufgeräumt zu übergeben. Für Schäden jeglicher Art haftet der Mieter. Weitere Regelungen zur vollständigen Reinigung sind den AGBs zu entnehmen.</p>
+                    <p>Ohne Absprache dürfen Tiere nicht in das Gebäude der alten Hettnerfabrik mitgenommen werden.</p>
+                    <p>Parken ist nur auf den ausgewiesenen Flächen möglich.</p>
+                    <p>Schlüsselübergabe: Das Gebäude verfügt über ein Schlüsselschließsystem. An Mieter/Veranstalter übergebene Schlüssel werden bei Übergaben quittiert. Bei Verlust haftet der Mieter/Veranstalter. Es wird geraten, mit einer privaten Haftpflichtversicherung entsprechend vorzusorgen.</p>
+
+                    <h3>III. Störungen des Hausfriedens</h3>
+                    <p>Erhebliche Verstöße gegen die Hausordnung führen grundsätzlich zu einer Verwarnung und in schwerwiegenden Fällen zu einem sofortigen Hausverbot. Hierzu zählen insbesondere:</p>
+                    <ul class="legal-list">
+                        <li>das Mitbringen und der Genuss von Drogen</li>
+                        <li>das Mitbringen und der Genuss von Alkohol außerhalb der definierten Gastronomiebereiche</li>
+                        <li>das Mitbringen und die Benutzung von Waffen und sonstigen gefährlichen Gegenständen</li>
+                        <li>die Androhung und Anwendung von körperlicher Gewalt</li>
+                        <li>mutwillige Sachbeschädigung</li>
+                        <li>Diebstahl</li>
+                        <li>Randalieren</li>
+                        <li>Beschimpfen oder Beleidigen von Personal der alten Hettnerfabrik, von Personal anderer im Hause ansässiger Nutzer oder von Besucherinnen und Besuchern</li>
+                        <li>Verunreinigen des Hauses und der Außenanlagen</li>
+                        <li>Betteln und Hausieren</li>
+                    </ul>
+                    <p>Den Anordnungen des beauftragten Personals oder des Vermieters der Buchmühle ist Folge zu leisten. Im Falle von Zuwiderhandlungen kann ein Hausverbot erteilt werden.</p>
+                    <p>Wer trotz Aufforderung das Haus nicht verlässt, muss mit einer Anzeige wegen Hausfriedensbruchs rechnen.</p>
+                    <p>Wenn all dies eingehalten wird, sind unsere Gäste geschützt und können die schönen Räume vollumfänglich genießen. Wir wünschen unseren Gästen eine schöne Zeit und viele gute Erfahrungen in unserer einzigartigen Halle.</p>
+                </section>
+
+                <section id="salvatorische-klausel" class="legal-section">
+                    <h2>Salvatorische Klausel</h2>
+                    <p>Nebenabreden bedürfen zu ihrer Wirksamkeit der Schriftform. Sie werden erst wirksam, wenn der Vermieter diese auch schriftlich bestätigt hat.</p>
+                    <p>Erfüllungs- und Gerichtsstandort ist der Sitz des Vermieters.</p>
+                    <p>Sollten einzelne Bestimmungen dieses Mietvertrags unwirksam oder nichtig sein oder werden, so wird dadurch die Wirksamkeit der übrigen Bestimmungen nicht berührt.</p>
+                </section>
+
+                <section id="haftung-fuer-inhalte" class="legal-section">
+                    <h2>Haftung für Inhalte</h2>
+                    <p>Als Diensteanbieter sind wir gemäß § 7 Abs. 1 TMG für eigene Inhalte auf diesen Seiten nach den allgemeinen Gesetzen verantwortlich. Nach §§ 8 bis 10 TMG sind wir als Diensteanbieter jedoch nicht verpflichtet, übermittelte oder gespeicherte fremde Informationen zu überwachen oder nach Umständen zu forschen, die auf eine rechtswidrige Tätigkeit hinweisen.</p>
+                    <p>Verpflichtungen zur Entfernung oder Sperrung der Nutzung von Informationen nach den allgemeinen Gesetzen bleiben hiervon unberührt. Eine diesbezügliche Haftung ist jedoch erst ab dem Zeitpunkt der Kenntnis einer konkreten Rechtsverletzung möglich. Bei Bekanntwerden entsprechender Rechtsverletzungen werden wir diese Inhalte umgehend entfernen.</p>
+                </section>
+
+                <section id="haftung-fuer-links" class="legal-section">
+                    <h2>Haftung für Links</h2>
+                    <p>Unser Angebot enthält Links zu externen Websites Dritter, auf deren Inhalte wir keinen Einfluss haben. Deshalb können wir für diese fremden Inhalte auch keine Gewähr übernehmen. Für die Inhalte der verlinkten Seiten ist stets der jeweilige Anbieter oder Betreiber der Seiten verantwortlich.</p>
+                    <p>Die verlinkten Seiten wurden zum Zeitpunkt der Verlinkung auf mögliche Rechtsverstöße überprüft. Rechtswidrige Inhalte waren zum Zeitpunkt der Verlinkung nicht erkennbar. Eine permanente inhaltliche Kontrolle der verlinkten Seiten ist jedoch ohne konkrete Anhaltspunkte einer Rechtsverletzung nicht zumutbar. Bei Bekanntwerden von Rechtsverletzungen werden wir derartige Links umgehend entfernen.</p>
+                </section>
+
+                <section id="urheberrecht" class="legal-section">
+                    <h2>Urheberrecht</h2>
+                    <p>Die durch die Seitenbetreiber erstellten Inhalte und Werke auf diesen Seiten unterliegen dem deutschen Urheberrecht. Die Vervielfältigung, Bearbeitung, Verbreitung und jede Art der Verwertung außerhalb der Grenzen des Urheberrechts bedürfen der schriftlichen Zustimmung des jeweiligen Autors beziehungsweise Erstellers.</p>
+                    <p>Downloads und Kopien dieser Seite sind nur für den privaten, nicht kommerziellen Gebrauch gestattet. Soweit die Inhalte auf dieser Seite nicht vom Betreiber erstellt wurden, werden die Urheberrechte Dritter beachtet. Sollten Sie trotzdem auf eine Urheberrechtsverletzung aufmerksam werden, bitten wir um einen entsprechenden Hinweis. Bei Bekanntwerden von Rechtsverletzungen werden wir derartige Inhalte umgehend entfernen.</p>
+                </section>
+
+                <p class="legal-footnote">Quellenhinweis: Die ergänzenden Abschnitte „Haftung für Inhalte“, „Haftung für Links“ und „Urheberrecht“ basieren auf einem Muster von e-recht24.</p>
+            </article>
+        </div>
+
+        <p class="legal-footer">Alte Hettner Fabrik · Rechtstexte</p>
+    </main>
+</body>
+</html>
