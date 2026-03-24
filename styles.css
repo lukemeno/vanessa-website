@@ -156,6 +156,7 @@ ul {
     display: flex;
     justify-content: space-between;
     align-items: center;
+    position: relative;
 }
 
 .logo {
@@ -189,6 +190,12 @@ ul {
 #header.scrolled .logo-text {
     color: var(--color-cafe-noir);
     font-size: 1.5rem;
+}
+
+.main-nav {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
 }
 
 .main-nav ul {
@@ -559,7 +566,7 @@ ul {
 }
 
 .history-text-block {
-    text-align: justify;
+    text-align: left;
 }
 
 .highlight-text {
@@ -765,7 +772,8 @@ ul {
 }
 
 .accordion-group.open .accordion-content {
-    max-height: 600px;
+    max-height: min(600px, 70vh);
+    overflow-y: auto;
     padding: var(--spacing-sm);
 }
 
