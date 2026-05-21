@@ -11,9 +11,9 @@
     --color-text-dark: #1a1a1a;
 
     /* Fonts */
-    --font-script: 'Great Vibes', cursive; /* Fallback for Bickham Script */
-    --font-serif: 'Cormorant Garamond', serif;
-    --font-sans: 'Montserrat', sans-serif;
+    --font-script: "Brush Script MT", "Segoe Script", cursive;
+    --font-serif: Georgia, "Times New Roman", serif;
+    --font-sans: Arial, Helvetica, sans-serif;
 
     /* Spacing */
     --spacing-xs: 0.5rem;
@@ -79,6 +79,35 @@ ul {
     list-style: none;
 }
 
+.fas,
+.fab {
+    display: inline-block;
+    min-width: 1em;
+    font-family: var(--font-sans);
+    font-style: normal;
+    font-weight: 700;
+    line-height: 1;
+    text-align: center;
+}
+
+.fa-bars::before { content: "☰"; }
+.fa-times::before { content: "×"; }
+.fa-chevron-left::before { content: "‹"; }
+.fa-chevron-right::before { content: "›"; }
+.fa-chevron-down::before { content: "⌄"; }
+.fa-check::before { content: "✓"; }
+.fa-envelope::before { content: "@"; }
+.fa-map-marker-alt::before { content: "•"; }
+.fa-undo::before { content: "↺"; }
+.fa-camera::before { content: "◉"; }
+.fa-hand-pointer::before { content: "☝"; }
+.fa-heart::before { content: "♥"; }
+.fa-ring::before { content: "○"; }
+.fa-utensils::before { content: "◦"; }
+.fa-instagram::before { content: "IG"; font-size: 0.72em; }
+.fa-facebook-f::before { content: "f"; }
+.fa-pinterest-p::before { content: "P"; }
+
 /* Utilities */
 .container {
     max-width: 1200px;
@@ -111,7 +140,7 @@ ul {
 .btn {
     display: inline-block;
     padding: 12px 30px;
-    border: none;
+    border: 1px solid transparent;
     cursor: pointer;
     font-family: var(--font-sans);
     font-size: 0.9rem;
@@ -128,6 +157,19 @@ ul {
 .btn-primary:hover {
     background-color: var(--color-cafe-noir);
     transform: scale(1.05);
+}
+
+.btn-secondary {
+    background-color: rgba(255, 255, 255, 0.1);
+    color: var(--color-white);
+    border-color: rgba(255, 255, 255, 0.68);
+    backdrop-filter: blur(8px);
+}
+
+.btn-secondary:hover {
+    background-color: var(--color-white);
+    color: var(--color-cafe-noir);
+    transform: scale(1.03);
 }
 
 /* Header */
@@ -293,9 +335,9 @@ ul {
     position: relative;
     height: 100vh;
     display: flex;
-    align-items: center;
-    justify-content: center;
-    text-align: center;
+    align-items: flex-end;
+    justify-content: flex-start;
+    text-align: left;
     color: var(--color-white);
     background-image: url('assets/images/2026-01-16_gallery-01.jpeg');
     background-size: cover;
@@ -324,21 +366,34 @@ ul {
     left: 0;
     width: 100%;
     height: 100%;
-    background: rgba(0, 0, 0, 0.4);
+    background:
+        linear-gradient(90deg, rgba(20, 16, 8, 0.82) 0%, rgba(20, 16, 8, 0.46) 43%, rgba(20, 16, 8, 0.18) 100%),
+        linear-gradient(180deg, rgba(0, 0, 0, 0.16) 0%, rgba(0, 0, 0, 0.62) 100%);
 }
 
 .hero-content {
-    max-width: 800px;
-    padding: var(--spacing-md);
+    width: min(1120px, calc(100% - 4rem));
+    max-width: none;
+    margin: 0 auto;
+    padding: 0 0 7.5rem;
     position: relative;
     z-index: 1;
+}
+
+.hero-kicker {
+    font-family: var(--font-sans);
+    font-size: 0.82rem;
+    text-transform: uppercase;
+    letter-spacing: 2.8px;
+    color: var(--color-bone);
+    margin-bottom: var(--spacing-xs);
 }
 
 .hero h1 {
     font-family: var(--font-serif) !important; /* Normale Serif-Font statt Script-Font */
     font-size: 5rem;
     line-height: 1.2;
-    margin-bottom: var(--spacing-xs);
+    margin-bottom: 0;
     text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
     font-weight: 400;
 }
@@ -353,7 +408,7 @@ ul {
     font-size: 6rem; /* Größer als h1, damit es mehr heraussticht */
     letter-spacing: 0; /* Script-Fonts brauchen normalerweise kein letter-spacing */
     text-transform: none; /* Keine uppercase, da Script-Font */
-    margin-bottom: var(--spacing-md);
+    margin-bottom: var(--spacing-sm);
     text-shadow: 2px 2px 4px rgba(0,0,0,0.3); /* Gleicher Text-Shadow wie h1 */
     line-height: 1.2; /* Gleiche Line-Height wie h1 */
     font-weight: 400; /* Gleiche Font-Weight wie h1 */
@@ -361,8 +416,37 @@ ul {
 
 .hero-text {
     font-size: 1.3rem;
-    margin-bottom: var(--spacing-lg);
+    margin-bottom: var(--spacing-md);
     font-weight: 300;
+    max-width: 560px;
+}
+
+.hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--spacing-sm);
+    margin-bottom: var(--spacing-lg);
+}
+
+.hero-meta {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    max-width: 820px;
+    border-top: 1px solid rgba(229, 215, 196, 0.46);
+}
+
+.hero-meta span {
+    padding: var(--spacing-sm) var(--spacing-md) var(--spacing-sm) 0;
+    font-family: var(--font-sans);
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    letter-spacing: 1.8px;
+    color: rgba(255, 255, 255, 0.82);
+}
+
+.hero-meta span + span {
+    border-left: 1px solid rgba(229, 215, 196, 0.32);
+    padding-left: var(--spacing-md);
 }
 
 /* Gallery Section */
@@ -383,6 +467,61 @@ ul {
     color: var(--color-moss-green);
 }
 
+.section-subtitle.text-white {
+    color: rgba(255, 255, 255, 0.82);
+}
+
+.venue-intro {
+    max-width: 740px;
+    margin: calc(var(--spacing-lg) * -0.55) auto var(--spacing-lg);
+    text-align: center;
+}
+
+.venue-intro p {
+    font-size: 1.2rem;
+    line-height: 1.75;
+    color: rgba(26, 26, 26, 0.82);
+}
+
+.runway-location {
+    background: linear-gradient(180deg, var(--color-bone) 0%, #d8c5a5 100%);
+    overflow: hidden;
+}
+
+.runway-strip {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 1px;
+    margin: 0 auto var(--spacing-md);
+    max-width: 1000px;
+    background: rgba(76, 61, 25, 0.22);
+}
+
+.runway-strip span {
+    display: flex;
+    min-height: 86px;
+    align-items: center;
+    justify-content: center;
+    background: rgba(53, 64, 36, 0.9);
+    color: var(--color-bone);
+    font-family: var(--font-sans);
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+}
+
+.runway-location .slideshow-container {
+    max-width: 1120px;
+    border-radius: 0;
+    border: 1px solid rgba(76, 61, 25, 0.32);
+    box-shadow: 22px 22px 0 rgba(76, 61, 25, 0.14);
+}
+
+.runway-location .venue-facts {
+    max-width: 1120px;
+    background: rgba(76, 61, 25, 0.1);
+}
+
 /* Slideshow Gallery */
 .slideshow-container {
     position: relative;
@@ -390,7 +529,52 @@ ul {
     margin: 0 auto;
     overflow: hidden;
     border-radius: 8px;
-    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.15);
+    box-shadow: 0 18px 50px rgba(76, 61, 25, 0.18);
+    border: 1px solid rgba(76, 61, 25, 0.12);
+}
+
+.venue-facts {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    max-width: 1000px;
+    margin: var(--spacing-md) auto 0;
+    border-top: 1px solid rgba(76, 61, 25, 0.18);
+    border-bottom: 1px solid rgba(76, 61, 25, 0.18);
+}
+
+.venue-fact {
+    padding: var(--spacing-md);
+}
+
+.venue-fact + .venue-fact {
+    border-left: 1px solid rgba(76, 61, 25, 0.14);
+}
+
+.venue-fact-number,
+.service-index,
+.contact-kicker,
+.form-intro span {
+    display: block;
+    font-family: var(--font-sans);
+    font-size: 0.68rem;
+    text-transform: uppercase;
+    letter-spacing: 1.8px;
+    color: var(--color-moss-green);
+    margin-bottom: var(--spacing-xs);
+}
+
+.venue-fact h3 {
+    font-family: var(--font-serif);
+    font-size: 1.45rem;
+    color: var(--color-cafe-noir);
+    margin-bottom: 0.35rem;
+}
+
+.venue-fact p {
+    font-size: 1rem;
+    line-height: 1.55;
+    color: rgba(26, 26, 26, 0.75);
+    margin-bottom: 0;
 }
 
 .slideshow-wrapper {
@@ -560,6 +744,50 @@ ul {
     margin: 0 auto;
 }
 
+.industrial-history {
+    background:
+        linear-gradient(135deg, rgba(53, 64, 36, 0.98), rgba(40, 33, 17, 0.98));
+    color: var(--color-bone);
+}
+
+.industrial-history .text-accent,
+.industrial-history h2 {
+    color: var(--color-bone);
+}
+
+.industrial-history .history-content {
+    max-width: 1080px;
+}
+
+.history-marks {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    margin: var(--spacing-md) 0;
+    border-top: 1px solid rgba(229, 215, 196, 0.28);
+    border-bottom: 1px solid rgba(229, 215, 196, 0.28);
+}
+
+.history-marks span {
+    padding: var(--spacing-sm);
+    font-family: var(--font-serif);
+    font-size: clamp(2.4rem, 7vw, 5.6rem);
+    color: rgba(229, 215, 196, 0.72);
+    text-align: center;
+}
+
+.history-marks span + span {
+    border-left: 1px solid rgba(229, 215, 196, 0.22);
+}
+
+.industrial-history .history-text-block {
+    columns: 2;
+    column-gap: var(--spacing-lg);
+}
+
+.industrial-history .history-text-block p {
+    color: rgba(229, 215, 196, 0.9);
+}
+
 .history-content h2 {
     font-size: 3.5rem;
     margin-bottom: var(--spacing-md);
@@ -588,41 +816,117 @@ ul {
 }
 
 .service-card {
-    background: rgba(255,255,255,0.1);
+    position: relative;
+    background: rgba(76, 61, 25, 0.34);
     padding: var(--spacing-md);
-    border: 1px solid rgba(255,255,255,0.2);
-    text-align: center;
+    border: 1px solid rgba(255,255,255,0.28);
+    text-align: left;
     color: var(--color-white);
-    transition: transform var(--transition-fast);
+    transition: transform var(--transition-fast), background-color var(--transition-fast), border-color var(--transition-fast);
+    min-height: 300px;
+    display: flex;
+    flex-direction: column;
+}
+
+.production-services {
+    background:
+        linear-gradient(180deg, #c8b28b 0%, var(--color-tan) 100%);
+}
+
+.production-services .services-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--spacing-sm);
+}
+
+.production-services .service-card {
+    min-height: 340px;
+    background:
+        linear-gradient(160deg, rgba(53, 64, 36, 0.84), rgba(76, 61, 25, 0.72));
+    border-color: rgba(229, 215, 196, 0.28);
+}
+
+.production-services .service-card::after {
+    content: "";
+    position: absolute;
+    left: var(--spacing-md);
+    right: var(--spacing-md);
+    bottom: var(--spacing-md);
+    height: 1px;
+    background: rgba(229, 215, 196, 0.24);
 }
 
 .service-card:hover {
     transform: translateY(-5px);
-    background: rgba(255,255,255,0.15);
+    background: rgba(76, 61, 25, 0.44);
+    border-color: rgba(255, 255, 255, 0.42);
 }
 
 .service-icon {
-    font-size: 2.5rem;
+    font-size: 1.55rem;
     margin-bottom: var(--spacing-sm);
     color: var(--color-bone);
 }
 
 .service-card h3 {
-    font-family: var(--font-sans);
+    font-family: var(--font-serif);
+    font-size: 1.75rem;
     margin-bottom: var(--spacing-sm);
-    text-transform: uppercase;
-    letter-spacing: 1px;
+    text-transform: none;
+    letter-spacing: 0;
+    color: var(--color-white);
+}
+
+.service-card p {
+    margin-bottom: 0;
+    color: rgba(255, 255, 255, 0.84);
+    line-height: 1.65;
+}
+
+.service-index {
+    color: rgba(255, 255, 255, 0.68);
+    margin-bottom: var(--spacing-md);
 }
 
 /* Contact Section */
 .contact-wrapper {
     display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: var(--spacing-xl);
+    grid-template-columns: minmax(0, 0.82fr) minmax(420px, 1fr);
+    gap: var(--spacing-lg);
+    align-items: start;
 }
 
 .contact-info h2 {
-    font-size: 3.5rem;
+    font-size: 4.2rem;
+    margin-bottom: var(--spacing-sm);
+}
+
+.contact-info > p:not(.contact-kicker) {
+    font-size: 1.18rem;
+    line-height: 1.72;
+    color: rgba(26, 26, 26, 0.82);
+}
+
+.contact-highlights {
+    margin: var(--spacing-md) 0;
+    border-top: 1px solid rgba(76, 61, 25, 0.16);
+    border-bottom: 1px solid rgba(76, 61, 25, 0.16);
+    padding: var(--spacing-sm) 0;
+}
+
+.contact-highlights li {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    font-size: 1rem;
+    line-height: 1.5;
+    margin: 0.65rem 0;
+    color: rgba(26, 26, 26, 0.78);
+}
+
+.contact-highlights i {
+    color: var(--color-kombu-green);
+    font-size: 0.78rem;
+    margin-top: 0.35rem;
 }
 
 .contact-details {
@@ -645,7 +949,30 @@ ul {
     background: var(--color-white);
     padding: var(--spacing-md);
     border-radius: 4px;
-    box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+    box-shadow: 0 18px 45px rgba(76, 61, 25, 0.13);
+    border: 1px solid rgba(76, 61, 25, 0.1);
+}
+
+.contact-form-container {
+    position: sticky;
+    top: 110px;
+}
+
+.form-intro {
+    margin-bottom: var(--spacing-md);
+    padding-bottom: var(--spacing-sm);
+    border-bottom: 1px solid rgba(76, 61, 25, 0.12);
+}
+
+.form-intro span {
+    color: var(--color-cafe-noir);
+}
+
+.form-intro p {
+    margin: 0;
+    font-size: 1rem;
+    line-height: 1.55;
+    color: rgba(26, 26, 26, 0.72);
 }
 
 .form-group {
@@ -726,6 +1053,21 @@ ul {
     line-height: 1.5;
     margin-bottom: var(--spacing-sm);
     font-style: italic;
+}
+
+.form-privacy-note {
+    margin-top: var(--spacing-sm);
+    margin-bottom: 0;
+    font-family: var(--font-sans);
+    font-size: 0.82rem;
+    line-height: 1.5;
+    color: rgba(26, 26, 26, 0.72);
+}
+
+.form-privacy-note a {
+    color: var(--color-burgundy);
+    text-decoration: underline;
+    text-underline-offset: 3px;
 }
 
 /* Accordion for Hochzeitsguide */
@@ -1235,9 +1577,54 @@ ul {
 
     .hero h1 { font-size: 3.5rem; }
     .hero-subtitle { font-size: 4.2rem; } /* Größer als h1, damit es mehr heraussticht */
+
+    .hero-content {
+        width: min(100% - 3rem, 880px);
+        padding-bottom: 5rem;
+    }
+
+    .hero-meta {
+        grid-template-columns: 1fr;
+        max-width: 520px;
+    }
+
+    .hero-meta span {
+        padding: 0.75rem 0;
+    }
+
+    .hero-meta span + span {
+        border-left: 0;
+        border-top: 1px solid rgba(229, 215, 196, 0.32);
+        padding-left: 0;
+    }
+
+    .venue-facts {
+        grid-template-columns: 1fr;
+    }
+
+    .runway-strip {
+        grid-template-columns: 1fr;
+    }
+
+    .venue-fact + .venue-fact {
+        border-left: 0;
+        border-top: 1px solid rgba(76, 61, 25, 0.14);
+    }
+
+    .industrial-history .history-text-block {
+        columns: 1;
+    }
+
+    .production-services .services-grid {
+        grid-template-columns: 1fr;
+    }
     
     .contact-wrapper {
         grid-template-columns: 1fr;
+    }
+
+    .contact-form-container {
+        position: static;
     }
     
     .team-grid {
@@ -1251,7 +1638,51 @@ ul {
     
     .hero h1 { font-size: 2.8rem; }
     .hero-subtitle { font-size: 3.4rem; } /* Größer als h1, damit es mehr heraussticht */
-    .hero-text { font-size: 1.1rem; }
+    .hero-text {
+        font-size: 1rem;
+        line-height: 1.5;
+        max-width: 340px;
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    .hero {
+        min-height: 780px;
+        height: auto;
+        text-align: center;
+        align-items: flex-end;
+    }
+
+    .hero-overlay {
+        background:
+            linear-gradient(180deg, rgba(20, 16, 8, 0.28) 0%, rgba(20, 16, 8, 0.78) 68%, rgba(20, 16, 8, 0.88) 100%);
+    }
+
+    .hero-content {
+        width: min(100% - 2rem, 620px);
+        padding-bottom: 3.5rem;
+    }
+
+    .hero-actions {
+        justify-content: center;
+        margin-bottom: var(--spacing-md);
+    }
+
+    .hero-meta {
+        margin: 0 auto;
+    }
+
+    .hero-meta span {
+        padding: 0.65rem 0;
+    }
+
+    .venue-intro {
+        margin-top: calc(var(--spacing-md) * -0.5);
+    }
+
+    .venue-intro p {
+        font-size: 1.05rem;
+    }
     
     .about-grid { grid-template-columns: 1fr; }
     .about-image { order: -1; }
@@ -1290,6 +1721,18 @@ ul {
     .checkbox-grid {
         grid-template-columns: 1fr;
     }
+
+    .contact-wrapper {
+        gap: var(--spacing-md);
+    }
+
+    .contact-info h2 {
+        font-size: 3.2rem;
+    }
+
+    .service-card {
+        min-height: auto;
+    }
     
     .logo-img { height: 40px; }
     #header.scrolled .logo-img { height: 35px; }
@@ -1302,6 +1745,33 @@ ul {
 
     .hero h1 { font-size: 2.2rem; }
     .hero-subtitle { font-size: 2.6rem; } /* Größer als h1, damit es mehr heraussticht */
+
+    .hero {
+        min-height: 720px;
+    }
+
+    .hero-kicker {
+        font-size: 0.7rem;
+        letter-spacing: 2px;
+    }
+
+    .hero-actions .btn {
+        width: 100%;
+        text-align: center;
+    }
+
+    .hero-meta span {
+        font-size: 0.64rem;
+        letter-spacing: 1.3px;
+    }
+
+    .venue-fact {
+        padding: var(--spacing-sm) 0;
+    }
+
+    .contact-form {
+        padding: var(--spacing-sm);
+    }
     
     /* Portrait Placeholder small screens */
     .portrait-placeholder .initial {
