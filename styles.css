@@ -975,6 +975,26 @@ ul {
     color: rgba(26, 26, 26, 0.72);
 }
 
+.bridebook-embed {
+    overflow: hidden;
+}
+
+.bridebook-frame-wrap {
+    width: 100%;
+    min-height: 600px;
+    background: var(--color-light-gray);
+    border: 1px solid rgba(76, 61, 25, 0.1);
+    border-radius: 3px;
+    overflow: hidden;
+}
+
+.bridebook-frame {
+    display: block;
+    width: 100%;
+    min-height: 600px;
+    border: 0;
+}
+
 .form-group {
     margin-bottom: var(--spacing-sm);
 }
@@ -1771,6 +1791,11 @@ ul {
 
     .contact-form {
         padding: var(--spacing-sm);
+    }
+
+    .bridebook-frame-wrap,
+    .bridebook-frame {
+        min-height: 680px;
     }
     
     /* Portrait Placeholder small screens */
