@@ -7,3 +7,4 @@ node_modules/
 # Deployment bundles (large / regenerated locally)
 ionos-upload-*.zip
 .omc/
+.playwright-mcp/

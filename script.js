@@ -329,6 +329,7 @@ document.addEventListener('DOMContentLoaded', function() {
     let cursorCurrentX = -200;
     let cursorCurrentY = -200;
     let cursorFrame = null;
+    const actionCursorLabel = actionCursor?.querySelector('span');
 
     function renderActionCursor() {
         cursorCurrentX += (cursorTargetX - cursorCurrentX) * 0.24;
@@ -348,11 +349,12 @@ document.addEventListener('DOMContentLoaded', function() {
         if (!cursorFrame) cursorFrame = window.requestAnimationFrame(renderActionCursor);
     }
 
-    function showActionCursor(event, onLightSurface = false) {
+    function showActionCursor(event, onLightSurface, label) {
         if (!actionCursor || event.pointerType === 'touch') return;
         cursorCurrentX = event.clientX;
         cursorCurrentY = event.clientY;
         moveActionCursor(event);
+        if (actionCursorLabel) actionCursorLabel.textContent = label;
         actionCursor.classList.toggle('is-on-light', onLightSurface);
         actionCursor.classList.add('is-visible');
     }
@@ -361,16 +363,16 @@ document.addEventListener('DOMContentLoaded', function() {
         actionCursor?.classList.remove('is-visible');
     }
 
-    function bindActionCursor(element, onLightSurface) {
+    function bindActionCursor(element, onLightSurface, label) {
         if (!element || !actionCursor) return;
-        element.addEventListener('pointerenter', event => showActionCursor(event, onLightSurface));
+        element.addEventListener('pointerenter', event => showActionCursor(event, onLightSurface, label));
         element.addEventListener('pointermove', moveActionCursor);
         element.addEventListener('pointerleave', hideActionCursor);
         element.addEventListener('click', hideActionCursor);
     }
 
-    galleryDeckCards.forEach(card => bindActionCursor(card, false));
-    bindActionCursor(galleryPreview, true);
+    galleryDeckCards.forEach(card => bindActionCursor(card, false, 'Ziehen'));
+    bindActionCursor(galleryPreview, true, 'Klicken');
 
     /* ----------------------------------------------------------------
        Full Gallery Dialog
