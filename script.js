@@ -63,155 +63,160 @@ document.addEventListener('DOMContentLoaded', function() {
     });
     
     /* ----------------------------------------------------------------
-       Parallax Effect for Hero Section
+       Hero-to-gallery Scroll Scene
     ---------------------------------------------------------------- */
-    window.addEventListener('scroll', function() {
-        const scrolled = window.pageYOffset;
-        const heroBg = document.querySelector('.hero-bg');
-        if (heroBg) {
-            heroBg.style.transform = 'translateY(' + (scrolled * 0.5) + 'px)';
+    const heroJourney = document.querySelector('.hero-journey');
+    const galleryPreview = document.querySelector('.gallery-preview');
+    const heroTitle = document.getElementById('hero-title');
+    const heroLogoFlight = document.querySelector('.hero-logo-flight');
+    const logoPlaceholder = document.querySelector('.logo-placeholder');
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    let heroFrameRequested = false;
+    let logoSource = null;
+
+    const clamp = (value, min, max) => Math.min(Math.max(value, min), max);
+    const lerp = (start, end, progress) => start + ((end - start) * progress);
+    const smoothstep = (start, end, value) => {
+        const progress = clamp((value - start) / (end - start), 0, 1);
+        return progress * progress * (3 - (2 * progress));
+    };
+
+    function measureLogoSource() {
+        if (!heroTitle || !heroLogoFlight) return null;
+
+        const titleStyle = window.getComputedStyle(heroTitle);
+        const titleRect = heroTitle.getBoundingClientRect();
+        heroLogoFlight.style.fontSize = titleStyle.fontSize;
+        const flightRect = heroLogoFlight.getBoundingClientRect();
+
+        return {
+            x: (window.innerWidth - flightRect.width) / 2,
+            y: titleRect.top + ((titleRect.height - flightRect.height) / 2),
+            width: flightRect.width,
+            height: flightRect.height,
+            fontSize: Number.parseFloat(titleStyle.fontSize)
+        };
+    }
+
+    function renderLogoFlight(progress) {
+        if (!heroLogoFlight || !logoPlaceholder || !heroTitle) return;
+
+        if (!logoSource) logoSource = measureLogoSource();
+        if (!logoSource) return;
+
+        const destinationRect = logoPlaceholder.getBoundingClientRect();
+        const destinationScale = destinationRect.width / logoSource.width;
+        const logoProgress = smoothstep(0.06, 0.38, progress);
+        const scale = lerp(1, destinationScale, logoProgress);
+        const destinationY = destinationRect.top + ((destinationRect.height - (logoSource.height * destinationScale)) / 2);
+        const x = lerp(logoSource.x, destinationRect.left, logoProgress);
+        const y = lerp(logoSource.y, destinationY, logoProgress);
+        const colorProgress = smoothstep(0.2, 0.76, logoProgress);
+        const colorChannel = Math.round(lerp(255, 76, colorProgress));
+
+        heroLogoFlight.style.transform = `translate3d(${x}px, ${y}px, 0) scale(${scale})`;
+        heroLogoFlight.style.color = `rgb(${colorChannel}, ${Math.round(lerp(255, 61, colorProgress))}, ${Math.round(lerp(255, 25, colorProgress))})`;
+        heroLogoFlight.style.textShadow = `0 ${lerp(4, 0, logoProgress)}px ${lerp(28, 0, logoProgress)}px rgba(0, 0, 0, ${lerp(0.34, 0, logoProgress)})`;
+    }
+
+    function renderHeroJourney() {
+        heroFrameRequested = false;
+        if (!heroJourney || !galleryPreview) return;
+
+        const staticLayout = window.innerWidth <= 992 || reducedMotion.matches;
+        heroJourney.classList.toggle('is-static', staticLayout);
+        heroLogoFlight?.classList.toggle('is-static', staticLayout);
+
+        if (staticLayout) {
+            galleryPreview.tabIndex = 0;
+            galleryPreview.removeAttribute('aria-hidden');
+            galleryPreview.style.pointerEvents = 'auto';
+            return;
         }
-    });
-    
+
+        const viewportWidth = window.innerWidth;
+        const viewportHeight = window.innerHeight;
+        const journeyRect = heroJourney.getBoundingClientRect();
+        const scrollRange = Math.max(heroJourney.offsetHeight - viewportHeight, 1);
+        const progress = clamp(-journeyRect.top / scrollRange, 0, 1);
+        const imageProgress = smoothstep(0.08, 0.74, progress);
+        const copyProgress = smoothstep(0.06, 0.34, progress);
+        const galleryProgress = smoothstep(0.42, 0.82, progress);
+
+        renderLogoFlight(progress);
+
+        const outerInset = clamp(viewportWidth * 0.055, 44, 88);
+        const gap = clamp(viewportWidth * 0.028, 26, 42);
+        const finalGalleryWidth = clamp(viewportWidth * 0.23, 260, 330);
+        const availableWidth = Math.min(viewportWidth - (outerInset * 2), 1240);
+        const finalImageWidth = availableWidth - finalGalleryWidth - gap;
+        const finalHeight = Math.min(viewportHeight * 0.62, 520, finalImageWidth / 1.65);
+        const finalGroupWidth = finalImageWidth + gap + finalGalleryWidth;
+        const finalLeft = (viewportWidth - finalGroupWidth) / 2;
+        const finalTop = (viewportHeight - finalHeight) / 2;
+
+        heroJourney.style.setProperty('--hero-left', `${lerp(0, finalLeft, imageProgress)}px`);
+        heroJourney.style.setProperty('--hero-top', `${lerp(0, finalTop, imageProgress)}px`);
+        heroJourney.style.setProperty('--hero-width', `${lerp(viewportWidth, finalImageWidth, imageProgress)}px`);
+        heroJourney.style.setProperty('--hero-height', `${lerp(viewportHeight, finalHeight, imageProgress)}px`);
+        heroJourney.style.setProperty('--hero-radius', `${lerp(0, 18, imageProgress)}px`);
+        heroJourney.style.setProperty('--hero-copy-opacity', `${1 - copyProgress}`);
+        heroJourney.style.setProperty('--hero-copy-shift', `${lerp(0, -28, copyProgress)}px`);
+        heroJourney.style.setProperty('--hero-shade-opacity', `${lerp(1, 0.28, imageProgress)}`);
+        heroJourney.style.setProperty('--gallery-left', `${finalLeft + finalImageWidth + gap}px`);
+        heroJourney.style.setProperty('--gallery-width', `${finalGalleryWidth}px`);
+        heroJourney.style.setProperty('--gallery-opacity', `${galleryProgress}`);
+        heroJourney.style.setProperty('--gallery-shift', `${lerp(120, 0, galleryProgress)}px`);
+
+        const galleryReady = galleryProgress > 0.92;
+        galleryPreview.tabIndex = galleryReady ? 0 : -1;
+        galleryPreview.toggleAttribute('aria-hidden', !galleryReady);
+        galleryPreview.style.pointerEvents = galleryReady ? 'auto' : 'none';
+    }
+
+    function requestHeroRender() {
+        if (heroFrameRequested) return;
+        heroFrameRequested = true;
+        window.requestAnimationFrame(renderHeroJourney);
+    }
+
+    if (heroJourney) {
+        renderHeroJourney();
+        window.addEventListener('scroll', requestHeroRender, { passive: true });
+        window.addEventListener('resize', () => {
+            logoSource = null;
+            requestHeroRender();
+        });
+        reducedMotion.addEventListener('change', requestHeroRender);
+    }
+
     /* ----------------------------------------------------------------
-       Slideshow Gallery Functionality
+       Full Gallery Dialog
     ---------------------------------------------------------------- */
-    const slides = document.querySelectorAll('.slide');
-    const dots = document.querySelectorAll('.dot');
-    const prevBtn = document.querySelector('.slide-prev');
-    const nextBtn = document.querySelector('.slide-next');
-    let currentSlide = 0;
-    let slideInterval;
+    const galleryDialog = document.getElementById('gallery-dialog');
+    const galleryClose = document.querySelector('.gallery-dialog-close');
 
-    function showSlide(index) {
-        // Handle wrapping
-        if (index >= slides.length) {
-            currentSlide = 0;
-        } else if (index < 0) {
-            currentSlide = slides.length - 1;
-        } else {
-            currentSlide = index;
-        }
+    function openGallery() {
+        if (!galleryDialog || galleryDialog.open) return;
+        galleryDialog.showModal();
+        galleryDialog.scrollTop = 0;
+        document.body.classList.add('gallery-open');
+    }
 
-        // Update slides
-        slides.forEach((slide, i) => {
-            slide.classList.remove('active');
-            if (i === currentSlide) {
-                slide.classList.add('active');
-            }
+    function closeGallery() {
+        if (galleryDialog && galleryDialog.open) galleryDialog.close();
+    }
+
+    if (galleryPreview && galleryDialog) {
+        galleryPreview.addEventListener('click', openGallery);
+        galleryClose.addEventListener('click', closeGallery);
+        galleryDialog.addEventListener('click', event => {
+            if (event.target === galleryDialog) closeGallery();
         });
-
-        // Update dots
-        dots.forEach((dot, i) => {
-            dot.classList.remove('active');
-            if (i === currentSlide) {
-                dot.classList.add('active');
-            }
+        galleryDialog.addEventListener('close', () => {
+            document.body.classList.remove('gallery-open');
         });
     }
-
-    function nextSlide() {
-        showSlide(currentSlide + 1);
-    }
-
-    function prevSlide() {
-        showSlide(currentSlide - 1);
-    }
-
-    // Auto-advance slideshow
-    function startSlideshow() {
-        slideInterval = setInterval(nextSlide, 5000);
-    }
-
-    function stopSlideshow() {
-        clearInterval(slideInterval);
-    }
-
-    // Event listeners for navigation
-    if (prevBtn && nextBtn) {
-        prevBtn.addEventListener('click', () => {
-            prevSlide();
-            stopSlideshow();
-            startSlideshow();
-        });
-
-        nextBtn.addEventListener('click', () => {
-            nextSlide();
-            stopSlideshow();
-            startSlideshow();
-        });
-    }
-
-    // Dot navigation
-    dots.forEach((dot, index) => {
-        dot.addEventListener('click', () => {
-            showSlide(index);
-            stopSlideshow();
-            startSlideshow();
-        });
-    });
-
-    // Start automatic slideshow
-    if (slides.length > 0) {
-        startSlideshow();
-    }
-
-    // Pause on hover
-    const slideshowContainer = document.querySelector('.slideshow-container');
-    if (slideshowContainer) {
-        slideshowContainer.addEventListener('mouseenter', stopSlideshow);
-        slideshowContainer.addEventListener('mouseleave', startSlideshow);
-    }
-
-    /* ----------------------------------------------------------------
-       Lightbox Functionality
-    ---------------------------------------------------------------- */
-    const lightbox = document.getElementById('lightbox');
-    const lightboxImg = document.getElementById('lightbox-img');
-    const lightboxClose = document.querySelector('.lightbox-close');
-    
-    // Lightbox for slideshow images
-    const slideImages = document.querySelectorAll('.slide img');
-    slideImages.forEach(img => {
-        img.addEventListener('click', function() {
-            lightbox.style.display = "block";
-            lightboxImg.src = this.src;
-        });
-    });
-    
-    if (lightboxClose) {
-        lightboxClose.addEventListener('click', function() {
-            lightbox.style.display = "none";
-        });
-    }
-    
-    // Close lightbox when clicking outside the image
-    if (lightbox) {
-        lightbox.addEventListener('click', function(e) {
-            if (e.target === lightbox) {
-                lightbox.style.display = "none";
-            }
-        });
-    }
-
-    // Keyboard navigation for slideshow and lightbox
-    document.addEventListener('keydown', function(e) {
-        if (lightbox && lightbox.style.display === 'block') {
-            if (e.key === 'Escape') {
-                lightbox.style.display = 'none';
-            }
-        } else {
-            if (e.key === 'ArrowLeft') {
-                prevSlide();
-                stopSlideshow();
-                startSlideshow();
-            } else if (e.key === 'ArrowRight') {
-                nextSlide();
-                stopSlideshow();
-                startSlideshow();
-            }
-        }
-    });
 
     /* ----------------------------------------------------------------
        Smooth Scrolling for Anchor Links (Polyfill-like behavior)
