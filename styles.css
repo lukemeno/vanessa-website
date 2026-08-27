@@ -25,6 +25,7 @@
     /* Transitions */
     --transition-fast: 0.3s ease;
     --transition-slow: 0.8s ease;
+    --deck-spring-duration: 0.6s;
 }
 
 /* Hero-to-gallery scroll scene */
@@ -39,6 +40,11 @@
     --hero-shade-opacity: 1;
     --gallery-opacity: 0;
     --gallery-shift: 120px;
+    --gallery-stack-opacity: 0;
+    --gallery-stack-shift: 24px;
+    --gallery-title-opacity: 0;
+    --gallery-title-shift: 18px;
+    --deck-drag-y: 0px;
     --gallery-left: 72vw;
     --gallery-width: 300px;
     position: relative;
@@ -64,36 +70,191 @@
     min-height: 620px;
     overflow: hidden;
     isolation: isolate;
+    perspective: 1800px;
 }
 
-.hero-media {
+.gallery-deck-card {
     position: absolute;
+    display: block;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: var(--color-bone);
+    height: var(--hero-height);
+    overflow: hidden;
+    border-radius: var(--hero-radius);
+    opacity: var(--gallery-stack-opacity);
+    cursor: pointer;
+    user-select: none;
+    -webkit-user-select: none;
+    transform-origin: center top;
+    box-shadow: 0 18px 42px rgba(40, 32, 17, 0.18);
+    will-change: left, top, width, height, transform, opacity;
+}
+
+/*
+   Wechsel-Feder aus der Referenz ("Card Stack", Figma Community):
+   stiffness 170, damping 26, mass 1 ergibt zeta = 0.997 -- praktisch kritisch
+   gedaempft, also schnell am Ziel ohne ein einziges Ueberschwingen. Die
+   Stuetzstellen sind aus der Bewegungsgleichung integriert, nicht geschaetzt.
+   Der cubic-bezier davor ist der Rueckfall fuer Browser ohne linear().
+*/
+.hero-journey.deck-ready .gallery-deck-card {
+    transition-property: left, top, width, height, border-radius, transform, opacity, box-shadow;
+    transition-duration:
+        var(--deck-spring-duration), var(--deck-spring-duration),
+        var(--deck-spring-duration), var(--deck-spring-duration),
+        var(--deck-spring-duration), var(--deck-spring-duration),
+        0.35s, 0.35s;
+    transition-timing-function: cubic-bezier(0.2, 0.8, 0.3, 1);
+    transition-timing-function: linear(0, 0.0429, 0.1394, 0.2564, 0.3751, 0.4855, 0.5829, 0.6661, 0.7354, 0.792, 0.8377, 0.8741, 0.9029, 0.9254, 0.943, 0.9565, 0.967, 0.975, 0.9811, 0.9858, 0.9893, 0.992, 0.994, 0.9955, 1);
+}
+
+.gallery-deck-card.is-active {
+    z-index: 1;
     left: var(--hero-left);
     top: var(--hero-top);
     width: var(--hero-width);
     height: var(--hero-height);
-    border-radius: var(--hero-radius);
-    overflow: hidden;
+    opacity: 1;
+    transform: translate3d(0, var(--deck-drag-y), 0);
     box-shadow: 0 28px 70px rgba(0, 0, 0, 0.28);
-    will-change: left, top, width, height, border-radius;
+    cursor: grab;
+    touch-action: none;
 }
 
-.hero-media img {
+.gallery-deck-card:focus-visible {
+    outline: 3px solid var(--color-moss-green);
+    outline-offset: 4px;
+}
+
+.gallery-deck-card.is-active:focus-visible { outline: none; }
+
+.gallery-deck-card img {
     display: block;
     width: 100%;
     height: 100%;
     object-fit: cover;
-    object-position: center;
+    pointer-events: none;
+    -webkit-user-drag: none;
+    transition: transform 0.78s cubic-bezier(0.34, 1.22, 0.64, 1);
 }
 
-.hero-media-shade {
+.gallery-deck-card.is-active img { transform: scale(1); }
+
+.gallery-card-tab {
+    position: absolute;
+    z-index: 3;
+    top: 3px;
+    right: clamp(14px, 2vw, 28px);
+    display: grid;
+    place-items: center;
+    min-width: 28px;
+    height: 12px;
+    padding: 0 7px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.9);
+    color: var(--color-text-dark);
+    font-family: var(--font-sans);
+    font-size: 0.55rem;
+    line-height: 1;
+    letter-spacing: 0.06em;
+    opacity: 0.88;
+    box-shadow: 0 2px 8px rgba(20, 16, 8, 0.12);
+    transition: opacity 0.25s ease, transform 0.25s ease;
+}
+
+.gallery-deck-card.is-active .gallery-card-tab {
+    opacity: 0;
+    transform: translateY(-4px);
+}
+
+.gallery-deck-card::after {
+    content: "";
     position: absolute;
     inset: 0;
     background:
         linear-gradient(180deg, rgba(15, 12, 8, 0.14) 0%, rgba(15, 12, 8, 0.08) 42%, rgba(15, 12, 8, 0.58) 100%),
         linear-gradient(90deg, rgba(15, 12, 8, 0.28), transparent 52%);
-    opacity: var(--hero-shade-opacity);
+    opacity: 0;
     pointer-events: none;
+}
+
+.gallery-deck-card.is-active::after { opacity: var(--hero-shade-opacity); }
+
+.gallery-deck-card.is-back-3 {
+    z-index: -2;
+    left: calc(var(--hero-left) + 24px);
+    top: calc(var(--hero-top) - 48px);
+    width: calc(var(--hero-width) - 48px);
+    transform: translateY(var(--gallery-stack-shift));
+}
+
+.gallery-deck-card.is-back-2 {
+    z-index: -1;
+    left: calc(var(--hero-left) + 15px);
+    top: calc(var(--hero-top) - 32px);
+    width: calc(var(--hero-width) - 30px);
+    transform: translateY(calc(var(--gallery-stack-shift) * 0.66));
+}
+
+.gallery-deck-card.is-back-1 {
+    z-index: 0;
+    left: calc(var(--hero-left) + 7px);
+    top: calc(var(--hero-top) - 16px);
+    width: calc(var(--hero-width) - 14px);
+    transform: translateY(calc(var(--gallery-stack-shift) * 0.33));
+}
+
+/* Waehrend des Ziehens folgt die Karte dem Zeiger ohne Verzoegerung. */
+.gallery-deck-card.is-active.is-dragging {
+    transition: none;
+    transform: translate3d(0, var(--deck-drag-y), 0) scale(1.05) rotate(2deg);
+    box-shadow: 0 34px 76px rgba(0, 0, 0, 0.32);
+    cursor: grabbing;
+}
+
+.gallery-scene-title {
+    position: absolute;
+    z-index: 4;
+    left: var(--hero-left);
+    top: calc(var(--hero-top) - 7rem);
+    margin: 0;
+    color: var(--color-kombu-green);
+    font-family: var(--font-script);
+    font-size: clamp(3.25rem, 4.6vw, 5rem);
+    font-weight: 400;
+    line-height: 1;
+    opacity: var(--gallery-title-opacity);
+    transform: translateY(var(--gallery-title-shift));
+    pointer-events: none;
+    will-change: left, top, opacity, transform;
+}
+
+.gallery-deck-hint {
+    position: absolute;
+    z-index: 4;
+    left: calc(var(--hero-left) + var(--hero-width));
+    top: calc(var(--hero-top) - 4.25rem);
+    margin: 0;
+    color: rgba(26, 26, 26, 0.62);
+    font-family: var(--font-sans);
+    font-size: 0.66rem;
+    line-height: 1;
+    letter-spacing: 0.13em;
+    text-transform: uppercase;
+    white-space: nowrap;
+    opacity: var(--gallery-title-opacity);
+    transform: translate(-100%, var(--gallery-title-shift));
+    pointer-events: none;
+}
+
+.gallery-deck-hint::before {
+    content: "↗";
+    display: inline-block;
+    margin-right: 0.55rem;
+    color: var(--color-moss-green);
+    font-size: 0.85rem;
 }
 
 .hero-copy {
@@ -257,6 +418,7 @@
 
 .gallery-preview-label {
     position: absolute;
+    z-index: 2;
     left: 12%;
     bottom: 9%;
     font-family: var(--font-sans);
@@ -266,6 +428,7 @@
 
 .gallery-preview-expand {
     position: absolute;
+    z-index: 2;
     right: 11%;
     bottom: 8%;
     display: grid;
@@ -278,6 +441,67 @@
 }
 
 .gallery-preview:hover .gallery-preview-expand { transform: translate(3px, -3px); }
+
+/* Context-aware action cursor */
+.action-cursor {
+    position: fixed;
+    z-index: 2000;
+    left: 0;
+    top: 0;
+    display: grid;
+    place-items: center;
+    width: 78px;
+    height: 78px;
+    border: 1px solid rgba(255, 255, 255, 0.72);
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.76);
+    color: var(--color-text-dark);
+    font-family: var(--font-sans);
+    font-size: 0.61rem;
+    font-weight: 600;
+    line-height: 1.15;
+    letter-spacing: 0.08em;
+    text-align: center;
+    text-transform: uppercase;
+    opacity: 0;
+    transform: translate3d(-200px, -200px, 0);
+    scale: 0.72;
+    pointer-events: none;
+    backdrop-filter: blur(10px);
+    box-shadow: 0 10px 30px rgba(20, 16, 8, 0.16);
+    transition:
+        opacity 0.2s ease,
+        scale 0.28s cubic-bezier(0.34, 1.35, 0.64, 1),
+        background-color 0.2s ease,
+        color 0.2s ease,
+        border-color 0.2s ease;
+    will-change: transform, opacity;
+}
+
+.action-cursor span { width: 56px; }
+
+.action-cursor.is-visible {
+    opacity: 1;
+    scale: 1;
+}
+
+.action-cursor.is-on-light {
+    border-color: rgba(53, 64, 36, 0.86);
+    background: rgba(53, 64, 36, 0.9);
+    color: var(--color-white);
+    box-shadow: 0 12px 32px rgba(53, 64, 36, 0.22);
+}
+
+@media (pointer: fine) {
+    .hero-journey.deck-ready .gallery-deck-card.is-active,
+    .gallery-preview {
+        cursor: none;
+    }
+}
+
+@media (pointer: coarse), (max-width: 992px) {
+    .action-cursor { display: none; }
+}
 
 /* Full gallery sheet */
 .gallery-dialog {
@@ -423,7 +647,7 @@ body.gallery-open { overflow: hidden; }
         overflow: hidden;
     }
 
-    .hero-media {
+    .gallery-deck-card.is-active {
         left: 0 !important;
         top: 0 !important;
         width: 100% !important;
@@ -2305,7 +2529,7 @@ ul {
     min-height: 1180px;
 }
 
-.hero-journey.is-static .hero-media {
+.hero-journey.is-static .gallery-deck-card.is-active {
     left: 0;
     top: 0;
     width: 100%;
@@ -2317,6 +2541,19 @@ ul {
     top: 48svh;
     opacity: 1;
     transform: translate(-50%, -50%);
+}
+
+.hero-journey.is-static .gallery-deck-card:not(.is-active),
+.hero-journey.is-static .gallery-scene-title,
+.hero-journey.is-static .gallery-deck-hint {
+    display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .gallery-deck-card,
+    .gallery-deck-card img {
+        transition-duration: 0.01ms;
+    }
 }
 
 .hero-logo-flight.is-static {

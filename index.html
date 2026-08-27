@@ -126,10 +126,26 @@
     <section id="home" class="hero-journey" aria-labelledby="hero-title">
         <span id="gallery" class="gallery-anchor" aria-hidden="true"></span>
         <div class="hero-stage">
-            <div class="hero-media">
-                <img src="assets/images/2026-01-16_gallery-01.jpeg" alt="Festlich gedeckte Tafeln in der Alten Hettner Fabrik" fetchpriority="high">
-                <div class="hero-media-shade"></div>
-            </div>
+            <h2 class="gallery-scene-title">Galerie</h2>
+            <p class="gallery-deck-hint">Karte ziehen</p>
+
+            <button class="gallery-deck-card is-back-3" type="button" data-gallery-card="3" aria-label="Galeriebild mit Blumenarrangement anzeigen" aria-pressed="false">
+                <img src="assets/images/2026-01-16_gallery-12.jpeg" alt="" draggable="false">
+                <span class="gallery-card-tab" aria-hidden="true">04</span>
+            </button>
+            <button class="gallery-deck-card is-back-2" type="button" data-gallery-card="2" aria-label="Galeriebild der industriellen Architektur anzeigen" aria-pressed="false">
+                <img src="assets/images/2026-01-16_gallery-07.jpeg" alt="" draggable="false">
+                <span class="gallery-card-tab" aria-hidden="true">03</span>
+            </button>
+            <button class="gallery-deck-card is-back-1" type="button" data-gallery-card="1" aria-label="Galeriebild der Tischdekoration anzeigen" aria-pressed="false">
+                <img src="assets/images/2026-01-16_gallery-02.jpeg" alt="" draggable="false">
+                <span class="gallery-card-tab" aria-hidden="true">02</span>
+            </button>
+
+            <button class="gallery-deck-card is-active" type="button" data-gallery-card="0" aria-label="Aktuelles Galeriebild: Festlich gedeckte Tafeln" aria-pressed="true">
+                <img src="assets/images/2026-01-16_gallery-01.jpeg" alt="Festlich gedeckte Tafeln in der Alten Hettner Fabrik" fetchpriority="high" draggable="false">
+                <span class="gallery-card-tab" aria-hidden="true">01</span>
+            </button>
 
             <div class="hero-copy">
                 <p class="hero-eyebrow">Eventlocation · Bad Münstereifel</p>
@@ -152,6 +168,10 @@
             </button>
         </div>
     </section>
+
+    <div class="action-cursor" aria-hidden="true">
+        <span>Ziehen</span>
+    </div>
 
     <!-- History Section -->
     <section id="history" class="section industrial-history">

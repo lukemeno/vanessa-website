@@ -70,6 +70,8 @@ document.addEventListener('DOMContentLoaded', function() {
     const heroTitle = document.getElementById('hero-title');
     const heroLogoFlight = document.querySelector('.hero-logo-flight');
     const logoPlaceholder = document.querySelector('.logo-placeholder');
+    const galleryDeckCards = [...document.querySelectorAll('.gallery-deck-card')];
+    const actionCursor = document.querySelector('.action-cursor');
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
     let heroFrameRequested = false;
     let logoSource = null;
@@ -128,9 +130,14 @@ document.addEventListener('DOMContentLoaded', function() {
         heroLogoFlight?.classList.toggle('is-static', staticLayout);
 
         if (staticLayout) {
+            heroJourney.classList.remove('deck-ready');
             galleryPreview.tabIndex = 0;
             galleryPreview.removeAttribute('aria-hidden');
             galleryPreview.style.pointerEvents = 'auto';
+            galleryDeckCards.forEach(card => {
+                card.tabIndex = -1;
+                card.style.pointerEvents = 'none';
+            });
             return;
         }
 
@@ -142,6 +149,8 @@ document.addEventListener('DOMContentLoaded', function() {
         const imageProgress = smoothstep(0.08, 0.74, progress);
         const copyProgress = smoothstep(0.06, 0.34, progress);
         const galleryProgress = smoothstep(0.42, 0.82, progress);
+        const stackProgress = smoothstep(0.3, 0.72, progress);
+        const galleryTitleProgress = smoothstep(0.34, 0.7, progress);
 
         renderLogoFlight(progress);
 
@@ -153,7 +162,8 @@ document.addEventListener('DOMContentLoaded', function() {
         const finalHeight = Math.min(viewportHeight * 0.62, 520, finalImageWidth / 1.65);
         const finalGroupWidth = finalImageWidth + gap + finalGalleryWidth;
         const finalLeft = (viewportWidth - finalGroupWidth) / 2;
-        const finalTop = (viewportHeight - finalHeight) / 2;
+        const titleClearance = clamp(viewportHeight * 0.045, 24, 40);
+        const finalTop = ((viewportHeight - finalHeight) / 2) + titleClearance;
 
         heroJourney.style.setProperty('--hero-left', `${lerp(0, finalLeft, imageProgress)}px`);
         heroJourney.style.setProperty('--hero-top', `${lerp(0, finalTop, imageProgress)}px`);
@@ -167,11 +177,21 @@ document.addEventListener('DOMContentLoaded', function() {
         heroJourney.style.setProperty('--gallery-width', `${finalGalleryWidth}px`);
         heroJourney.style.setProperty('--gallery-opacity', `${galleryProgress}`);
         heroJourney.style.setProperty('--gallery-shift', `${lerp(120, 0, galleryProgress)}px`);
+        heroJourney.style.setProperty('--gallery-stack-opacity', `${stackProgress}`);
+        heroJourney.style.setProperty('--gallery-stack-shift', `${lerp(24, 0, stackProgress)}px`);
+        heroJourney.style.setProperty('--gallery-title-opacity', `${galleryTitleProgress}`);
+        heroJourney.style.setProperty('--gallery-title-shift', `${lerp(18, 0, galleryTitleProgress)}px`);
 
         const galleryReady = galleryProgress > 0.92;
+        heroJourney.classList.toggle('deck-ready', galleryReady);
         galleryPreview.tabIndex = galleryReady ? 0 : -1;
         galleryPreview.toggleAttribute('aria-hidden', !galleryReady);
         galleryPreview.style.pointerEvents = galleryReady ? 'auto' : 'none';
+        galleryDeckCards.forEach(card => {
+            const grabbable = galleryReady && card.classList.contains('is-active');
+            card.tabIndex = grabbable ? 0 : -1;
+            card.style.pointerEvents = grabbable ? 'auto' : 'none';
+        });
     }
 
     function requestHeroRender() {
@@ -191,6 +211,168 @@ document.addEventListener('DOMContentLoaded', function() {
     }
 
     /* ----------------------------------------------------------------
+       Interactive Gallery Deck
+    ---------------------------------------------------------------- */
+    let activeGalleryCard = Math.max(0, galleryDeckCards.findIndex(card => card.classList.contains('is-active')));
+
+    function applyGalleryDeckState(nextIndex) {
+        activeGalleryCard = nextIndex;
+        const deckReady = heroJourney.classList.contains('deck-ready');
+
+        galleryDeckCards.forEach((card, index) => {
+            const distance = (activeGalleryCard - index + galleryDeckCards.length) % galleryDeckCards.length;
+            card.classList.remove('is-active', 'is-back-1', 'is-back-2', 'is-back-3');
+            card.classList.add(distance === 0 ? 'is-active' : `is-back-${distance}`);
+            card.setAttribute('aria-pressed', distance === 0 ? 'true' : 'false');
+            card.tabIndex = distance === 0 && deckReady ? 0 : -1;
+            card.style.pointerEvents = distance === 0 && deckReady ? 'auto' : 'none';
+        });
+    }
+
+    function rotateGalleryDeck() {
+        heroJourney.style.setProperty('--deck-drag-y', '0px');
+        applyGalleryDeckState((activeGalleryCard - 1 + galleryDeckCards.length) % galleryDeckCards.length);
+    }
+
+    /*
+       Die Karte kommt beim Ziehen nie frei: sie folgt dem Zeiger mit abnehmendem
+       Ertrag und federt zurueck. Das entspricht dragConstraints {top: 0, bottom: 0}
+       der Referenz -- der Zug ist eine Geste, kein Wegwerfen. Richtung und Weite
+       sind egal, jedes Loslassen rueckt den Stapel um eine Karte weiter.
+    */
+    const DECK_DRAG_THRESHOLD = 4;
+
+    function rubberBand(delta, dimension) {
+        const resistance = 0.55;
+        return (delta * resistance * dimension) / (dimension + (resistance * Math.abs(delta)));
+    }
+
+    let deckPointerId = null;
+    let deckDragStartY = 0;
+    let deckDragDistance = 0;
+
+    function beginDeckDrag(event) {
+        const card = event.currentTarget;
+        if (deckPointerId !== null || event.button > 0) return;
+        if (!card.classList.contains('is-active')) return;
+        if (!heroJourney.classList.contains('deck-ready')) return;
+
+        deckPointerId = event.pointerId;
+        deckDragStartY = event.clientY;
+        deckDragDistance = 0;
+        card.classList.add('is-dragging');
+
+        // Der Capture haelt den Zug auch dann bei der Karte, wenn der Zeiger sie
+        // verlaesst. Schlaegt er fehl, funktioniert das Ziehen weiterhin -- nur
+        // eben nur solange der Zeiger auf der Karte bleibt.
+        try {
+            card.setPointerCapture(deckPointerId);
+        } catch (error) {
+            console.debug('Pointer-Capture nicht verfuegbar:', error);
+        }
+    }
+
+    function moveDeckDrag(event) {
+        if (event.pointerId !== deckPointerId) return;
+        deckDragDistance = event.clientY - deckDragStartY;
+        const height = event.currentTarget.offsetHeight || 1;
+        heroJourney.style.setProperty('--deck-drag-y', `${rubberBand(deckDragDistance, height)}px`);
+    }
+
+    function finishDeckDrag(card, rotates) {
+        if (card.hasPointerCapture(deckPointerId)) card.releasePointerCapture(deckPointerId);
+        deckPointerId = null;
+        deckDragDistance = 0;
+        card.classList.remove('is-dragging');
+
+        if (rotates) {
+            rotateGalleryDeck();
+        } else {
+            heroJourney.style.setProperty('--deck-drag-y', '0px');
+        }
+    }
+
+    function endDeckDrag(event) {
+        if (event.pointerId !== deckPointerId) return;
+        const rotates = event.type === 'pointerup' && Math.abs(deckDragDistance) > DECK_DRAG_THRESHOLD;
+        finishDeckDrag(event.currentTarget, rotates);
+    }
+
+    galleryDeckCards.forEach(card => {
+        card.addEventListener('pointerdown', beginDeckDrag);
+        card.addEventListener('pointermove', moveDeckDrag);
+        card.addEventListener('pointerup', endDeckDrag);
+        card.addEventListener('pointercancel', endDeckDrag);
+
+        // Ohne Maus bleibt der Stapel sonst unbedienbar.
+        card.addEventListener('keydown', event => {
+            if (event.key !== 'Enter' && event.key !== ' ') return;
+            if (!card.classList.contains('is-active')) return;
+            event.preventDefault();
+            rotateGalleryDeck();
+        });
+    });
+
+    // Sicherheitsnetz: geht das Loslassen ausserhalb der Karte verloren, bliebe der
+    // Stapel sonst dauerhaft im Zieh-Zustand. Die Karte selbst behandelt den Regelfall
+    // zuerst und setzt deckPointerId zurueck, deshalb greift das hier nur im Ausnahmefall.
+    window.addEventListener('pointerup', event => {
+        if (deckPointerId === null || event.pointerId !== deckPointerId) return;
+        finishDeckDrag(galleryDeckCards[activeGalleryCard], Math.abs(deckDragDistance) > DECK_DRAG_THRESHOLD);
+    });
+
+    /* ----------------------------------------------------------------
+       Context-aware Hover Cursor
+    ---------------------------------------------------------------- */
+    let cursorTargetX = -200;
+    let cursorTargetY = -200;
+    let cursorCurrentX = -200;
+    let cursorCurrentY = -200;
+    let cursorFrame = null;
+
+    function renderActionCursor() {
+        cursorCurrentX += (cursorTargetX - cursorCurrentX) * 0.24;
+        cursorCurrentY += (cursorTargetY - cursorCurrentY) * 0.24;
+        actionCursor.style.transform = `translate3d(${cursorCurrentX - 39}px, ${cursorCurrentY - 39}px, 0)`;
+
+        if (Math.abs(cursorTargetX - cursorCurrentX) > 0.1 || Math.abs(cursorTargetY - cursorCurrentY) > 0.1) {
+            cursorFrame = window.requestAnimationFrame(renderActionCursor);
+        } else {
+            cursorFrame = null;
+        }
+    }
+
+    function moveActionCursor(event) {
+        cursorTargetX = event.clientX;
+        cursorTargetY = event.clientY;
+        if (!cursorFrame) cursorFrame = window.requestAnimationFrame(renderActionCursor);
+    }
+
+    function showActionCursor(event, onLightSurface = false) {
+        if (!actionCursor || event.pointerType === 'touch') return;
+        cursorCurrentX = event.clientX;
+        cursorCurrentY = event.clientY;
+        moveActionCursor(event);
+        actionCursor.classList.toggle('is-on-light', onLightSurface);
+        actionCursor.classList.add('is-visible');
+    }
+
+    function hideActionCursor() {
+        actionCursor?.classList.remove('is-visible');
+    }
+
+    function bindActionCursor(element, onLightSurface) {
+        if (!element || !actionCursor) return;
+        element.addEventListener('pointerenter', event => showActionCursor(event, onLightSurface));
+        element.addEventListener('pointermove', moveActionCursor);
+        element.addEventListener('pointerleave', hideActionCursor);
+        element.addEventListener('click', hideActionCursor);
+    }
+
+    galleryDeckCards.forEach(card => bindActionCursor(card, false));
+    bindActionCursor(galleryPreview, true);
+
+    /* ----------------------------------------------------------------
        Full Gallery Dialog
     ---------------------------------------------------------------- */
     const galleryDialog = document.getElementById('gallery-dialog');
@@ -198,6 +380,7 @@ document.addEventListener('DOMContentLoaded', function() {
 
     function openGallery() {
         if (!galleryDialog || galleryDialog.open) return;
+        hideActionCursor();
         galleryDialog.showModal();
         galleryDialog.scrollTop = 0;
         document.body.classList.add('gallery-open');
