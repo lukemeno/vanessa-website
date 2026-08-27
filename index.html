@@ -174,21 +174,65 @@
     </div>
 
     <!-- History Section -->
-    <section id="history" class="section industrial-history">
-        <div class="container">
-            <div class="history-content fade-in">
-                <h2 class="script-font text-center text-accent">Geschichte</h2>
-                <div class="history-marks" aria-label="Historische Eckdaten">
-                    <span>1901</span>
-                    <span>1913</span>
-                    <span>Heute</span>
-                </div>
-                <div class="history-text-block">
-                    <p>Die ehemalige Bohrmaschinenfabrik Hettner war zu Beginn des 20. Jahrhunderts einer der bedeutendsten Arbeitgeber der Region Euskirchen und ein prägender Teil der industriellen Entwicklung rund um Bad Münstereifel. Zum Unternehmen gehörten neben der Produktionshalle auch eine Ankerwicklerei sowie eine eigene Schreinerei – Ausdruck von handwerklicher Präzision, technischer Stärke und Innovationsgeist.</p>
-                    <p>Gegründet wurde das Unternehmen im Jahr 1901 in Bad Münstereifel von Erich Hettner. Bereits wenige Jahre später erlangte die Fabrik internationale Bekanntheit: Bis 1913 wurden rund 1.000 Bohrmaschinen gefertigt, die für ihre Größe und Leistungsfähigkeit weltweit geschätzt wurden.</p>
-                    <p>Ein sichtbares Zeichen dieser Geschichte ist bis heute erhalten geblieben: Eine der großen Radialbohrmaschinen wurde aufgrund ihrer historischen Bedeutung als Industriedenkmal in der Mitte eines Kreisverkehrs an der B 51 nahe Bad Münstereifel aufgestellt.</p>
-                    <p>Die historische Produktionshalle, gelegen an der B 51 zwischen Köln und Trier, kurz vor Bad Münstereifel, trägt diesen Geist bis heute in sich. Wo einst Industriegeschichte geschrieben wurde, ist ein Ort entstanden, der Raum für Begegnungen, Emotionen und neue Erinnerungen bietet – eine außergewöhnliche Kulisse für Hochzeiten mit Charakter, Tiefe und Geschichte.</p>
-                </div>
+    <section id="history" class="section history-path" aria-labelledby="history-heading">
+        <canvas class="history-path-surface" aria-hidden="true"></canvas>
+        <div class="history-path-veil" aria-hidden="true"></div>
+
+        <div class="container history-path-inner">
+            <div class="history-path-head fade-in">
+                <span>Alte Hettner Fabrik</span>
+                <span>Bad Münstereifel</span>
+            </div>
+
+            <div class="history-path-intro fade-in">
+                <h2 id="history-heading">Geschichte</h2>
+                <p>Aus einer Bohrmaschinenfabrik wurde ein Ort für Eure Feier.</p>
+                <span class="history-path-badge">1901 – heute</span>
+            </div>
+
+            <div class="history-path-track">
+                <svg class="history-path-line" aria-hidden="true" preserveAspectRatio="none">
+                    <path class="history-path-line-base" fill="none" />
+                    <path class="history-path-line-draw" fill="none" pathLength="1" />
+                </svg>
+
+                <ol class="history-stations">
+                    <li class="history-station" data-side="left">
+                        <span class="history-station-node" aria-hidden="true"></span>
+                        <div class="history-station-body">
+                            <h3>Gründung der Bohrmaschinenfabrik</h3>
+                            <p>Erich Hettner gründet das Unternehmen in Bad Münstereifel. Dazu gehören eine Ankerwicklerei und eine eigene Schreinerei.</p>
+                            <span class="history-station-year">1901</span>
+                        </div>
+                    </li>
+
+                    <li class="history-station" data-side="right">
+                        <span class="history-station-node" aria-hidden="true"></span>
+                        <div class="history-station-body">
+                            <h3>Rund 1.000 Maschinen</h3>
+                            <p>Bis 1913 verlassen etwa 1.000 Bohrmaschinen die Halle – weltweit geschätzt für Größe und Leistungsfähigkeit.</p>
+                            <span class="history-station-year">1913</span>
+                        </div>
+                    </li>
+
+                    <li class="history-station" data-side="left">
+                        <span class="history-station-node" aria-hidden="true"></span>
+                        <div class="history-station-body">
+                            <h3>Eine Maschine wird zum Denkmal</h3>
+                            <p>Eine der großen Radialbohrmaschinen steht bis heute als Industriedenkmal in einem Kreisverkehr an der B 51.</p>
+                            <span class="history-station-year">Denkmal</span>
+                        </div>
+                    </li>
+
+                    <li class="history-station" data-side="right">
+                        <span class="history-station-node" aria-hidden="true"></span>
+                        <div class="history-station-body">
+                            <h3>Die Halle trägt neue Erinnerungen</h3>
+                            <p>Wo einst Industriegeschichte geschrieben wurde, ist eine Kulisse für Hochzeiten mit Charakter und Tiefe entstanden.</p>
+                            <span class="history-station-year">Heute</span>
+                        </div>
+                    </li>
+                </ol>
             </div>
         </div>
     </section>
@@ -566,5 +610,6 @@
     </dialog>
 
     <script src="script.js"></script>
+    <script src="history-scene.js" defer></script>
 </body>
 </html>

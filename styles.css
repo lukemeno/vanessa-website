@@ -1410,61 +1410,289 @@ ul {
     font-size: 1.1rem;
 }
 
-/* History Section */
-.history-content {
-    max-width: 800px;
-    margin: 0 auto;
-}
+/* History Section — Variante C: Serpentinen-Pfad
+   ------------------------------------------------------------------
+   Richtung: Industrial Brutalism, dunkel. Die Geschichte laeuft als
+   Pfad durch die Section: vier Stationen alternierend links und
+   rechts, verbunden durch eine Linie, die sich beim Scrollen zeichnet.
+   Der Untergrund ist eine prozedural gerenderte Metallpatina
+   (WebGL, siehe history-scene.js) — kein Bild-Asset, kein Framework.
 
-.industrial-history {
+   Faellt WebGL aus oder ist Bewegung reduziert, bleibt der
+   CSS-Verlauf darunter als vollwertiger Untergrund stehen.
+   ------------------------------------------------------------------ */
+
+.history-path {
+    --line: rgba(229, 215, 196, 0.85);
+    --line-dim: rgba(229, 215, 196, 0.14);
+
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    color: var(--color-bone);
     background:
-        linear-gradient(135deg, rgba(53, 64, 36, 0.98), rgba(40, 33, 17, 0.98));
-    color: var(--color-bone);
+        radial-gradient(120% 80% at 50% 0%, rgba(76, 61, 25, 0.55), transparent 60%),
+        linear-gradient(168deg, #1b1f14 0%, #14170f 45%, #100f0a 100%);
 }
 
-.industrial-history .text-accent,
-.industrial-history h2 {
-    color: var(--color-bone);
+.history-path-surface {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -2;
+    opacity: 0;
+    transition: opacity 1.2s ease-out;
 }
 
-.industrial-history .history-content {
-    max-width: 1080px;
+.history-path-surface.is-live {
+    opacity: 1;
 }
 
-.history-marks {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    margin: var(--spacing-md) 0;
-    border-top: 1px solid rgba(229, 215, 196, 0.28);
-    border-bottom: 1px solid rgba(229, 215, 196, 0.28);
+/* Vignette und Abdunklung halten den Text lesbar, egal wie die
+   Textur darunter gerade steht. */
+.history-path-veil {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background:
+        radial-gradient(90% 70% at 50% 45%, transparent 0%, rgba(10, 12, 8, 0.55) 100%),
+        linear-gradient(180deg, rgba(10, 12, 8, 0.55) 0%, transparent 22%, transparent 78%, rgba(10, 12, 8, 0.65) 100%);
 }
 
-.history-marks span {
-    padding: var(--spacing-sm);
-    font-family: var(--font-serif);
-    font-size: clamp(2.4rem, 7vw, 5.6rem);
-    color: rgba(229, 215, 196, 0.72);
+.history-path-inner {
+    position: relative;
+    z-index: 1;
+}
+
+.history-path-head {
+    display: flex;
+    justify-content: space-between;
+    gap: var(--spacing-sm);
+    font-family: var(--font-sans);
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: rgba(229, 215, 196, 0.5);
+}
+
+.history-path-intro {
+    max-width: 46rem;
+    margin: clamp(3rem, 8vw, 6rem) auto clamp(2.5rem, 6vw, 4.5rem);
     text-align: center;
 }
 
-.history-marks span + span {
-    border-left: 1px solid rgba(229, 215, 196, 0.22);
+.history-path-intro h2 {
+    margin: 0 0 var(--spacing-sm);
+    font-family: var(--font-serif);
+    font-size: clamp(2.4rem, 6vw, 4.2rem);
+    font-weight: 400;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--color-bone);
 }
 
-.industrial-history .history-text-block {
-    columns: 2;
-    column-gap: var(--spacing-lg);
+.history-path-intro p {
+    margin: 0 0 var(--spacing-md);
+    font-size: clamp(1rem, 1.6vw, 1.15rem);
+    line-height: 1.6;
+    color: rgba(229, 215, 196, 0.72);
 }
 
-.industrial-history .history-text-block p {
+.history-path-badge {
+    display: inline-block;
+    padding: 0.7em 1.8em;
+    border: 1px solid rgba(229, 215, 196, 0.35);
+    border-radius: 999px;
+    font-family: var(--font-sans);
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    font-variant-numeric: tabular-nums;
     color: rgba(229, 215, 196, 0.9);
 }
 
-.history-content h2 {
-    font-size: 3.5rem;
-    margin-bottom: var(--spacing-md);
+.history-path-track {
+    position: relative;
+    max-width: 1000px;
+    margin: 0 auto;
 }
 
+.history-path-line {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+    pointer-events: none;
+}
+
+.history-path-line path {
+    /* haelt die Strichstaerke unabhaengig von der viewBox-Skalierung */
+    vector-effect: non-scaling-stroke;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.history-path-line-base {
+    stroke: var(--line-dim);
+    stroke-width: 1.5;
+}
+
+.history-path-line-draw {
+    stroke: var(--line);
+    stroke-width: 1.5;
+    stroke-dasharray: 1;
+    stroke-dashoffset: var(--draw-offset, 1);
+}
+
+.history-stations {
+    position: relative;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.history-station {
+    position: relative;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--spacing-md);
+    padding-bottom: clamp(3.5rem, 8vw, 6rem);
+}
+
+.history-station[data-side="left"] .history-station-body {
+    grid-column: 1;
+    padding-right: var(--spacing-md);
+}
+
+.history-station[data-side="right"] .history-station-body {
+    grid-column: 2;
+    padding-left: var(--spacing-md);
+    text-align: right;
+}
+
+/* Der Knoten sitzt auf der Linie, unterhalb des Textblocks am aeusseren
+   Rand — so kreuzt die Kurve den Freiraum zwischen den Stationen und
+   nicht den Text. Seine Position ist die Vorlage, aus der das Skript
+   den Pfad berechnet, nicht umgekehrt. */
+.history-station-node {
+    position: absolute;
+    bottom: clamp(1.4rem, 3.5vw, 2.6rem);
+    width: 14px;
+    height: 14px;
+    margin: 0 0 0 -7px;
+    border-radius: 50%;
+    background-color: rgba(229, 215, 196, 0.25);
+    box-shadow: 0 0 0 1px rgba(229, 215, 196, 0.3);
+    transition: background-color 0.45s ease-out, box-shadow 0.45s ease-out,
+        transform 0.45s cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+
+.history-station[data-side="left"] .history-station-node { left: 15%; }
+.history-station[data-side="right"] .history-station-node { left: 85%; }
+
+.history-station.is-lit .history-station-node {
+    background-color: var(--color-bone);
+    box-shadow: 0 0 0 1px rgba(229, 215, 196, 0.55),
+        0 0 18px 3px rgba(229, 215, 196, 0.35);
+    transform: scale(1.15);
+}
+
+.history-station-body {
+    opacity: 0.42;
+    transform: translateY(12px);
+    transition: opacity 0.6s ease-out, transform 0.6s cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+
+.history-station.is-lit .history-station-body {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.history-station-body h3 {
+    margin: 0 0 0.6em;
+    font-family: var(--font-sans);
+    font-size: clamp(0.78rem, 1.3vw, 0.88rem);
+    font-weight: 700;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--color-bone);
+}
+
+.history-station-body p {
+    margin: 0 0 0.8em;
+    font-size: 0.92rem;
+    font-style: italic;
+    line-height: 1.65;
+    color: rgba(229, 215, 196, 0.68);
+}
+
+.history-station-year {
+    font-family: var(--font-sans);
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    font-variant-numeric: tabular-nums;
+    color: var(--color-moss-green);
+}
+
+@media (max-width: 768px) {
+    .history-station {
+        grid-template-columns: 1fr;
+        padding: var(--spacing-md) 0;
+    }
+
+    .history-station[data-side="left"] .history-station-body,
+    .history-station[data-side="right"] .history-station-body {
+        grid-column: 1;
+        padding: 0 0 0 var(--spacing-md);
+        text-align: left;
+    }
+
+    /* Auf schmalen Viewports wird aus der Serpentine eine gerade
+       Achse links. Der Knoten gehoert dann auf Hoehe der Titelzeile,
+       nicht unter den Textblock. */
+    .history-station[data-side="left"] .history-station-node,
+    .history-station[data-side="right"] .history-station-node {
+        left: 0;
+        top: 0.42rem;
+        bottom: auto;
+    }
+
+    .history-path-head {
+        flex-direction: column;
+        gap: var(--spacing-xs);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .history-path-line-draw {
+        stroke-dashoffset: 0;
+    }
+
+    .history-station-body {
+        opacity: 1;
+        transform: none;
+        transition: none;
+    }
+
+    .history-station-node {
+        transition: none;
+    }
+
+    .history-path-surface {
+        display: none;
+    }
+}
+
+/* Altlast: .history-text-block wird ausserhalb der Geschichte-Section
+   noch von der FAQ-Liste (index.html) mitbenutzt. Regel bleibt deshalb
+   erhalten, bis die FAQ eine eigene Klasse bekommt. */
 .history-text-block {
     text-align: left;
 }
@@ -2283,9 +2511,6 @@ ul {
         border-top: 1px solid rgba(76, 61, 25, 0.14);
     }
 
-    .industrial-history .history-text-block {
-        columns: 1;
-    }
 
     .production-services .services-grid {
         grid-template-columns: 1fr;
