@@ -25,6 +25,76 @@ document.addEventListener('DOMContentLoaded', function() {
     fadeElements.forEach(element => {
         appearOnScroll.observe(element);
     });
+
+    /* ----------------------------------------------------------------
+       Leistungen: weich ausweichende Prozesslinie
+    ---------------------------------------------------------------- */
+    const servicesTimeline = document.querySelector('.services-timeline');
+
+    if (servicesTimeline) {
+        const serviceSteps = Array.from(servicesTimeline.querySelectorAll('.service-step'));
+        const servicePath = servicesTimeline.querySelector('.services-path-line');
+        const serviceMotionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+        const serviceY = [80, 240, 400, 560];
+        let currentServiceX = serviceSteps.map((_, index) => index === 0 ? 54 : 22);
+        let targetServiceX = [...currentServiceX];
+        let serviceAnimationFrame = null;
+
+        function buildServicePath(points) {
+            const segments = [`M ${points[0].toFixed(2)} 0`, `L ${points[0].toFixed(2)} ${serviceY[0]}`];
+
+            for (let index = 0; index < points.length - 1; index += 1) {
+                const startY = serviceY[index];
+                const endY = serviceY[index + 1];
+                const controlOffset = (endY - startY) * 0.52;
+                segments.push(`C ${points[index].toFixed(2)} ${(startY + controlOffset).toFixed(2)}, ${points[index + 1].toFixed(2)} ${(endY - controlOffset).toFixed(2)}, ${points[index + 1].toFixed(2)} ${endY}`);
+            }
+
+            segments.push(`L ${points[points.length - 1].toFixed(2)} 640`);
+            return segments.join(' ');
+        }
+
+        function drawServicePath() {
+            serviceAnimationFrame = null;
+            let moving = false;
+
+            currentServiceX = currentServiceX.map((value, index) => {
+                const difference = targetServiceX[index] - value;
+                if (Math.abs(difference) > 0.04) moving = true;
+                return serviceMotionQuery.matches ? targetServiceX[index] : value + difference * 0.13;
+            });
+
+            servicePath.setAttribute('d', buildServicePath(currentServiceX));
+
+            if (moving && !serviceMotionQuery.matches) {
+                serviceAnimationFrame = window.requestAnimationFrame(drawServicePath);
+            }
+        }
+
+        function activateService(index) {
+            servicesTimeline.dataset.activeService = String(index);
+            targetServiceX = serviceSteps.map((_, stepIndex) => stepIndex === index ? 54 : 22);
+
+            serviceSteps.forEach((step, stepIndex) => {
+                const isActive = stepIndex === index;
+                step.classList.toggle('is-active', isActive);
+                step.setAttribute('aria-pressed', String(isActive));
+            });
+
+            if (serviceAnimationFrame === null) {
+                serviceAnimationFrame = window.requestAnimationFrame(drawServicePath);
+            }
+        }
+
+        serviceSteps.forEach((step, index) => {
+            step.addEventListener('mouseenter', () => activateService(index));
+            step.addEventListener('focus', () => activateService(index));
+            step.addEventListener('click', () => activateService(index));
+        });
+
+        serviceMotionQuery.addEventListener('change', () => activateService(Number(servicesTimeline.dataset.activeService)));
+        servicePath.setAttribute('d', buildServicePath(currentServiceX));
+    }
     
     /* ----------------------------------------------------------------
        Header Scroll Effect
