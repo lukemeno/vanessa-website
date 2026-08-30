@@ -504,29 +504,109 @@ document.addEventListener('DOMContentLoaded', function() {
     });
 
     /* ----------------------------------------------------------------
-       Team Cards Keyboard Accessibility
+       Team: Person waehlen, Buehne fuer den Resttext umdrehen
     ---------------------------------------------------------------- */
-    const teamCards = document.querySelectorAll('.team-card');
+    const teamSection = document.querySelector('.team-section');
 
-    function syncTeamCardState(card) {
-        card.setAttribute('aria-pressed', card.classList.contains('flipped') ? 'true' : 'false');
-    }
+    if (teamSection) {
+        const people = teamSection.querySelectorAll('.team-person');
+        const figures = teamSection.querySelectorAll('.team-stage-figure');
+        const quotes = teamSection.querySelectorAll('.team-quote');
+        const stage = teamSection.querySelector('.team-stage');
+        const stageFront = teamSection.querySelector('.team-stage-front');
+        const stageBack = teamSection.querySelector('.team-stage-back');
+        const moreButton = teamSection.querySelector('.team-bio-more');
 
-    teamCards.forEach(card => {
-        syncTeamCardState(card);
+        // Die Rueckseite braucht je nach Spaltenbreite mehr Hoehe als das Bild.
+        // Ohne gemessene Hoehe wuerde der Text bei schmalen Fenstern abgeschnitten.
+        function applyStageHeight() {
+            if (!stage) return;
 
-        card.addEventListener('click', () => {
-            syncTeamCardState(card);
-        });
-
-        card.addEventListener('keydown', (event) => {
-            if (event.key === 'Enter' || event.key === ' ') {
-                event.preventDefault();
-                card.classList.toggle('flipped');
-                syncTeamCardState(card);
+            if (window.matchMedia('(max-width: 992px)').matches) {
+                stage.style.height = '';
+                return;
             }
+
+            const text = stageBack ? stageBack.firstElementChild : null;
+
+            if (stage.classList.contains('is-flipped') && text) {
+                stage.style.height = text.scrollHeight + 'px';
+                return;
+            }
+
+            // Die Vorderseite liegt absolut im Container - ihre Hoehe waere nur
+            // die zuletzt gesetzte. Deshalb kurz die Inline-Hoehe entfernen,
+            // damit das aspect-ratio aus dem CSS die natuerliche Hoehe liefert.
+            const bisher = stage.style.height;
+            stage.style.height = '';
+            const natuerlich = stage.offsetHeight;
+
+            if (bisher) {
+                stage.style.height = bisher;
+                void stage.offsetHeight;
+            }
+
+            stage.style.height = natuerlich + 'px';
+        }
+
+        function flipStage(open) {
+            if (!stage) return;
+            stage.classList.toggle('is-flipped', open);
+            applyStageHeight();
+
+            if (moreButton) {
+                moreButton.setAttribute('aria-expanded', String(open));
+                moreButton.textContent = open ? 'Weniger anzeigen' : 'Weiterlesen';
+            }
+        }
+
+        function activateTeamPerson(key) {
+            // Ein Personenwechsel zeigt immer erst wieder das Bild.
+            flipStage(false);
+
+            people.forEach(person => {
+                const isActive = person.dataset.teamPerson === key;
+                person.classList.toggle('is-active', isActive);
+                person.querySelector('.team-person-toggle')
+                      .setAttribute('aria-expanded', String(isActive));
+            });
+
+            figures.forEach(figure => {
+                const isActive = figure.dataset.teamFigure === key;
+                figure.classList.toggle('is-active', isActive);
+                figure.setAttribute('aria-hidden', String(!isActive));
+            });
+
+            quotes.forEach(quote => {
+                const isActive = quote.dataset.teamQuote === key;
+                quote.classList.toggle('is-active', isActive);
+                quote.setAttribute('aria-hidden', String(!isActive));
+            });
+        }
+
+        teamSection.querySelectorAll('.team-person-toggle').forEach(toggle => {
+            toggle.addEventListener('click', () => {
+                activateTeamPerson(toggle.dataset.teamTarget);
+            });
         });
-    });
+
+        if (moreButton) {
+            moreButton.addEventListener('click', () => {
+                const open = !stage.classList.contains('is-flipped');
+                flipStage(open);
+
+                // Der Text erscheint raeumlich woanders als der Ausloeser -
+                // ohne Fokuswechsel muesste man ihn blind suchen.
+                if (open && stageBack && stageBack.firstElementChild) {
+                    stageBack.firstElementChild.focus({ preventScroll: true });
+                }
+            });
+        }
+
+        window.addEventListener('resize', applyStageHeight);
+        window.addEventListener('load', applyStageHeight);
+        applyStageHeight();
+    }
 
     /* ----------------------------------------------------------------
        Form Handling

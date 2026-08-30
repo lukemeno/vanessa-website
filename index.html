@@ -16,7 +16,7 @@
     <meta name="twitter:title" content="Hochzeitslocation Bad Münstereifel | Alte Hettner Fabrik">
     <meta name="twitter:description" content="Industrial-Eventlocation mit Geschichte für Hochzeiten, freie Trauungen und private Feiern in Bad Münstereifel.">
     <title>Hochzeitslocation Bad Münstereifel | Alte Hettner Fabrik</title>
-    <link rel="stylesheet" href="styles.css?v=20260828-services">
+    <link rel="stylesheet" href="styles.css?v=20260830-teamflip">
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
@@ -297,98 +297,93 @@
     </section>
 
     <!-- Team Section -->
-    <section id="about" class="section bg-light team-section">
+    <section id="about" class="section bg-light team-section" aria-labelledby="team-heading">
         <div class="container">
-            <h2 class="script-font text-center text-accent fade-in team-section-title">Team</h2>
-            <p class="team-intro fade-in">
-                Mit viel Herz, Erfahrung und Blick fürs Detail begleiten wir Euch von der ersten Idee bis zum großen Tag.
-            </p>
-            <p class="team-interaction-hint fade-in">
-                <i class="fas fa-hand-pointer" aria-hidden="true"></i>
-                Karten anklicken oder antippen, um mehr zu erfahren
-            </p>
-            <div class="team-grid">
 
-                <div class="team-card fade-in delay-1" onclick="this.classList.toggle('flipped')" tabindex="0" role="button" aria-label="Teamkarte von Vanessa umdrehen">
-                    <div class="team-card-inner">
-                        <div class="team-card-front">
-                            <div class="portrait-placeholder">
-                                <span class="initial">V</span>
-                                <span class="placeholder-text">Foto folgt</span>
-                            </div>
-                            <h3 class="team-name">Vanessa</h3>
-                            <p class="team-role">Eventmanagerin</p>
-                        </div>
-                        <div class="team-card-back">
-                            <div class="team-card-back-content">
+            <div class="team-header fade-in">
+                <div class="team-header-lead">
+                    <p class="team-kicker">Die Menschen hinter der Location</p>
+                    <h2 id="team-heading" class="script-font text-accent team-section-title">Team</h2>
+                </div>
+                <p class="team-intro">
+                    Mit viel Herz, Erfahrung und Blick fürs Detail begleiten wir Euch von der ersten Idee bis zum großen Tag.
+                </p>
+            </div>
+
+            <div class="team-layout fade-in">
+
+                <ul class="team-people">
+
+                    <li class="team-person is-active" data-team-person="vanessa">
+                        <button type="button" class="team-person-toggle" aria-expanded="true" aria-controls="team-bio-vanessa" data-team-target="vanessa">
+                            <span class="team-person-index" aria-hidden="true">01</span>
+                            <span class="team-person-identity">
+                                <span class="team-name">Vanessa</span>
+                                <span class="team-role">Eventmanagerin</span>
+                            </span>
+                        </button>
+                        <div class="team-bio" id="team-bio-vanessa">
+                            <div class="team-bio-inner">
                                 <p>Mit der Alten Hettner Fabrik biete ich Euch nicht nur eine außergewöhnliche Eventlocation im Industrial Style, sondern einen Ort voller Charakter, Geschichte und kreativer Freiheit. Die rohe Industriearchitektur trifft hier auf moderne Eleganz – perfekt für Paare, die sich eine Hochzeit abseits des Gewöhnlichen wünschen.</p>
                                 <p>Meine Erfahrung aus Fotografie, Styling und dem Gastro-Eventbereich ermöglicht mir einen ganzheitlichen Blick auf Euren Hochzeitstag. Ich weiß, wie Räume wirken, wie Licht Stimmungen schafft, wie Details harmonieren – und wie wichtig ein reibungsloser Ablauf hinter den Kulissen ist. Genau dieses Zusammenspiel macht den Unterschied.</p>
                                 <p>Ich begleite Euch vom ersten Kontakt über die Besichtigung und gesamte Planungsphase bis hin zu Eurem großen Tag. Gemeinsam entwickeln wir ein stimmiges Gesamtkonzept, das zu Euch passt und Eure Persönlichkeit widerspiegelt.</p>
+                                <button type="button" class="team-bio-more" aria-expanded="false" aria-controls="team-stage-text-vanessa">Weiterlesen</button>
+                            </div>
+                        </div>
+                    </li>
+
+                    <li class="team-person" data-team-person="sebastian">
+                        <button type="button" class="team-person-toggle" aria-expanded="false" aria-controls="team-bio-sebastian" data-team-target="sebastian">
+                            <span class="team-person-index" aria-hidden="true">02</span>
+                            <span class="team-person-identity">
+                                <span class="team-name">Sebastian</span>
+                                <span class="team-role">Rolle folgt</span>
+                            </span>
+                        </button>
+                        <div class="team-bio" id="team-bio-sebastian">
+                            <div class="team-bio-inner">
+                                <p>Text folgt.</p>
+                            </div>
+                        </div>
+                    </li>
+
+                </ul>
+
+                <div class="team-stage">
+                    <div class="team-stage-inner">
+
+                        <div class="team-stage-front">
+                            <div class="team-stage-media">
+                                <div class="team-stage-figure is-active" data-team-figure="vanessa">
+                                    <img class="team-stage-photo"
+                                         src="assets/images/2026-08-29_team-vanessa.jpeg"
+                                         alt="Vanessa, Eventmanagerin der Alten Hettner Fabrik"
+                                         width="1365" height="2048" loading="lazy" decoding="async">
+                                </div>
+                                <div class="team-stage-figure" data-team-figure="sebastian" aria-hidden="true">
+                                    <div class="portrait-placeholder portrait-placeholder-large">
+                                        <span class="initial">S</span>
+                                        <span class="placeholder-text">Foto folgt</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <figure class="team-quote is-active" data-team-quote="vanessa">
+                                <blockquote>Gemeinsam erschaffen wir in der einzigartigen Atmosphäre der Alten Hettner Fabrik Erinnerungen, die bleiben.</blockquote>
+                                <figcaption>Vanessa</figcaption>
+                            </figure>
+                            <figure class="team-quote" data-team-quote="sebastian" aria-hidden="true"></figure>
+                        </div>
+
+                        <div class="team-stage-back">
+                            <div class="team-stage-text" id="team-stage-text-vanessa" data-team-text="vanessa" tabindex="-1">
                                 <p>Ich unterstütze Euch bei allen locationspezifischen Themen wie Trauung, Raum- und Lichtkonzept, Setting, Kulinarik, Service und Getränke. Durch meinen Hintergrund in Styling und Fotografie achte ich besonders auf Ästhetik, Blickachsen und die vielen kleinen Details, die Euren Tag nicht nur erlebbar, sondern auch zeitlos festgehalten machen.</p>
                                 <p>Gerne helfe ich Euch auch bei der Auswahl passender Dienstleister – von Floristik und Musik über Foto- und Videografie bis hin zu Entertainment und Übernachtungsmöglichkeiten – immer abgestimmt auf Euch und Eure Wünsche.</p>
                                 <p>Bei mir bekommt Ihr nicht nur eine Location, sondern persönliche Begleitung, Erfahrung und Sicherheit. Während Eurer Planungszeit begleite ich Euch eng, und am Hochzeitstag selbst bin ich – falls gewünscht – im Hintergrund für Euch da: als Ansprechpartnerin für Eure Gäste, mit Blick auf Konzept und Ablauf, damit Ihr jeden Moment entspannt genießen könnt.</p>
                                 <p>Gemeinsam erschaffen wir in der einzigartigen Atmosphäre der Alten Hettner Fabrik Erinnerungen, die bleiben.</p>
                                 <p class="highlight-text-inline">Ich freue mich darauf, Euch kennenzulernen und gemeinsam etwas Besonderes entstehen zu lassen.</p>
                             </div>
-                            <span class="team-card-back-hint"><i class="fas fa-undo"></i> Klicken zum Zurückdrehen</span>
                         </div>
-                    </div>
-                </div>
 
-                <div class="team-card fade-in delay-2" onclick="this.classList.toggle('flipped')" tabindex="0" role="button" aria-label="Teamkarte von Sebastian umdrehen">
-                    <div class="team-card-inner">
-                        <div class="team-card-front">
-                            <div class="portrait-placeholder">
-                                <span class="initial">S</span>
-                                <span class="placeholder-text">Foto folgt</span>
-                            </div>
-                            <h3 class="team-name">Sebastian</h3>
-                            <p class="team-role">Rolle folgt</p>
-                        </div>
-                        <div class="team-card-back">
-                            <div class="team-card-back-content">
-                                <p>Text folgt.</p>
-                            </div>
-                            <span class="team-card-back-hint"><i class="fas fa-undo"></i> Klicken zum Zurückdrehen</span>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="team-card fade-in delay-3" onclick="this.classList.toggle('flipped')" tabindex="0" role="button" aria-label="Teamkarte von Jana umdrehen">
-                    <div class="team-card-inner">
-                        <div class="team-card-front">
-                            <div class="portrait-placeholder">
-                                <span class="initial">J</span>
-                                <span class="placeholder-text">Foto folgt</span>
-                            </div>
-                            <h3 class="team-name">Jana</h3>
-                            <p class="team-role">Rolle folgt</p>
-                        </div>
-                        <div class="team-card-back">
-                            <div class="team-card-back-content">
-                                <p>Text folgt.</p>
-                            </div>
-                            <span class="team-card-back-hint"><i class="fas fa-undo"></i> Klicken zum Zurückdrehen</span>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="team-card fade-in delay-4" onclick="this.classList.toggle('flipped')" tabindex="0" role="button" aria-label="Teamkarte von Florian umdrehen">
-                    <div class="team-card-inner">
-                        <div class="team-card-front">
-                            <div class="portrait-placeholder">
-                                <span class="initial">F</span>
-                                <span class="placeholder-text">Foto folgt</span>
-                            </div>
-                            <h3 class="team-name">Florian</h3>
-                            <p class="team-role">Rolle folgt</p>
-                        </div>
-                        <div class="team-card-back">
-                            <div class="team-card-back-content">
-                                <p>Text folgt.</p>
-                            </div>
-                            <span class="team-card-back-hint"><i class="fas fa-undo"></i> Klicken zum Zurückdrehen</span>
-                        </div>
                     </div>
                 </div>
 
@@ -631,7 +626,7 @@
         </div>
     </dialog>
 
-    <script src="script.js?v=20260828-services"></script>
+    <script src="script.js?v=20260830-teamflip"></script>
     <script src="history-scene.js" defer></script>
 </body>
 </html>
