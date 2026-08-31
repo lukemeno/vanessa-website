@@ -279,13 +279,23 @@ document.addEventListener('DOMContentLoaded', function() {
 
         /* Rueckmeldung inline statt per alert(): ein blockierender Dialog
            reisst aus dem Formular heraus, laesst sich nicht gestalten und
-           ist auf dem Handy besonders stoerend. role="status" im Markup
-           sorgt dafuer, dass Screenreader den Text trotzdem ansagen. */
+           ist auf dem Handy besonders stoerend.
+
+           Reihenfolge ist hier wichtig: Ein Element mit hidden steht nicht
+           im Accessibility Tree, und eine aria-live-Region meldet nur
+           Aenderungen, die sie dort erlebt. Wird der Text vor dem Einblenden
+           gesetzt, bleibt die Ansage aus. Also erst sichtbar machen, dann
+           beschriften. */
         const zeigeStatus = (text, istFehler) => {
-            if (!statusFeld) return;
-            statusFeld.textContent = text;
+            if (!statusFeld) {
+                // Ohne Statusfeld bliebe das Absenden voellig stumm -
+                // dann lieber der alte Dialog als gar keine Rueckmeldung.
+                window.alert(text);
+                return;
+            }
             statusFeld.classList.toggle('is-error', Boolean(istFehler));
             statusFeld.hidden = false;
+            statusFeld.textContent = text;
         };
 
         contactForm.addEventListener('submit', async function(e) {
