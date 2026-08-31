@@ -615,9 +615,35 @@ document.addEventListener('DOMContentLoaded', function() {
     if (contactForm) {
         const submitButton = contactForm.querySelector('button[type="submit"]');
         const defaultButtonLabel = submitButton ? submitButton.textContent : '';
+        const statusFeld = document.getElementById('contactFormStatus');
+
+        /* Rueckmeldung inline statt per alert(): ein blockierender Dialog
+           reisst aus dem Formular heraus, laesst sich nicht gestalten und
+           ist auf dem Handy besonders stoerend.
+
+           Reihenfolge ist hier wichtig: Ein Element mit hidden steht nicht
+           im Accessibility Tree, und eine aria-live-Region meldet nur
+           Aenderungen, die sie dort erlebt. Wird der Text vor dem Einblenden
+           gesetzt, bleibt die Ansage aus. Also erst sichtbar machen, dann
+           beschriften. */
+        const zeigeStatus = (text, istFehler) => {
+            if (!statusFeld) {
+                // Ohne Statusfeld bliebe das Absenden voellig stumm -
+                // dann lieber der alte Dialog als gar keine Rueckmeldung.
+                window.alert(text);
+                return;
+            }
+            statusFeld.classList.toggle('is-error', Boolean(istFehler));
+            statusFeld.hidden = false;
+            statusFeld.textContent = text;
+        };
 
         contactForm.addEventListener('submit', async function(e) {
             e.preventDefault();
+
+            if (statusFeld) {
+                statusFeld.hidden = true;
+            }
 
             if (submitButton) {
                 submitButton.disabled = true;
@@ -647,10 +673,10 @@ document.addEventListener('DOMContentLoaded', function() {
                     throw new Error('Formular konnte nicht gesendet werden.');
                 }
 
-                alert('Vielen Dank für Ihre Nachricht! Wir melden uns schnellstmöglich zurück.');
+                zeigeStatus('Vielen Dank für Eure Nachricht! Wir melden uns schnellstmöglich zurück.', false);
                 contactForm.reset();
             } catch (error) {
-                alert('Beim Senden ist ein Fehler aufgetreten. Bitte versuchen Sie es erneut oder schreiben Sie direkt an vanessa@events-altehettnerfabrik.de.');
+                zeigeStatus('Beim Senden ist ein Fehler aufgetreten. Bitte versucht es erneut oder schreibt uns direkt an vanessa@events-altehettnerfabrik.de.', true);
             } finally {
                 if (submitButton) {
                     submitButton.disabled = false;
@@ -659,4 +685,46 @@ document.addEventListener('DOMContentLoaded', function() {
             }
         });
     }
+});
+
+
+/* ----------------------------------------------------------------
+   Leistungen: Karten-Karussell — Pfeile, Fortschritt, Tastatur
+---------------------------------------------------------------- */
+document.addEventListener('DOMContentLoaded', function () {
+    const rail = document.querySelector('.lc-rail');
+    if (!rail) return;
+
+    const arrows = Array.from(document.querySelectorAll('.lc-arrow'));
+    const bar = document.querySelector('.lc-progress-bar');
+    const cards = Array.from(rail.querySelectorAll('.lc-card'));
+
+    function step() {
+        const card = cards[0];
+        if (!card) return 320;
+        const gap = parseFloat(getComputedStyle(rail).columnGap) || 16;
+        return card.getBoundingClientRect().width + gap;
+    }
+
+    function sync() {
+        const max = rail.scrollWidth - rail.clientWidth;
+        const ratio = max > 0 ? rail.scrollLeft / max : 0;
+        const visible = rail.clientWidth / rail.scrollWidth;
+        bar.style.width = `${Math.min(visible * 100, 100)}%`;
+        bar.style.transform = `translateX(${ratio * (100 / Math.max(visible, 0.01) - 100)}%)`;
+        arrows.forEach((arrow) => {
+            const direction = Number(arrow.dataset.direction);
+            arrow.disabled = direction < 0 ? rail.scrollLeft <= 1 : rail.scrollLeft >= max - 1;
+        });
+    }
+
+    arrows.forEach((arrow) => {
+        arrow.addEventListener('click', () => {
+            rail.scrollBy({ left: Number(arrow.dataset.direction) * step(), behavior: 'smooth' });
+        });
+    });
+
+    rail.addEventListener('scroll', sync, { passive: true });
+    window.addEventListener('resize', sync);
+    sync();
 });

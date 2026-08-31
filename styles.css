@@ -1709,70 +1709,6 @@ ul {
 }
 
 /* Services Section */
-.production-services {
-    min-height: 100svh;
-    padding: clamp(6rem, 10vw, 10rem) 0;
-    overflow: clip;
-    background: var(--color-white);
-    color: var(--color-text-dark);
-}
-
-.services-shell {
-    width: min(100% - clamp(2.5rem, 8vw, 9rem), 1440px);
-    margin: 0 auto;
-    display: grid;
-    grid-template-columns: minmax(260px, 0.72fr) minmax(620px, 1.28fr);
-    gap: clamp(4rem, 9vw, 11rem);
-    align-items: start;
-}
-
-.services-intro {
-    position: sticky;
-    top: clamp(7rem, 13vh, 10rem);
-    padding-top: 0.35rem;
-}
-
-.services-intro h2 {
-    margin: 0 0 1.3rem;
-    font-size: clamp(4.4rem, 8vw, 9.5rem);
-    line-height: 0.78;
-    color: var(--color-cafe-noir);
-}
-
-.services-intro .section-subtitle {
-    width: min(100%, 330px);
-    margin: 0;
-    padding-top: 1.25rem;
-    border-top: 1px solid rgba(76, 61, 25, 0.22);
-    font-family: var(--font-sans);
-    font-size: clamp(0.72rem, 0.8vw, 0.86rem);
-    line-height: 1.4;
-    letter-spacing: 0.18em;
-    text-transform: uppercase;
-    color: rgba(26, 26, 26, 0.56);
-}
-
-.services-timeline {
-    --service-row-height: 160px;
-    position: relative;
-    min-height: 640px;
-}
-
-.services-path {
-    position: absolute;
-    inset: 0 auto 0 0;
-    width: 96px;
-    height: 640px;
-    overflow: visible;
-    pointer-events: none;
-}
-
-.services-path-line {
-    fill: none;
-    stroke: rgba(76, 61, 25, 0.18);
-    stroke-width: 1.5;
-    vector-effect: non-scaling-stroke;
-}
 
 .services-list {
     position: relative;
@@ -1784,87 +1720,6 @@ ul {
 
 .services-list li {
     min-height: var(--service-row-height);
-}
-
-.service-step {
-    position: relative;
-    width: 100%;
-    min-height: var(--service-row-height);
-    padding: 1.1rem 0 1.1rem 118px;
-    display: grid;
-    align-items: center;
-    border: 0;
-    border-radius: 0;
-    background: transparent;
-    color: inherit;
-    cursor: pointer;
-    text-align: left;
-    font: inherit;
-}
-
-.service-step::after {
-    content: "";
-    position: absolute;
-    right: 0;
-    bottom: 0;
-    left: 118px;
-    height: 1px;
-    background: rgba(76, 61, 25, 0.12);
-    transform: scaleX(0.32);
-    transform-origin: left;
-    transition: transform 600ms cubic-bezier(0.22, 1, 0.36, 1), background-color 300ms ease;
-}
-
-.service-dot {
-    position: absolute;
-    top: 50%;
-    left: 22px;
-    width: 11px;
-    height: 11px;
-    border-radius: 50%;
-    background: #d3d0ca;
-    transform: translate(-50%, -50%);
-    box-shadow: 0 0 0 0 rgba(136, 144, 99, 0);
-    transition: left 650ms cubic-bezier(0.22, 1, 0.36, 1), background-color 250ms ease, box-shadow 450ms ease, width 450ms cubic-bezier(0.22, 1, 0.36, 1), height 450ms cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-.service-copy {
-    display: grid;
-    grid-template-columns: minmax(0, 0.58fr) minmax(250px, 1fr);
-    column-gap: clamp(2rem, 5vw, 5rem);
-    align-items: center;
-    transition: transform 650ms cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-.service-index {
-    grid-column: 1 / -1;
-    margin: 0 0 0.45rem;
-    font-family: var(--font-sans);
-    font-size: 0.66rem;
-    line-height: 1;
-    letter-spacing: 0.2em;
-    color: rgba(26, 26, 26, 0.38);
-    transition: color 300ms ease;
-}
-
-.service-title {
-    display: block;
-    font-family: var(--font-serif);
-    font-size: clamp(1.55rem, 2.25vw, 2.55rem);
-    line-height: 1.02;
-    letter-spacing: -0.035em;
-    color: rgba(26, 26, 26, 0.68);
-    transition: color 300ms ease, transform 650ms cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-.service-description {
-    display: block;
-    max-width: 440px;
-    font-family: var(--font-serif);
-    font-size: clamp(0.92rem, 1.1vw, 1.08rem);
-    line-height: 1.52;
-    color: rgba(26, 26, 26, 0.42);
-    transition: color 300ms ease, transform 650ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .service-step:is(:hover, :focus-visible, .is-active) .service-dot {
@@ -1896,34 +1751,83 @@ ul {
     background: rgba(76, 61, 25, 0.2);
 }
 
-.service-step:focus-visible {
-    outline: none;
-}
-
-.service-step:focus-visible .service-title {
-    text-decoration: underline;
-    text-decoration-color: var(--color-moss-green);
-    text-decoration-thickness: 1px;
-    text-underline-offset: 0.22em;
-}
 
 /* Contact Section */
+/* Kontakt als Foto-Split: Bild links, Formular rechts, randlos ueber
+   die volle Breite. Der Container gibt seine Begrenzung dafuer auf. */
+.container-flush {
+    max-width: none;
+    padding: 0;
+}
+
+.contact-split {
+    padding: 0;
+}
+
 .contact-wrapper {
     display: grid;
-    grid-template-columns: minmax(0, 0.82fr) minmax(420px, 1fr);
-    gap: var(--spacing-lg);
-    align-items: start;
+    grid-template-columns: 1fr 1fr;
+    align-items: stretch;
+    min-height: 720px;
+}
+
+.contact-media {
+    position: relative;
+    display: flex;
+    align-items: flex-end;
+    overflow: hidden;
+    background: var(--color-cafe-noir);
+}
+
+.contact-media > img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* Abdunklung ueber dem ganzen Bild - sichert den Textkontrast
+   unabhaengig davon, welches Motiv spaeter eingesetzt wird. */
+.contact-media::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: rgba(53, 64, 36, 0.42);
+}
+
+.contact-media .contact-info {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    padding: var(--spacing-xl) var(--spacing-lg) var(--spacing-lg);
+    color: var(--color-bone);
+    background: linear-gradient(to top,
+        rgba(38, 46, 26, 0.96) 0%,
+        rgba(38, 46, 26, 0.88) 45%,
+        rgba(38, 46, 26, 0.55) 75%,
+        transparent 100%);
 }
 
 .contact-info h2 {
-    font-size: 4.2rem;
+    font-size: clamp(3.5rem, 7vw, 6rem);
     margin-bottom: var(--spacing-sm);
+    color: var(--color-bone);
 }
 
-.contact-info > p:not(.contact-kicker) {
+.contact-info .contact-kicker {
+    color: var(--color-tan);
+}
+
+.contact-info > p:not(.contact-kicker),
+.contact-media .contact-info {
     font-size: 1.18rem;
     line-height: 1.72;
-    color: rgba(26, 26, 26, 0.82);
+}
+
+.contact-media .contact-info > p:not(.contact-kicker) {
+    max-width: 34ch;
+    color: var(--color-bone);
 }
 
 .contact-highlights {
@@ -1965,6 +1869,42 @@ ul {
     color: var(--color-cafe-noir);
 }
 
+/* Auf dem Bild kehren sich die Kontraste um: helle Schrift,
+   helle Trennlinien, Tan statt Gruen fuer die Haken. */
+.contact-media .contact-highlights {
+    border-top-color: rgba(229, 215, 196, 0.3);
+    border-bottom-color: rgba(229, 215, 196, 0.3);
+}
+
+.contact-media .contact-highlights li,
+.contact-media .contact-details p {
+    color: var(--color-bone);
+}
+
+.contact-media .contact-highlights i,
+.contact-media .contact-details i {
+    color: var(--color-tan);
+}
+
+.contact-media .contact-details a {
+    color: var(--color-bone);
+}
+
+/* Die Adresse bricht auf schmalen Schirmen auf drei Zeilen um -
+   das Icon gehoert dann an die erste Zeile, nicht in die Mitte. */
+.contact-media .contact-details p {
+    align-items: flex-start;
+}
+
+.contact-media .contact-details i {
+    margin-top: 0.4rem;
+}
+
+/* Lange E-Mail-Adressen duerfen den Kasten nicht sprengen. */
+.contact-media .contact-details a {
+    overflow-wrap: anywhere;
+}
+
 .contact-form {
     background: var(--color-white);
     padding: var(--spacing-md);
@@ -1976,6 +1916,41 @@ ul {
 .contact-form-container {
     position: sticky;
     top: 110px;
+}
+
+/* Versalien lesen sich in Formularen schlechter als Satzschreibung -
+   der Blick kann die Wortform nicht mehr als Ganzes erfassen.
+   Bewusst nur hier, damit andere Formulare unberuehrt bleiben. */
+.contact-split .form-group label,
+.contact-split .accordion-toggle {
+    text-transform: none;
+    letter-spacing: 0;
+    font-size: 0.85rem;
+}
+
+.contact-split .accordion-toggle {
+    font-size: 0.9rem;
+}
+
+/* Rechte Haelfte: das Formular sitzt direkt auf Bone, ohne
+   zusaetzliche Karte - die Bildkante ist die Trennung genug. */
+.contact-split .contact-form-container {
+    position: static;
+    display: flex;
+    align-items: center;
+    background: var(--color-bone);
+    padding: var(--spacing-lg) var(--spacing-md);
+}
+
+.contact-split .contact-form {
+    width: 100%;
+    max-width: 560px;
+    margin: 0 auto;
+    background: transparent;
+    border: none;
+    border-radius: 0;
+    box-shadow: none;
+    padding: 0;
 }
 
 .form-intro {
@@ -2023,6 +1998,27 @@ ul {
 .form-group textarea:focus {
     outline: none;
     border-color: var(--color-kombu-green);
+}
+
+/* Tastaturbedienung braucht einen sichtbaren Ring - Randfarbe
+   allein reicht als Fokusanzeige nicht aus. */
+.form-group input:focus-visible,
+.form-group select:focus-visible,
+.form-group textarea:focus-visible,
+.accordion-toggle:focus-visible,
+.contact-form .btn:focus-visible {
+    outline: 2px solid var(--color-kombu-green);
+    outline-offset: 2px;
+}
+
+.checkbox-item:focus-within {
+    outline: 2px solid var(--color-kombu-green);
+    outline-offset: 2px;
+}
+
+.contact-split .contact-form .btn:focus-visible,
+.contact-split .accordion-toggle:focus-visible {
+    outline-color: var(--color-cafe-noir);
 }
 
 .full-width {
@@ -2073,6 +2069,40 @@ ul {
     line-height: 1.5;
     margin-bottom: var(--spacing-sm);
     font-style: italic;
+}
+
+/* Ein Button ueber die volle Breite darf nicht skalieren - er
+   waechst sonst ueber den Rand. Stattdessen Druckfeedback. */
+.contact-form .btn.full-width:hover {
+    transform: none;
+}
+
+.contact-form .btn.full-width:active {
+    transform: translateY(1px);
+}
+
+.contact-form .btn[disabled] {
+    opacity: 0.6;
+    cursor: progress;
+}
+
+/* Rueckmeldung nach dem Absenden - ersetzt den blockierenden Dialog */
+.form-status {
+    margin: var(--spacing-sm) 0 0;
+    padding: 12px 14px;
+    border-left: 3px solid var(--color-moss-green);
+    background: rgba(136, 144, 99, 0.14);
+    font-size: 0.95rem;
+    line-height: 1.55;
+}
+
+.form-status[hidden] {
+    display: none;
+}
+
+.form-status.is-error {
+    border-left-color: var(--color-burgundy);
+    background: rgba(90, 62, 75, 0.12);
 }
 
 .form-privacy-note {
@@ -2824,10 +2854,27 @@ ul {
     
     .contact-wrapper {
         grid-template-columns: 1fr;
+        min-height: 0;
     }
 
     .contact-form-container {
         position: static;
+    }
+
+    /* Einspaltig steht das Bild oben und braucht eine eigene Hoehe,
+       weil es die Zellhoehe nicht mehr vom Formular erbt. */
+    .contact-media {
+        min-height: 440px;
+    }
+
+    /* Einspaltig zaehlt jeder Pixel vor dem Formular - der Vorspann
+       oben darf kuerzer ausfallen, das Bild bleibt trotzdem sichtbar. */
+    .contact-media .contact-info {
+        padding: var(--spacing-lg) var(--spacing-md) var(--spacing-md);
+    }
+
+    .contact-split .contact-form-container {
+        padding: var(--spacing-lg) var(--spacing-md);
     }
     
     .team-layout {
@@ -3188,4 +3235,203 @@ ul {
     opacity: 1;
     transform: none;
     pointer-events: auto;
+}
+
+/* ==========================================================================
+   Leistungen — Variante: Karten-Karussell
+   Referenz-Grammatik: ruhige Titelspalte links, horizontal laufende Karten
+   rechts, Pfeile und Fortschrittsbalken als Navigation.
+   ========================================================================== */
+
+.leistungen-carousel {
+    padding: clamp(5rem, 8vw, 8rem) 0;
+    background: var(--color-light-gray);
+    color: var(--color-text-dark);
+    overflow: clip;
+}
+
+.lc-shell {
+    display: grid;
+    grid-template-columns: minmax(230px, 0.62fr) minmax(0, 2fr);
+    gap: clamp(2rem, 4vw, 4.5rem);
+    align-items: start;
+    width: min(100% - clamp(2rem, 6vw, 6rem), 1440px);
+    margin: 0 auto;
+}
+
+.lc-aside h2 {
+    margin: 0 0 1.2rem;
+    font-size: clamp(3rem, 5.5vw, 5.6rem);
+    line-height: 0.85;
+    color: var(--color-cafe-noir);
+}
+
+.lc-lead {
+    max-width: 30ch;
+    margin: 0 0 1.8rem;
+    font-family: var(--font-serif);
+    font-size: clamp(0.95rem, 1vw, 1.05rem);
+    line-height: 1.6;
+    color: rgba(26, 26, 26, 0.6);
+}
+
+.lc-cta {
+    display: inline-block;
+    padding: 0.85rem 1.6rem;
+    border: 1px solid var(--color-cafe-noir);
+    border-radius: 999px;
+    font-family: var(--font-sans);
+    font-size: 0.74rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    text-decoration: none;
+    color: var(--color-cafe-noir);
+    transition: background-color 260ms ease, color 260ms ease;
+}
+
+.lc-cta:hover,
+.lc-cta:focus-visible {
+    background: var(--color-cafe-noir);
+    color: var(--color-white);
+}
+
+.lc-controls {
+    display: flex;
+    gap: 0.6rem;
+    margin-top: clamp(2rem, 4vw, 3.5rem);
+}
+
+.lc-arrow {
+    width: 46px;
+    height: 46px;
+    border: 1px solid rgba(76, 61, 25, 0.32);
+    border-radius: 50%;
+    background: transparent;
+    color: var(--color-cafe-noir);
+    font-size: 1rem;
+    line-height: 1;
+    cursor: pointer;
+    transition: background-color 240ms ease, color 240ms ease, border-color 240ms ease;
+}
+
+.lc-arrow:hover:not(:disabled) {
+    background: var(--color-cafe-noir);
+    border-color: var(--color-cafe-noir);
+    color: var(--color-white);
+}
+
+.lc-arrow:disabled {
+    opacity: 0.32;
+    cursor: default;
+}
+
+.lc-arrow:focus-visible {
+    outline: 2px solid var(--color-moss-green);
+    outline-offset: 3px;
+}
+
+.lc-viewport {
+    position: relative;
+    min-width: 0;
+}
+
+.lc-rail {
+    display: flex;
+    gap: clamp(1rem, 1.6vw, 1.6rem);
+    margin: 0;
+    padding: 0 0 1.6rem;
+    list-style: none;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+}
+
+.lc-rail::-webkit-scrollbar { display: none; }
+
+.lc-card {
+    flex: 0 0 clamp(240px, 25vw, 330px);
+    scroll-snap-align: start;
+    display: flex;
+    flex-direction: column;
+    background: var(--color-white);
+    border: 1px solid rgba(76, 61, 25, 0.1);
+}
+
+.lc-media {
+    margin: 0;
+    overflow: hidden;
+    aspect-ratio: 4 / 3;
+    background: var(--color-bone);
+}
+
+.lc-media img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 900ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.lc-card:hover .lc-media img {
+    transform: scale(1.05);
+}
+
+.lc-body {
+    padding: clamp(1.2rem, 1.8vw, 1.7rem);
+}
+
+.lc-num {
+    display: block;
+    margin-bottom: 0.7rem;
+    font-family: var(--font-sans);
+    font-size: 0.68rem;
+    letter-spacing: 0.2em;
+    font-variant-numeric: tabular-nums;
+    color: var(--color-moss-green);
+}
+
+.lc-title {
+    margin: 0 0 0.7rem;
+    font-family: var(--font-serif);
+    font-size: clamp(1.15rem, 1.35vw, 1.5rem);
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+    font-weight: 400;
+    color: var(--color-cafe-noir);
+}
+
+.lc-text {
+    max-width: 40ch;
+    margin: 0;
+    font-family: var(--font-serif);
+    font-size: clamp(0.88rem, 0.95vw, 0.98rem);
+    line-height: 1.55;
+    color: rgba(26, 26, 26, 0.62);
+}
+
+.lc-progress {
+    height: 2px;
+    background: rgba(76, 61, 25, 0.14);
+}
+
+.lc-progress-bar {
+    display: block;
+    width: 30%;
+    height: 100%;
+    background: var(--color-cafe-noir);
+    transform-origin: left;
+    transition: transform 320ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@media (max-width: 992px) {
+    .lc-shell {
+        grid-template-columns: 1fr;
+    }
+
+    .lc-controls {
+        margin-top: 1.6rem;
+    }
+
+    .lc-card {
+        flex-basis: min(78vw, 320px);
+    }
 }

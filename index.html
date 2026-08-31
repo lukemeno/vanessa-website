@@ -238,60 +238,62 @@
     </section>
 
     <!-- Services Section -->
-    <section id="services" class="section production-services">
-        <div class="services-shell">
-            <header class="services-intro fade-in">
-                <h2 class="script-font">Leistungen</h2>
-                <p class="section-subtitle">Mehr als nur eine Location</p>
-            </header>
+    <section id="services" class="section leistungen-carousel" aria-labelledby="leistungen-heading">
+        <div class="lc-shell">
+            <div class="lc-aside fade-in">
+                <h2 class="script-font" id="leistungen-heading">Leistungen</h2>
+                <p class="lc-lead">Mehr als nur eine Location. Vier Felder, in denen ich Euch begleite.</p>
+                <a class="lc-cta" href="#contact">Termin anfragen</a>
+                <div class="lc-controls">
+                    <button class="lc-arrow" type="button" data-direction="-1" aria-label="Vorherige Leistung">&#8592;</button>
+                    <button class="lc-arrow" type="button" data-direction="1" aria-label="Nächste Leistung">&#8594;</button>
+                </div>
+            </div>
 
-            <div class="services-timeline fade-in" data-active-service="0">
-                <svg class="services-path" viewBox="0 0 96 640" preserveAspectRatio="none" aria-hidden="true">
-                    <path class="services-path-line" d="M 54 0 L 54 80 C 54 163, 22 157, 22 240 C 22 323, 22 317, 22 400 C 22 483, 22 477, 22 560 L 22 640"></path>
-                </svg>
-
-                <ol class="services-list">
-                    <li>
-                        <button class="service-step is-active" type="button" data-service-index="0" aria-pressed="true">
-                            <span class="service-dot" aria-hidden="true"></span>
-                            <span class="service-copy">
-                                <span class="service-index">01</span>
-                                <span class="service-title">Planung &amp; Konzept</span>
-                                <span class="service-description">Ich begleite Euch vom ersten Kontakt über die Besichtigung und gesamte Planungsphase. Gemeinsam entwickeln wir ein stimmiges Gesamtkonzept.</span>
-                            </span>
-                        </button>
+            <div class="lc-viewport fade-in">
+                <ol class="lc-rail">
+                    <li class="lc-card">
+                        <figure class="lc-media">
+                            <img src="assets/images/2026-01-16_gallery-08.jpeg" alt="" loading="lazy" decoding="async">
+                        </figure>
+                        <div class="lc-body">
+                            <span class="lc-num">01</span>
+                            <h3 class="lc-title">Planung &amp; Konzept</h3>
+                            <p class="lc-text">Vom ersten Kontakt über die Besichtigung bis durch die gesamte Planungsphase. Gemeinsam entwickeln wir ein stimmiges Gesamtkonzept.</p>
+                        </div>
                     </li>
-                    <li>
-                        <button class="service-step" type="button" data-service-index="1" aria-pressed="false">
-                            <span class="service-dot" aria-hidden="true"></span>
-                            <span class="service-copy">
-                                <span class="service-index">02</span>
-                                <span class="service-title">Kulinarik &amp; Service</span>
-                                <span class="service-description">Ich unterstütze Euch bei allen locationspezifischen Themen wie Trauung, Raum- und Lichtkonzept, Setting, Kulinarik, Service und Getränke.</span>
-                            </span>
-                        </button>
+                    <li class="lc-card">
+                        <figure class="lc-media">
+                            <img src="assets/images/2026-01-16_gallery-11.jpeg" alt="" loading="lazy" decoding="async">
+                        </figure>
+                        <div class="lc-body">
+                            <span class="lc-num">02</span>
+                            <h3 class="lc-title">Kulinarik &amp; Service</h3>
+                            <p class="lc-text">Trauung, Raum- und Lichtkonzept, Setting, Kulinarik, Service und Getränke – abgestimmt auf Euren Tag.</p>
+                        </div>
                     </li>
-                    <li>
-                        <button class="service-step" type="button" data-service-index="2" aria-pressed="false">
-                            <span class="service-dot" aria-hidden="true"></span>
-                            <span class="service-copy">
-                                <span class="service-index">03</span>
-                                <span class="service-title">Netzwerk</span>
-                                <span class="service-description">Gerne helfe ich Euch bei der Auswahl passender Dienstleister – von Floristik und Musik über Foto- und Videografie bis hin zu Entertainment.</span>
-                            </span>
-                        </button>
+                    <li class="lc-card">
+                        <figure class="lc-media">
+                            <img src="assets/images/2026-01-16_gallery-15.jpeg" alt="" loading="lazy" decoding="async">
+                        </figure>
+                        <div class="lc-body">
+                            <span class="lc-num">03</span>
+                            <h3 class="lc-title">Netzwerk</h3>
+                            <p class="lc-text">Floristik, Musik, Foto- und Videografie bis hin zu Entertainment: Ich helfe Euch bei der Auswahl der passenden Dienstleister.</p>
+                        </div>
                     </li>
-                    <li>
-                        <button class="service-step" type="button" data-service-index="3" aria-pressed="false">
-                            <span class="service-dot" aria-hidden="true"></span>
-                            <span class="service-copy">
-                                <span class="service-index">04</span>
-                                <span class="service-title">Persönliche Begleitung</span>
-                                <span class="service-description">Am Hochzeitstag selbst bin ich – falls gewünscht – im Hintergrund für Euch da: als Ansprechpartnerin für Eure Gäste und mit Blick auf den Ablauf.</span>
-                            </span>
-                        </button>
+                    <li class="lc-card">
+                        <figure class="lc-media">
+                            <img src="assets/images/2026-01-16_gallery-13.jpeg" alt="" loading="lazy" decoding="async">
+                        </figure>
+                        <div class="lc-body">
+                            <span class="lc-num">04</span>
+                            <h3 class="lc-title">Persönliche Begleitung</h3>
+                            <p class="lc-text">Am Hochzeitstag bin ich im Hintergrund für Euch da – als Ansprechpartnerin für Eure Gäste und mit Blick auf den Ablauf.</p>
+                        </div>
                     </li>
                 </ol>
+                <div class="lc-progress" aria-hidden="true"><span class="lc-progress-bar"></span></div>
             </div>
         </div>
     </section>
@@ -392,21 +394,24 @@
     </section>
 
     <!-- Contact Section -->
-    <section id="contact" class="section">
-        <div class="container">
+    <section id="contact" class="section contact-split">
+        <div class="container container-flush">
             <div class="contact-wrapper fade-in">
-                <div class="contact-info">
-                    <p class="contact-kicker">Besichtigung & Anfrage</p>
-                    <h2 class="script-font text-accent">Kontakt</h2>
-                    <p>Schreibt mir gerne, wenn Ihr Euch vorstellen könnt, Eure Hochzeit in der Alten Hettner Fabrik zu feiern.</p>
-                    <ul class="contact-highlights">
-                        <li><i class="fas fa-check"></i> Persönliche Rückmeldung statt automatischer Buchung</li>
-                        <li><i class="fas fa-check"></i> Besichtigung nach Absprache vor Ort</li>
-                        <li><i class="fas fa-check"></i> Erste Einordnung von Datum, Gästezahl und Konzept</li>
-                    </ul>
-                    <div class="contact-details">
-                        <p><i class="fas fa-map-marker-alt"></i> Alte Hettner Fabrik, Alte Landstraße 23, 53902 Bad Münstereifel</p>
-                        <p><i class="fas fa-envelope"></i> <a href="mailto:vanessa@events-altehettnerfabrik.de">vanessa@events-altehettnerfabrik.de</a></p>
+                <div class="contact-media">
+                    <img src="assets/images/2026-01-16_gallery-01.jpeg" alt="Festlich gedeckte Tafeln in der Alten Hettner Fabrik" loading="lazy" decoding="async">
+                    <div class="contact-info">
+                        <p class="contact-kicker">Besichtigung & Anfrage</p>
+                        <h2 class="script-font">Kontakt</h2>
+                        <p>Schreibt mir gerne, wenn Ihr Euch vorstellen könnt, Eure Hochzeit in der Alten Hettner Fabrik zu feiern.</p>
+                        <ul class="contact-highlights">
+                            <li><i class="fas fa-check"></i> Persönliche Rückmeldung statt automatischer Buchung</li>
+                            <li><i class="fas fa-check"></i> Besichtigung nach Absprache vor Ort</li>
+                            <li><i class="fas fa-check"></i> Erste Einordnung von Datum, Gästezahl und Konzept</li>
+                        </ul>
+                        <div class="contact-details">
+                            <p><i class="fas fa-map-marker-alt"></i> Alte Hettner Fabrik, Alte Landstraße 23, 53902 Bad Münstereifel</p>
+                            <p><i class="fas fa-envelope"></i> <a href="mailto:vanessa@events-altehettnerfabrik.de">vanessa@events-altehettnerfabrik.de</a></p>
+                        </div>
                     </div>
                 </div>
                 <div class="contact-form-container">
@@ -524,6 +529,7 @@
                         </div>
                         
                         <button type="submit" class="btn btn-primary full-width">Nachricht senden</button>
+                        <p class="form-status" id="contactFormStatus" role="status" aria-live="polite" hidden></p>
                         <p class="form-privacy-note">
                             Hinweise zur Verarbeitung Eurer Angaben findet Ihr in der <a href="datenschutz.html">Datenschutzerklärung</a>.
                         </p>
