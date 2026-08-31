@@ -549,44 +549,148 @@
     </section>
 
     <!-- Contact Section -->
-    <section id="contact" class="section">
-        <div class="container">
+    <section id="contact" class="section contact-split">
+        <div class="container container-flush">
             <div class="contact-wrapper fade-in">
-                <div class="contact-info">
-                    <p class="contact-kicker">Besichtigung & Anfrage</p>
-                    <h2 class="script-font text-accent">Kontakt</h2>
-                    <p>Schreibt mir gerne, wenn Ihr Euch vorstellen könnt, Eure Hochzeit, Firmenfeier oder ein privates Event in der Alten Hettner Fabrik zu feiern.</p>
-                    <ul class="contact-highlights">
-                        <li><i class="fas fa-check"></i> Persönliche Rückmeldung statt automatischer Buchung</li>
-                        <li><i class="fas fa-check"></i> Besichtigung nach Absprache vor Ort</li>
-                        <li><i class="fas fa-check"></i> Erste Einordnung von Datum, Gästezahl und Konzept</li>
-                    </ul>
-                    <div class="contact-details">
-                        <p><i class="fas fa-map-marker-alt"></i> Alte Hettner Fabrik, Alte Landstraße 23, 53902 Bad Münstereifel</p>
-                        <p><i class="fas fa-check"></i> Einzugsgebiet: Eifel, Euskirchen, Köln, Bonn und NRW</p>
-                        <p><i class="fas fa-check"></i> Telefon: <a href="tel:+4915738273034">015738273034</a></p>
-                        <p><i class="fas fa-envelope"></i> <a href="mailto:vanessa@events-altehettnerfabrik.de">vanessa@events-altehettnerfabrik.de</a></p>
+                <div class="contact-media">
+                    <img src="assets/images/2026-01-16_gallery-01.jpeg" alt="Festlich gedeckte Tafeln in der Alten Hettner Fabrik" loading="lazy" decoding="async">
+                    <div class="contact-info">
+                        <p class="contact-kicker">Besichtigung & Anfrage</p>
+                        <h2 class="script-font">Kontakt</h2>
+                        <p>Schreibt mir gerne, wenn Ihr Euch vorstellen könnt, Eure Hochzeit, Firmenfeier oder ein privates Event in der Alten Hettner Fabrik zu feiern.</p>
+                        <ul class="contact-highlights">
+                            <li><i class="fas fa-check"></i> Persönliche Rückmeldung statt automatischer Buchung</li>
+                            <li><i class="fas fa-check"></i> Besichtigung nach Absprache vor Ort</li>
+                            <li><i class="fas fa-check"></i> Erste Einordnung von Datum, Gästezahl und Konzept</li>
+                        </ul>
+                        <div class="contact-details">
+                            <p><i class="fas fa-map-marker-alt"></i> Alte Hettner Fabrik, Alte Landstraße 23, 53902 Bad Münstereifel</p>
+                            <p><i class="fas fa-check"></i> Einzugsgebiet: Eifel, Euskirchen, Köln, Bonn und NRW</p>
+                            <p><i class="fas fa-check"></i> Telefon: <a href="tel:+4915738273034">015738273034</a></p>
+                            <p><i class="fas fa-envelope"></i> <a href="mailto:vanessa@events-altehettnerfabrik.de">vanessa@events-altehettnerfabrik.de</a></p>
+                        </div>
                     </div>
                 </div>
                 <div class="contact-form-container">
-                    <div class="contact-form bridebook-embed">
+                    <form id="contactForm" class="contact-form" action="contact.php" method="POST">
                         <div class="form-intro">
                             <span>Anfrage senden</span>
-                            <p>Sendet Eure Anfrage direkt über Bridebook. Dort könnt Ihr Termin, Gästezahl und weitere Details angeben.</p>
+                            <p>Erzählt kurz von Eurem Termin, der Gästezahl und der Stimmung, die Ihr Euch wünscht.</p>
                         </div>
-                        <div class="bridebook-frame-wrap">
-                            <iframe
-                                class="bridebook-frame"
-                                title="Anfrageformular Bridebook"
-                                width="100%"
-                                height="600"
-                                src="https://enquiry.bridebook.com/de?publicId=deGX3kLAMX&amp;widgetId=9ee5dad8-1210-459a-8d32-b5e6f8f30f30"
-                                loading="lazy"></iframe>
+                        <input type="hidden" name="form_source" value="website-kontaktformular">
+                        <div style="position:absolute;left:-9999px;opacity:0;pointer-events:none;" aria-hidden="true">
+                            <label for="website">Website</label>
+                            <input type="text" id="website" name="website" tabindex="-1" autocomplete="off">
                         </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="vorname">Vorname *</label>
+                                <input type="text" id="vorname" name="vorname" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="nachname">Nachname *</label>
+                                <input type="text" id="nachname" name="nachname" required>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="email">Email *</label>
+                            <input type="email" id="email" name="email" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="telefon">Telefonnummer *</label>
+                            <input type="tel" id="telefon" name="telefon" required>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="date">Wunschdatum</label>
+                                <input type="date" id="date" name="date">
+                            </div>
+                            <div class="form-group">
+                                <label for="budget">Budget für Eventlocation</label>
+                                <select id="budget" name="budget">
+                                    <option value="">---</option>
+                                    <option value="bis-5000">bis 5.000 €</option>
+                                    <option value="5000-10000">5.000 € - 10.000 €</option>
+                                    <option value="10000-15000">10.000 € - 15.000 €</option>
+                                    <option value="15000-20000">15.000 € - 20.000 €</option>
+                                    <option value="ueber-20000">über 20.000 €</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="guests">Gästeanzahl *</label>
+                            <select id="guests" name="guests" required>
+                                <option value="">---</option>
+                                <option value="bis-50">bis 50 Gäste</option>
+                                <option value="50-100">50 - 100 Gäste</option>
+                                <option value="100-150">100 - 150 Gäste</option>
+                                <option value="150-200">150 - 200 Gäste</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group accordion-group">
+                            <button type="button" class="accordion-toggle">
+                                <span>Hochzeitsguide — Ich benötige: (optional)</span>
+                                <i class="fas fa-chevron-down accordion-icon"></i>
+                            </button>
+                            <div class="accordion-content">
+                                <p class="form-helper-text">Hier kannst du angeben, in welchen Bereichen du noch Unterstützung bei der Hochzeitsplanung benötigst. Wenn du die jeweilige Branche aktivierst, senden wir dir passende Vorschläge.</p>
+                                <div class="checkbox-grid">
+                                <label class="checkbox-item">
+                                    <input type="checkbox" name="guide[]" value="florist">
+                                    <span>Floristik</span>
+                                </label>
+                                <label class="checkbox-item">
+                                    <input type="checkbox" name="guide[]" value="catering">
+                                    <span>Catering</span>
+                                </label>
+                                <label class="checkbox-item">
+                                    <input type="checkbox" name="guide[]" value="fotograf">
+                                    <span>Fotografie</span>
+                                </label>
+                                <label class="checkbox-item">
+                                    <input type="checkbox" name="guide[]" value="dj">
+                                    <span>DJ</span>
+                                </label>
+                                <label class="checkbox-item">
+                                    <input type="checkbox" name="guide[]" value="band">
+                                    <span>Hochzeitsband</span>
+                                </label>
+                                <label class="checkbox-item">
+                                    <input type="checkbox" name="guide[]" value="gastgeschenke">
+                                    <span>Gastgeschenke</span>
+                                </label>
+                                <label class="checkbox-item">
+                                    <input type="checkbox" name="guide[]" value="wedding-design">
+                                    <span>Hochzeitsdesign</span>
+                                </label>
+                                <label class="checkbox-item">
+                                    <input type="checkbox" name="guide[]" value="kinderbetreuung">
+                                    <span>Kinderbetreuung</span>
+                                </label>
+                                <label class="checkbox-item">
+                                    <input type="checkbox" name="guide[]" value="fotobox">
+                                    <span>Fotobox</span>
+                                </label>
+                                <label class="checkbox-item">
+                                    <input type="checkbox" name="guide[]" value="weddingplanner">
+                                    <span>Hochzeitsplanner:in</span>
+                                </label>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="message">Nachricht</label>
+                            <textarea id="message" name="message" rows="5"></textarea>
+                        </div>
+                        
+                        <button type="submit" class="btn btn-primary full-width">Nachricht senden</button>
+                        <p class="form-status" id="contactFormStatus" role="status" aria-live="polite" hidden></p>
                         <p class="form-privacy-note">
-                            Das Formular wird von Bridebook eingebunden. Hinweise zur Verarbeitung Eurer Angaben findet Ihr in der <a href="datenschutz.html">Datenschutzerklärung</a>.
+                            Hinweise zur Verarbeitung Eurer Angaben findet Ihr in der <a href="datenschutz.html">Datenschutzerklärung</a>.
                         </p>
-                    </div>
+                    </form>
                 </div>
             </div>
         </div>

@@ -275,9 +275,25 @@ document.addEventListener('DOMContentLoaded', function() {
     if (contactForm) {
         const submitButton = contactForm.querySelector('button[type="submit"]');
         const defaultButtonLabel = submitButton ? submitButton.textContent : '';
+        const statusFeld = document.getElementById('contactFormStatus');
+
+        /* Rueckmeldung inline statt per alert(): ein blockierender Dialog
+           reisst aus dem Formular heraus, laesst sich nicht gestalten und
+           ist auf dem Handy besonders stoerend. role="status" im Markup
+           sorgt dafuer, dass Screenreader den Text trotzdem ansagen. */
+        const zeigeStatus = (text, istFehler) => {
+            if (!statusFeld) return;
+            statusFeld.textContent = text;
+            statusFeld.classList.toggle('is-error', Boolean(istFehler));
+            statusFeld.hidden = false;
+        };
 
         contactForm.addEventListener('submit', async function(e) {
             e.preventDefault();
+
+            if (statusFeld) {
+                statusFeld.hidden = true;
+            }
 
             if (submitButton) {
                 submitButton.disabled = true;
@@ -307,10 +323,10 @@ document.addEventListener('DOMContentLoaded', function() {
                     throw new Error('Formular konnte nicht gesendet werden.');
                 }
 
-                alert('Vielen Dank für Ihre Nachricht! Wir melden uns schnellstmöglich zurück.');
+                zeigeStatus('Vielen Dank für Eure Nachricht! Wir melden uns schnellstmöglich zurück.', false);
                 contactForm.reset();
             } catch (error) {
-                alert('Beim Senden ist ein Fehler aufgetreten. Bitte versuchen Sie es erneut oder schreiben Sie direkt an vanessa@events-altehettnerfabrik.de.');
+                zeigeStatus('Beim Senden ist ein Fehler aufgetreten. Bitte versucht es erneut oder schreibt uns direkt an vanessa@events-altehettnerfabrik.de.', true);
             } finally {
                 if (submitButton) {
                     submitButton.disabled = false;
