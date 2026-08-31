@@ -2311,8 +2311,6 @@ ul {
     transform: rotateY(180deg);
     visibility: hidden;
     transition: visibility 0s linear 0.7s;
-    background: linear-gradient(160deg, var(--color-bone) 0%, #f3ece1 100%);
-    border: 1px solid rgba(76, 61, 25, 0.1);
 }
 
 .team-stage.is-flipped .team-stage-back {
@@ -2322,14 +2320,13 @@ ul {
 
 .team-stage-text {
     height: 100%;
-    padding: var(--spacing-md);
     outline: none;
 }
 
 .team-stage-text p {
     font-family: var(--font-serif);
-    font-size: 1.02rem;
-    line-height: 1.7;
+    font-size: 1.05rem;
+    line-height: 1.75;
     color: rgba(26, 26, 26, 0.82);
     margin-bottom: var(--spacing-sm);
 }
@@ -2863,8 +2860,11 @@ ul {
         transform: none;
     }
 
+    /* Aufgeklappt ist die Flaeche kein Bild mehr, sondern die Fortsetzung
+       des Textes - sie gehoert dann unter den Anfang, nicht darueber. */
     .team-stage.is-flipped {
         aspect-ratio: auto;
+        order: 0;
     }
 
     .team-stage.is-flipped .team-stage-back {
