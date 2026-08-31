@@ -412,38 +412,62 @@
     </section>
 
     <!-- Services Section -->
-    <section id="services" class="section bg-tan production-services">
-        <div class="container">
-            <div class="section-header fade-in">
-                <h2 class="script-font text-white">Leistungen</h2>
-                <p class="section-subtitle text-white">Mehr als nur eine Location</p>
+    <section id="services" class="section leistungen-carousel" aria-labelledby="leistungen-heading">
+        <div class="lc-shell">
+            <div class="lc-aside fade-in">
+                <h2 class="script-font" id="leistungen-heading">Leistungen</h2>
+                <p class="lc-lead">Mehr als nur eine Location. Vier Felder, in denen ich Euch begleite.</p>
+                <a class="lc-cta" href="#contact">Termin anfragen</a>
+                <div class="lc-controls">
+                    <button class="lc-arrow" type="button" data-direction="-1" aria-label="Vorherige Leistung">&#8592;</button>
+                    <button class="lc-arrow" type="button" data-direction="1" aria-label="Nächste Leistung">&#8594;</button>
+                </div>
             </div>
-            
-            <div class="services-grid">
-                <div class="service-card fade-in delay-1">
-                    <span class="service-index">01</span>
-                    <div class="service-icon"><i class="fas fa-ring"></i></div>
-                    <h3>Planung & Konzept</h3>
-                    <p>Ich begleite Euch vom ersten Kontakt über die Besichtigung und gesamte Planungsphase. Gemeinsam entwickeln wir ein stimmiges Gesamtkonzept.</p>
-                </div>
-                <div class="service-card fade-in delay-2">
-                    <span class="service-index">02</span>
-                    <div class="service-icon"><i class="fas fa-utensils"></i></div>
-                    <h3>Kulinarik & Service</h3>
-                    <p>Ich unterstütze Euch bei allen locationspezifischen Themen wie Trauung, Raum- und Lichtkonzept, Setting, Kulinarik, Service und Getränke.</p>
-                </div>
-                <div class="service-card fade-in delay-3">
-                    <span class="service-index">03</span>
-                    <div class="service-icon"><i class="fas fa-camera"></i></div>
-                    <h3>Netzwerk</h3>
-                    <p>Gerne helfe ich Euch bei der Auswahl passender Dienstleister – von Floristik und Musik über Foto- und Videografie bis hin zu Entertainment.</p>
-                </div>
-                <div class="service-card fade-in delay-4">
-                    <span class="service-index">04</span>
-                    <div class="service-icon"><i class="fas fa-heart"></i></div>
-                    <h3>Persönliche Begleitung</h3>
-                    <p>Am Hochzeitstag selbst bin ich – falls gewünscht – im Hintergrund für Euch da: als Ansprechpartnerin für Eure Gäste und mit Blick auf den Ablauf.</p>
-                </div>
+
+            <div class="lc-viewport fade-in">
+                <ol class="lc-rail">
+                    <li class="lc-card">
+                        <figure class="lc-media">
+                            <img src="assets/images/2026-01-16_gallery-08.jpeg" alt="" loading="lazy" decoding="async">
+                        </figure>
+                        <div class="lc-body">
+                            <span class="lc-num">01</span>
+                            <h3 class="lc-title">Planung &amp; Konzept</h3>
+                            <p class="lc-text">Vom ersten Kontakt über die Besichtigung bis durch die gesamte Planungsphase. Gemeinsam entwickeln wir ein stimmiges Gesamtkonzept.</p>
+                        </div>
+                    </li>
+                    <li class="lc-card">
+                        <figure class="lc-media">
+                            <img src="assets/images/2026-01-16_gallery-11.jpeg" alt="" loading="lazy" decoding="async">
+                        </figure>
+                        <div class="lc-body">
+                            <span class="lc-num">02</span>
+                            <h3 class="lc-title">Kulinarik &amp; Service</h3>
+                            <p class="lc-text">Trauung, Raum- und Lichtkonzept, Setting, Kulinarik, Service und Getränke – abgestimmt auf Euren Tag.</p>
+                        </div>
+                    </li>
+                    <li class="lc-card">
+                        <figure class="lc-media">
+                            <img src="assets/images/2026-01-16_gallery-15.jpeg" alt="" loading="lazy" decoding="async">
+                        </figure>
+                        <div class="lc-body">
+                            <span class="lc-num">03</span>
+                            <h3 class="lc-title">Netzwerk</h3>
+                            <p class="lc-text">Floristik, Musik, Foto- und Videografie bis hin zu Entertainment: Ich helfe Euch bei der Auswahl der passenden Dienstleister.</p>
+                        </div>
+                    </li>
+                    <li class="lc-card">
+                        <figure class="lc-media">
+                            <img src="assets/images/2026-01-16_gallery-13.jpeg" alt="" loading="lazy" decoding="async">
+                        </figure>
+                        <div class="lc-body">
+                            <span class="lc-num">04</span>
+                            <h3 class="lc-title">Persönliche Begleitung</h3>
+                            <p class="lc-text">Am Hochzeitstag bin ich im Hintergrund für Euch da – als Ansprechpartnerin für Eure Gäste und mit Blick auf den Ablauf.</p>
+                        </div>
+                    </li>
+                </ol>
+                <div class="lc-progress" aria-hidden="true"><span class="lc-progress-bar"></span></div>
             </div>
         </div>
     </section>

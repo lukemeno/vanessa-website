@@ -336,3 +336,46 @@ document.addEventListener('DOMContentLoaded', function() {
         });
     }
 });
+
+
+
+/* ----------------------------------------------------------------
+   Leistungen: Karten-Karussell — Pfeile, Fortschritt, Tastatur
+---------------------------------------------------------------- */
+document.addEventListener('DOMContentLoaded', function () {
+    const rail = document.querySelector('.lc-rail');
+    if (!rail) return;
+
+    const arrows = Array.from(document.querySelectorAll('.lc-arrow'));
+    const bar = document.querySelector('.lc-progress-bar');
+    const cards = Array.from(rail.querySelectorAll('.lc-card'));
+
+    function step() {
+        const card = cards[0];
+        if (!card) return 320;
+        const gap = parseFloat(getComputedStyle(rail).columnGap) || 16;
+        return card.getBoundingClientRect().width + gap;
+    }
+
+    function sync() {
+        const max = rail.scrollWidth - rail.clientWidth;
+        const ratio = max > 0 ? rail.scrollLeft / max : 0;
+        const visible = rail.clientWidth / rail.scrollWidth;
+        bar.style.width = `${Math.min(visible * 100, 100)}%`;
+        bar.style.transform = `translateX(${ratio * (100 / Math.max(visible, 0.01) - 100)}%)`;
+        arrows.forEach((arrow) => {
+            const direction = Number(arrow.dataset.direction);
+            arrow.disabled = direction < 0 ? rail.scrollLeft <= 1 : rail.scrollLeft >= max - 1;
+        });
+    }
+
+    arrows.forEach((arrow) => {
+        arrow.addEventListener('click', () => {
+            rail.scrollBy({ left: Number(arrow.dataset.direction) * step(), behavior: 'smooth' });
+        });
+    });
+
+    rail.addEventListener('scroll', sync, { passive: true });
+    window.addEventListener('resize', sync);
+    sync();
+});

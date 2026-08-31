@@ -2065,3 +2065,204 @@ ul {
         font-size: 0.85rem;
     }
 }
+
+
+
+/* ==========================================================================
+   Leistungen — Variante: Karten-Karussell
+   Referenz-Grammatik: ruhige Titelspalte links, horizontal laufende Karten
+   rechts, Pfeile und Fortschrittsbalken als Navigation.
+   ========================================================================== */
+
+.leistungen-carousel {
+    padding: clamp(5rem, 8vw, 8rem) 0;
+    background: var(--color-light-gray);
+    color: var(--color-text-dark);
+    overflow: clip;
+}
+
+.lc-shell {
+    display: grid;
+    grid-template-columns: minmax(230px, 0.62fr) minmax(0, 2fr);
+    gap: clamp(2rem, 4vw, 4.5rem);
+    align-items: start;
+    width: min(100% - clamp(2rem, 6vw, 6rem), 1440px);
+    margin: 0 auto;
+}
+
+.lc-aside h2 {
+    margin: 0 0 1.2rem;
+    font-size: clamp(3rem, 5.5vw, 5.6rem);
+    line-height: 0.85;
+    color: var(--color-cafe-noir);
+}
+
+.lc-lead {
+    max-width: 30ch;
+    margin: 0 0 1.8rem;
+    font-family: var(--font-serif);
+    font-size: clamp(0.95rem, 1vw, 1.05rem);
+    line-height: 1.6;
+    color: rgba(26, 26, 26, 0.6);
+}
+
+.lc-cta {
+    display: inline-block;
+    padding: 0.85rem 1.6rem;
+    border: 1px solid var(--color-cafe-noir);
+    border-radius: 999px;
+    font-family: var(--font-sans);
+    font-size: 0.74rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    text-decoration: none;
+    color: var(--color-cafe-noir);
+    transition: background-color 260ms ease, color 260ms ease;
+}
+
+.lc-cta:hover,
+.lc-cta:focus-visible {
+    background: var(--color-cafe-noir);
+    color: var(--color-white);
+}
+
+.lc-controls {
+    display: flex;
+    gap: 0.6rem;
+    margin-top: clamp(2rem, 4vw, 3.5rem);
+}
+
+.lc-arrow {
+    width: 46px;
+    height: 46px;
+    border: 1px solid rgba(76, 61, 25, 0.32);
+    border-radius: 50%;
+    background: transparent;
+    color: var(--color-cafe-noir);
+    font-size: 1rem;
+    line-height: 1;
+    cursor: pointer;
+    transition: background-color 240ms ease, color 240ms ease, border-color 240ms ease;
+}
+
+.lc-arrow:hover:not(:disabled) {
+    background: var(--color-cafe-noir);
+    border-color: var(--color-cafe-noir);
+    color: var(--color-white);
+}
+
+.lc-arrow:disabled {
+    opacity: 0.32;
+    cursor: default;
+}
+
+.lc-arrow:focus-visible {
+    outline: 2px solid var(--color-moss-green);
+    outline-offset: 3px;
+}
+
+.lc-viewport {
+    position: relative;
+    min-width: 0;
+}
+
+.lc-rail {
+    display: flex;
+    gap: clamp(1rem, 1.6vw, 1.6rem);
+    margin: 0;
+    padding: 0 0 1.6rem;
+    list-style: none;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+}
+
+.lc-rail::-webkit-scrollbar { display: none; }
+
+.lc-card {
+    flex: 0 0 clamp(240px, 25vw, 330px);
+    scroll-snap-align: start;
+    display: flex;
+    flex-direction: column;
+    background: var(--color-white);
+    border: 1px solid rgba(76, 61, 25, 0.1);
+}
+
+.lc-media {
+    margin: 0;
+    overflow: hidden;
+    aspect-ratio: 4 / 3;
+    background: var(--color-bone);
+}
+
+.lc-media img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 900ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.lc-card:hover .lc-media img {
+    transform: scale(1.05);
+}
+
+.lc-body {
+    padding: clamp(1.2rem, 1.8vw, 1.7rem);
+}
+
+.lc-num {
+    display: block;
+    margin-bottom: 0.7rem;
+    font-family: var(--font-sans);
+    font-size: 0.68rem;
+    letter-spacing: 0.2em;
+    font-variant-numeric: tabular-nums;
+    color: var(--color-moss-green);
+}
+
+.lc-title {
+    margin: 0 0 0.7rem;
+    font-family: var(--font-serif);
+    font-size: clamp(1.15rem, 1.35vw, 1.5rem);
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+    font-weight: 400;
+    color: var(--color-cafe-noir);
+}
+
+.lc-text {
+    max-width: 40ch;
+    margin: 0;
+    font-family: var(--font-serif);
+    font-size: clamp(0.88rem, 0.95vw, 0.98rem);
+    line-height: 1.55;
+    color: rgba(26, 26, 26, 0.62);
+}
+
+.lc-progress {
+    height: 2px;
+    background: rgba(76, 61, 25, 0.14);
+}
+
+.lc-progress-bar {
+    display: block;
+    width: 30%;
+    height: 100%;
+    background: var(--color-cafe-noir);
+    transform-origin: left;
+    transition: transform 320ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@media (max-width: 992px) {
+    .lc-shell {
+        grid-template-columns: 1fr;
+    }
+
+    .lc-controls {
+        margin-top: 1.6rem;
+    }
+
+    .lc-card {
+        flex-basis: min(78vw, 320px);
+    }
+}
