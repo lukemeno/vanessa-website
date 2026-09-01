@@ -2568,8 +2568,6 @@ ul {
 .team-person.is-active .team-bio-inner {
     visibility: visible;
     transition-delay: 0s;
-    padding-top: var(--spacing-sm);
-    margin-top: var(--spacing-sm);
 }
 
 .team-bio-inner p {
