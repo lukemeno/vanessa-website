@@ -2570,7 +2570,6 @@ ul {
     transition-delay: 0s;
     padding-top: var(--spacing-sm);
     margin-top: var(--spacing-sm);
-    border-top: 1px solid rgba(76, 61, 25, 0.12);
 }
 
 .team-bio-inner p {
