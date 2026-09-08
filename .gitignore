@@ -8,3 +8,12 @@ node_modules/
 ionos-upload-*.zip
 .omc/
 .playwright-mcp/
+
+# Zugangsdaten und Token fuer den Instagram-Sync - niemals ins Repository
+private/
+
+# Von instagram-sync.php erzeugte Bilder.
+# feed.json bleibt versioniert (leeres [] als Startzustand), damit die
+# Seite vor dem ersten Cron-Lauf keinen 404 in der Konsole erzeugt.
+assets/instagram/*
+!assets/instagram/feed.json

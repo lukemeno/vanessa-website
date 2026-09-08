@@ -281,6 +281,120 @@ document.addEventListener('DOMContentLoaded', function() {
     }
 
     /* ----------------------------------------------------------------
+       Instagram-Raster: Entfaltung beim Scrollen
+       Bewusst dieselbe Mechanik wie die Hero-Szene: Scroll-Fortschritt
+       0..1, gestaffelte smoothstep-Fenster pro Kachel, Werte als CSS
+       Custom Properties, rAF-gedrosselt.
+    ---------------------------------------------------------------- */
+    const igSection = document.querySelector('.ig-section');
+    const igGrid = document.getElementById('ig-grid');
+    let igItems = igGrid ? [...igGrid.children] : [];
+    let igFrameRequested = false;
+
+    const IG_STAGGER = 0.055;  // Versatz pro Kachel
+    const IG_WINDOW = 0.45;    // Laenge des Einzelfensters
+
+    function renderInstagramGrid() {
+        igFrameRequested = false;
+        if (!igSection || !igItems.length) return;
+
+        const staticLayout = window.innerWidth <= 992 || reducedMotion.matches;
+        igSection.classList.toggle('is-static', staticLayout);
+
+        if (staticLayout) {
+            igItems.forEach(item => {
+                item.style.removeProperty('--ig-tile-opacity');
+                item.style.removeProperty('--ig-tile-shift');
+                item.style.removeProperty('--ig-tile-scale');
+            });
+            return;
+        }
+
+        const viewportHeight = window.innerHeight;
+        const rect = igSection.getBoundingClientRect();
+        const start = viewportHeight * 0.95;
+        const end = viewportHeight * 0.25;
+        const progress = clamp((start - rect.top) / (start - end), 0, 1);
+
+        igItems.forEach((item, index) => {
+            const from = index * IG_STAGGER;
+            const tileProgress = smoothstep(from, from + IG_WINDOW, progress);
+            item.style.setProperty('--ig-tile-opacity', `${tileProgress}`);
+            item.style.setProperty('--ig-tile-shift', `${lerp(42, 0, tileProgress)}px`);
+            item.style.setProperty('--ig-tile-scale', `${lerp(0.92, 1, tileProgress)}`);
+        });
+    }
+
+    function requestIgRender() {
+        if (igFrameRequested) return;
+        igFrameRequested = true;
+        window.requestAnimationFrame(renderInstagramGrid);
+    }
+
+    if (igSection && igItems.length) {
+        renderInstagramGrid();
+        window.addEventListener('scroll', requestIgRender, { passive: true });
+        window.addEventListener('resize', requestIgRender);
+        window.addEventListener('load', requestIgRender);
+        reducedMotion.addEventListener('change', requestIgRender);
+    }
+
+    /* ----------------------------------------------------------------
+       Instagram-Feed laden (assets/instagram/feed.json)
+       Faellt still auf die Location-Fotos im HTML zurueck.
+    ---------------------------------------------------------------- */
+    const IG_PERMALINK = /^https:\/\/(www\.)?instagram\.com\//;
+    const IG_SRC = /^assets\/instagram\/[\w.-]+$/;
+
+    function buildIgTile(entry, index) {
+        const item = document.createElement('li');
+        item.className = 'ig-item';
+        item.style.setProperty('--i', index);
+
+        const link = document.createElement('a');
+        link.className = 'ig-link';
+        link.href = entry.permalink;
+        link.target = '_blank';
+        link.rel = 'noopener';
+        link.setAttribute('aria-label', `Beitrag auf Instagram ansehen: ${entry.alt || ''}`.trim());
+
+        const image = document.createElement('img');
+        image.src = entry.src;
+        image.alt = entry.alt || '';
+        image.loading = 'lazy';
+        image.decoding = 'async';
+
+        link.appendChild(image);
+        item.appendChild(link);
+        return item;
+    }
+
+    if (igGrid) {
+        fetch('assets/instagram/feed.json', { cache: 'no-cache' })
+            .then(response => (response.ok ? response.json() : null))
+            .then(entries => {
+                if (!Array.isArray(entries)) return;
+
+                // Nur wohlgeformte Eintraege - der Feed wird zwar selbst
+                // erzeugt, aber Captions und Pfade werden nie blind vertraut.
+                const valid = entries.filter(entry => entry
+                    && typeof entry.src === 'string' && IG_SRC.test(entry.src)
+                    && typeof entry.permalink === 'string' && IG_PERMALINK.test(entry.permalink));
+
+                if (!valid.length) return;
+
+                igGrid.replaceChildren(...valid.map(buildIgTile));
+                igItems = [...igGrid.children];
+
+                const handle = document.querySelector('.ig-handle');
+                if (handle) handle.hidden = false;
+
+                requestIgRender();
+            })
+            .catch(() => { /* Location-Fotos aus dem HTML bleiben stehen */ });
+    }
+
+    /* ----------------------------------------------------------------
        Interactive Gallery Deck
     ---------------------------------------------------------------- */
     let activeGalleryCard = Math.max(0, galleryDeckCards.findIndex(card => card.classList.contains('is-active')));
@@ -445,31 +559,13 @@ document.addEventListener('DOMContentLoaded', function() {
     bindActionCursor(galleryPreview, true, 'Klicken');
 
     /* ----------------------------------------------------------------
-       Full Gallery Dialog
+       "Galerie ansehen" springt zur Instagram-Sektion
     ---------------------------------------------------------------- */
-    const galleryDialog = document.getElementById('gallery-dialog');
-    const galleryClose = document.querySelector('.gallery-dialog-close');
-
-    function openGallery() {
-        if (!galleryDialog || galleryDialog.open) return;
-        hideActionCursor();
-        galleryDialog.showModal();
-        galleryDialog.scrollTop = 0;
-        document.body.classList.add('gallery-open');
-    }
-
-    function closeGallery() {
-        if (galleryDialog && galleryDialog.open) galleryDialog.close();
-    }
-
-    if (galleryPreview && galleryDialog) {
-        galleryPreview.addEventListener('click', openGallery);
-        galleryClose.addEventListener('click', closeGallery);
-        galleryDialog.addEventListener('click', event => {
-            if (event.target === galleryDialog) closeGallery();
-        });
-        galleryDialog.addEventListener('close', () => {
-            document.body.classList.remove('gallery-open');
+    if (galleryPreview) {
+        galleryPreview.addEventListener('click', () => {
+            hideActionCursor();
+            const target = document.querySelector(galleryPreview.dataset.scrollTo || '#gallery');
+            if (target) target.scrollIntoView({ behavior: 'smooth' });
         });
     }
 

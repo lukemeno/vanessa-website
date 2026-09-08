@@ -16,7 +16,7 @@
     <meta name="twitter:title" content="Hochzeitslocation Bad Münstereifel | Alte Hettner Fabrik">
     <meta name="twitter:description" content="Industrial-Eventlocation mit Geschichte für Hochzeiten, freie Trauungen und private Feiern in Bad Münstereifel.">
     <title>Hochzeitslocation Bad Münstereifel | Alte Hettner Fabrik</title>
-    <link rel="stylesheet" href="styles.css?v=20260830-teamflip">
+    <link rel="stylesheet" href="styles.css?v=20260908-instagram">
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
@@ -124,7 +124,6 @@
 
     <!-- Hero-to-gallery scroll scene -->
     <section id="home" class="hero-journey" aria-labelledby="hero-title">
-        <span id="gallery" class="gallery-anchor" aria-hidden="true"></span>
         <div class="hero-stage">
             <h2 class="gallery-scene-title">Galerie</h2>
             <p class="gallery-deck-hint">Karte ziehen</p>
@@ -157,7 +156,7 @@
                 <span class="hero-scroll-line"></span>
             </p>
 
-            <button class="gallery-preview" type="button" aria-haspopup="dialog" aria-controls="gallery-dialog">
+            <button class="gallery-preview" type="button" data-scroll-to="#gallery">
                 <span class="gallery-preview-stack" aria-hidden="true">
                     <img class="gallery-preview-image gallery-preview-image-one" src="assets/images/2026-01-16_gallery-03.jpeg" alt="">
                     <img class="gallery-preview-image gallery-preview-image-two" src="assets/images/2026-01-16_gallery-08.jpeg" alt="">
@@ -172,6 +171,28 @@
     <div class="action-cursor" aria-hidden="true">
         <span>Ziehen</span>
     </div>
+
+    <!-- Instagram / Location -->
+    <section id="gallery" class="section ig-section" aria-labelledby="ig-heading">
+        <div class="container">
+            <div class="section-header fade-in">
+                <h2 class="script-font text-accent" id="ig-heading">Momente aus der Fabrik</h2>
+                <p class="section-subtitle">Einblicke in unsere Location<a class="ig-handle" href="https://www.instagram.com/INSTAGRAM_HANDLE/" target="_blank" rel="noopener" hidden>@INSTAGRAM_HANDLE</a></p>
+            </div>
+            <ul class="ig-grid" id="ig-grid">
+                <li class="ig-item" style="--i:0"><img src="assets/images/2026-01-16_gallery-01.jpeg" alt="Festlich gedeckte Tafeln im Industrial-Ambiente" loading="lazy" decoding="async"></li>
+                <li class="ig-item" style="--i:1"><img src="assets/images/2026-01-16_gallery-02.jpeg" alt="Tischdekoration mit Kerzen und Blumen" loading="lazy" decoding="async"></li>
+                <li class="ig-item" style="--i:2"><img src="assets/images/2026-01-16_gallery-03.jpeg" alt="Empfangsbereich mit Edison-Birnen" loading="lazy" decoding="async"></li>
+                <li class="ig-item" style="--i:3"><img src="assets/images/2026-01-16_gallery-04.jpeg" alt="Weitläufiger Veranstaltungsraum" loading="lazy" decoding="async"></li>
+                <li class="ig-item" style="--i:4"><img src="assets/images/2026-01-16_gallery-05.jpeg" alt="Detailansicht der Tischgestaltung" loading="lazy" decoding="async"></li>
+                <li class="ig-item" style="--i:5"><img src="assets/images/2026-01-16_gallery-06.jpeg" alt="Stimmungsvolle Beleuchtung am Abend" loading="lazy" decoding="async"></li>
+                <li class="ig-item" style="--i:6"><img src="assets/images/2026-01-16_gallery-07.jpeg" alt="Industrielle Architektur mit warmem Licht" loading="lazy" decoding="async"></li>
+                <li class="ig-item" style="--i:7"><img src="assets/images/2026-01-16_gallery-08.jpeg" alt="Elegante Tischdekoration" loading="lazy" decoding="async"></li>
+                <li class="ig-item" style="--i:8"><img src="assets/images/2026-01-16_gallery-09.jpeg" alt="Atmosphärische Abendstimmung" loading="lazy" decoding="async"></li>
+                <li class="ig-item" style="--i:9"><img src="assets/images/2026-01-16_gallery-10.jpeg" alt="Details der Location" loading="lazy" decoding="async"></li>
+            </ul>
+        </div>
+    </section>
 
     <!-- History Section -->
     <section id="history" class="section history-path" aria-labelledby="history-heading">
@@ -568,38 +589,8 @@
         </div>
     </footer>
 
-    <!-- Full gallery -->
-    <dialog id="gallery-dialog" class="gallery-dialog" aria-labelledby="gallery-dialog-title">
-        <div class="gallery-dialog-sheet">
-            <button class="gallery-dialog-close" type="button" aria-label="Galerie schließen">×</button>
-            <div class="gallery-dialog-content">
-                <header class="gallery-dialog-title-card">
-                    <p>Eventlocation · Bad Münstereifel</p>
-                    <h2 id="gallery-dialog-title">Alte Hettner Fabrik</h2>
-                </header>
-                <div class="gallery-dialog-grid">
-                    <figure class="gallery-dialog-item gallery-dialog-item-wide"><img src="assets/images/2026-01-16_gallery-01.jpeg" alt="Festlich gedeckte Tafeln im Industrial-Ambiente" loading="lazy" decoding="async"></figure>
-                    <figure class="gallery-dialog-item"><img src="assets/images/2026-01-16_gallery-02.jpeg" alt="Tischdekoration mit Kerzen und Blumen" loading="lazy" decoding="async"></figure>
-                    <figure class="gallery-dialog-item gallery-dialog-item-wide"><img src="assets/images/2026-01-16_gallery-03.jpeg" alt="Empfangsbereich mit Edison-Birnen" loading="lazy" decoding="async"></figure>
-                    <figure class="gallery-dialog-item"><img src="assets/images/2026-01-16_gallery-04.jpeg" alt="Weitläufiger Veranstaltungsraum" loading="lazy" decoding="async"></figure>
-                    <figure class="gallery-dialog-item"><img src="assets/images/2026-01-16_gallery-05.jpeg" alt="Detailansicht der Tischgestaltung" loading="lazy" decoding="async"></figure>
-                    <figure class="gallery-dialog-item"><img src="assets/images/2026-01-16_gallery-06.jpeg" alt="Stimmungsvolle Beleuchtung am Abend" loading="lazy" decoding="async"></figure>
-                    <figure class="gallery-dialog-item gallery-dialog-item-wide"><img src="assets/images/2026-01-16_gallery-07.jpeg" alt="Industrielle Architektur mit warmem Licht" loading="lazy" decoding="async"></figure>
-                    <figure class="gallery-dialog-item gallery-dialog-item-wide"><img src="assets/images/2026-01-16_gallery-08.jpeg" alt="Elegante Tischdekoration" loading="lazy" decoding="async"></figure>
-                    <figure class="gallery-dialog-item gallery-dialog-item-wide"><img src="assets/images/2026-01-16_gallery-09.jpeg" alt="Atmosphärische Abendstimmung" loading="lazy" decoding="async"></figure>
-                    <figure class="gallery-dialog-item"><img src="assets/images/2026-01-16_gallery-10.jpeg" alt="Details der Location" loading="lazy" decoding="async"></figure>
-                    <figure class="gallery-dialog-item gallery-dialog-item-wide"><img src="assets/images/2026-01-16_gallery-11.jpeg" alt="Festliche Dekoration" loading="lazy" decoding="async"></figure>
-                    <figure class="gallery-dialog-item"><img src="assets/images/2026-01-16_gallery-12.jpeg" alt="Blumenarrangements" loading="lazy" decoding="async"></figure>
-                    <figure class="gallery-dialog-item gallery-dialog-item-wide"><img src="assets/images/2026-01-16_gallery-13.jpeg" alt="Romantische Beleuchtung" loading="lazy" decoding="async"></figure>
-                    <figure class="gallery-dialog-item gallery-dialog-item-wide"><img src="assets/images/2026-01-16_gallery-14.jpeg" alt="Eventbereich der Fabrik" loading="lazy" decoding="async"></figure>
-                    <figure class="gallery-dialog-item gallery-dialog-item-wide"><img src="assets/images/2026-01-16_gallery-15.jpeg" alt="Hochzeitstafel im Industrial-Look" loading="lazy" decoding="async"></figure>
-                    <figure class="gallery-dialog-item"><img src="assets/images/2026-01-16_gallery-16.jpeg" alt="Einzigartiges Ambiente" loading="lazy" decoding="async"></figure>
-                </div>
-            </div>
-        </div>
-    </dialog>
 
-    <script src="script.js?v=20260830-teamflip"></script>
+    <script src="script.js?v=20260908-instagram"></script>
     <script src="history-scene.js" defer></script>
 </body>
 </html>
