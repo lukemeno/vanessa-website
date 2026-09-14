@@ -1,3 +1,100 @@
+/* Fonts — self-hosted (kein Google-CDN) */
+@font-face {
+    font-family: "Cormorant Garamond";
+    font-style: normal;
+    font-weight: 400;
+    font-display: swap;
+    src: url("assets/fonts/cormorant-garamond-400.woff2") format("woff2");
+}
+
+@font-face {
+    font-family: "Alex Brush";
+    font-style: normal;
+    font-weight: 400;
+    font-display: swap;
+    src: url("assets/fonts/alex-brush-400.woff2") format("woff2");
+}
+
+@font-face {
+    font-family: "Jost";
+    font-style: normal;
+    font-weight: 300;
+    font-display: swap;
+    src: url("assets/fonts/jost-300.woff2") format("woff2");
+}
+
+@font-face {
+    font-family: "Jost";
+    font-style: normal;
+    font-weight: 400;
+    font-display: swap;
+    src: url("assets/fonts/jost-400.woff2") format("woff2");
+}
+
+@font-face {
+    font-family: "Jost";
+    font-style: normal;
+    font-weight: 500;
+    font-display: swap;
+    src: url("assets/fonts/jost-500.woff2") format("woff2");
+}
+
+@font-face {
+    font-family: "Jost";
+    font-style: normal;
+    font-weight: 600;
+    font-display: swap;
+    src: url("assets/fonts/jost-600.woff2") format("woff2");
+}
+
+@font-face {
+    font-family: "Jost";
+    font-style: normal;
+    font-weight: 700;
+    font-display: swap;
+    src: url("assets/fonts/jost-700.woff2") format("woff2");
+}
+
+@font-face {
+    font-family: "Jost";
+    font-style: italic;
+    font-weight: 300;
+    font-display: swap;
+    src: url("assets/fonts/jost-300-italic.woff2") format("woff2");
+}
+
+@font-face {
+    font-family: "Jost";
+    font-style: italic;
+    font-weight: 400;
+    font-display: swap;
+    src: url("assets/fonts/jost-400-italic.woff2") format("woff2");
+}
+
+@font-face {
+    font-family: "Jost";
+    font-style: italic;
+    font-weight: 500;
+    font-display: swap;
+    src: url("assets/fonts/jost-500-italic.woff2") format("woff2");
+}
+
+@font-face {
+    font-family: "Jost";
+    font-style: italic;
+    font-weight: 600;
+    font-display: swap;
+    src: url("assets/fonts/jost-600-italic.woff2") format("woff2");
+}
+
+@font-face {
+    font-family: "Jost";
+    font-style: italic;
+    font-weight: 700;
+    font-display: swap;
+    src: url("assets/fonts/jost-700-italic.woff2") format("woff2");
+}
+
 :root {
     /* Color Palette */
     --color-cafe-noir: #4C3D19;
@@ -11,9 +108,9 @@
     --color-text-dark: #1a1a1a;
 
     /* Fonts */
-    --font-script: "Brush Script MT", "Segoe Script", cursive;
-    --font-serif: Georgia, "Times New Roman", serif;
-    --font-sans: Arial, Helvetica, sans-serif;
+    --font-script: "Alex Brush", "Brush Script MT", "Segoe Script", cursive;
+    --font-serif: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+    --font-sans: "Jost", Arial, Helvetica, sans-serif;
 
     /* Spacing */
     --spacing-xs: 0.5rem;
@@ -230,8 +327,8 @@
     margin: 0;
     color: rgba(26, 26, 26, 0.62);
     font-family: var(--font-sans);
-    font-size: 0.66rem;
-    line-height: 1;
+    font-size: 0.7rem;
+    line-height: 1.3;
     letter-spacing: 0.13em;
     text-transform: uppercase;
     white-space: nowrap;
@@ -265,8 +362,8 @@
 .hero-eyebrow {
     margin: 0 0 1rem;
     font-family: var(--font-sans);
-    font-size: clamp(0.68rem, 0.9vw, 0.86rem);
-    line-height: 1;
+    font-size: clamp(0.7rem, 0.9vw, 0.86rem);
+    line-height: 1.3;
     letter-spacing: 0.28em;
     text-transform: uppercase;
     color: rgba(255, 255, 255, 0.86);
@@ -274,11 +371,12 @@
 
 .hero-copy h1 {
     margin: 0;
-    font-family: var(--font-script);
-    font-size: clamp(5rem, 10vw, 10rem);
-    font-weight: 400;
-    line-height: 0.94;
-    letter-spacing: -0.025em;
+    font-family: var(--font-sans);
+    font-size: clamp(1.9rem, 4.6vw, 3.6rem);
+    font-weight: 500;
+    line-height: 1.08;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
     text-shadow: 0 4px 28px rgba(0, 0, 0, 0.34);
 }
 
@@ -291,10 +389,11 @@
     width: max-content;
     margin: 0;
     color: var(--color-white);
-    font-family: var(--font-script);
-    font-weight: 400;
-    line-height: 0.94;
-    letter-spacing: -0.025em;
+    font-family: var(--font-sans);
+    font-weight: 500;
+    line-height: 1.08;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
     white-space: nowrap;
     text-shadow: 0 4px 28px rgba(0, 0, 0, 0.34);
     transform: translate3d(-200vw, -200vh, 0);
@@ -560,7 +659,7 @@ html {
 }
 
 body {
-    font-family: var(--font-serif);
+    font-family: var(--font-sans);
     font-size: 20px;
     line-height: 1.6;
     color: var(--color-text-dark);
@@ -571,6 +670,7 @@ body {
 
 h1, h2, h3, h4, h5, h6 {
     margin-bottom: var(--spacing-sm);
+    font-family: var(--font-serif);
     font-weight: 400;
 }
 
@@ -738,8 +838,11 @@ ul {
 }
 
 .logo-text {
-    font-family: var(--font-script);
-    font-size: 1.8rem;
+    font-family: var(--font-sans);
+    font-size: 1.1rem;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
     color: var(--color-white);
     white-space: nowrap;
     transition: all var(--transition-fast);
@@ -1076,7 +1179,7 @@ ul {
 .form-intro span {
     display: block;
     font-family: var(--font-sans);
-    font-size: 0.68rem;
+    font-size: 0.7rem;
     text-transform: uppercase;
     letter-spacing: 1.8px;
     color: var(--color-moss-green);
@@ -1319,7 +1422,7 @@ ul {
     justify-content: space-between;
     gap: var(--spacing-sm);
     font-family: var(--font-sans);
-    font-size: 0.68rem;
+    font-size: 0.7rem;
     font-weight: 700;
     letter-spacing: 0.2em;
     text-transform: uppercase;
@@ -1337,6 +1440,7 @@ ul {
     font-family: var(--font-serif);
     font-size: clamp(2.4rem, 6vw, 4.2rem);
     font-weight: 400;
+    line-height: 1.3;
     letter-spacing: 0.04em;
     text-transform: uppercase;
     color: var(--color-bone);
@@ -1466,6 +1570,7 @@ ul {
     font-family: var(--font-sans);
     font-size: clamp(0.78rem, 1.3vw, 0.88rem);
     font-weight: 700;
+    line-height: 1.3;
     letter-spacing: 0.16em;
     text-transform: uppercase;
     color: var(--color-bone);
@@ -1481,7 +1586,7 @@ ul {
 
 .history-station-year {
     font-family: var(--font-sans);
-    font-size: 0.68rem;
+    font-size: 0.7rem;
     font-weight: 700;
     letter-spacing: 0.2em;
     text-transform: uppercase;
@@ -1538,9 +1643,66 @@ ul {
     }
 }
 
-/* Altlast: .history-text-block wird ausserhalb der Geschichte-Section
-   noch von der FAQ-Liste (index.html) mitbenutzt. Regel bleibt deshalb
-   erhalten, bis die FAQ eine eigene Klasse bekommt. */
+/* FAQ */
+.faq-list {
+    max-width: 42rem;
+    margin: 0 auto;
+}
+
+.faq-item {
+    border-top: 1px solid rgba(76, 61, 25, 0.16);
+}
+
+.faq-item:last-child {
+    border-bottom: 1px solid rgba(76, 61, 25, 0.16);
+}
+
+.faq-item summary {
+    list-style: none;
+    cursor: pointer;
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: var(--spacing-sm);
+    padding: 1.15rem 0;
+    font-family: var(--font-serif);
+    font-size: 1.15rem;
+    line-height: 1.4;
+    color: var(--color-cafe-noir);
+}
+
+.faq-item summary::-webkit-details-marker {
+    display: none;
+}
+
+.faq-item summary::after {
+    content: "+";
+    flex-shrink: 0;
+    font-family: var(--font-sans);
+    font-size: 1.1rem;
+    font-weight: 400;
+    color: var(--color-moss-green);
+    transition: transform var(--transition-fast);
+}
+
+.faq-item[open] summary::after {
+    content: "–";
+}
+
+.faq-item summary:focus-visible {
+    outline: 2px solid var(--color-moss-green);
+    outline-offset: 4px;
+}
+
+.faq-item p {
+    margin: 0 0 1.15rem;
+    font-family: var(--font-sans);
+    font-size: 1.05rem;
+    line-height: 1.7;
+    color: rgba(26, 26, 26, 0.82);
+}
+
+/* FAQ nutzt .faq-list. .history-text-block bleibt fuer probe.html. */
 .history-text-block {
     text-align: left;
 }
@@ -1837,7 +1999,7 @@ ul {
     padding: 10px;
     border: 1px solid #ddd;
     border-radius: 2px;
-    font-family: var(--font-serif);
+    font-family: var(--font-sans);
     font-size: 1rem;
     transition: border-color var(--transition-fast);
 }
@@ -1886,7 +2048,7 @@ ul {
     padding: 10px;
     border: 1px solid #ddd;
     border-radius: 2px;
-    font-family: var(--font-serif);
+    font-family: var(--font-sans);
     font-size: 1rem;
     background-color: var(--color-white);
     cursor: pointer;
@@ -2121,7 +2283,7 @@ ul {
 }
 
 .team-intro {
-    font-family: var(--font-serif);
+    font-family: var(--font-sans);
     font-style: italic;
     font-size: 1.15rem;
     line-height: 1.7;
@@ -2139,17 +2301,30 @@ ul {
     align-items: start;
 }
 
-/* Bildflaeche rechts: dreht sich um und gibt den Resttext frei */
+/* Bildkarte: Resttext liegt in derselben Flaeche, die Sektion waechst nicht. */
 .team-stage {
     position: relative;
     perspective: 1600px;
     aspect-ratio: 3 / 4;
-    transition: height var(--transition-slow);
+    box-shadow: 0 24px 60px rgba(76, 61, 25, 0.18);
+    transition: box-shadow 0.45s ease;
 }
 
-/* Sobald JS eine Hoehe gesetzt hat, gilt die statt des Seitenverhaeltnisses */
-.team-stage[style*="height"] {
+/* Aufgeklappt ist die Karte keine Karte mehr, sondern nur noch Text.
+   Behielte sie ihre deckende Flaeche und den Schatten, stuende rechts
+   ein heller Block neben der linken Spalte, durch die der Seiten-
+   hintergrund scheint - genau diese Kante soll nicht entstehen. */
+.team-stage.is-flipped {
+    box-shadow: none;
+    /* Das 3/4-Verhaeltnis gehoert dem Foto. Der Text braucht viel weniger
+       Hoehe - ohne diesen Verzicht blieben darunter rund 70 % Leerflaeche. */
     aspect-ratio: auto;
+}
+
+/* Sichtbar geworden nimmt die Rueckseite wieder Platz ein und gibt der
+   Karte ihre Hoehe. Frueher wurde die dafuer per JS gemessen. */
+.team-stage.is-flipped .team-stage-back {
+    position: relative;
 }
 
 .team-stage-inner {
@@ -2177,7 +2352,6 @@ ul {
 /* backface-visibility blendet optisch aus, nimmt die Rueckseite aber nicht
    aus der Tab-Reihenfolge - dafuer sorgt visibility, verzoegert bis nach der Drehung. */
 .team-stage-front {
-    box-shadow: 0 24px 60px rgba(76, 61, 25, 0.18);
     transition: visibility 0s linear 0.7s;
 }
 
@@ -2188,21 +2362,44 @@ ul {
 .team-stage-back {
     transform: rotateY(180deg);
     visibility: hidden;
-    transition: visibility 0s linear 0.7s;
+    /* Deckend nur waehrend der Drehung, damit die Karte solange Koerper hat. */
+    background: linear-gradient(180deg, #ffffff 0%, #f8f3ea 100%);
+    transition: visibility 0s linear 0.7s, background-color 0.4s ease;
+}
+
+.team-stage.is-flipped .team-stage-back {
+    background: none;
 }
 
 .team-stage.is-flipped .team-stage-back {
     visibility: visible;
+    z-index: 1;
     transition-delay: 0s;
 }
 
 .team-stage-text {
     height: 100%;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding: var(--spacing-md);
+    box-sizing: border-box;
     outline: none;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: thin;
+    scrollbar-color: rgba(76, 61, 25, 0.28) transparent;
+}
+
+.team-stage-text::-webkit-scrollbar {
+    width: 4px;
+}
+
+.team-stage-text::-webkit-scrollbar-thumb {
+    background: rgba(76, 61, 25, 0.28);
+    border-radius: 4px;
 }
 
 .team-stage-text p {
-    font-family: var(--font-serif);
+    font-family: var(--font-sans);
     font-size: 1.05rem;
     line-height: 1.75;
     color: rgba(26, 26, 26, 0.82);
@@ -2293,7 +2490,7 @@ ul {
 }
 
 .team-quote blockquote {
-    font-family: var(--font-serif);
+    font-family: var(--font-sans);
     font-style: italic;
     font-size: 1.5rem;
     line-height: 1.45;
@@ -2419,7 +2616,7 @@ ul {
 }
 
 .team-bio-inner p {
-    font-family: var(--font-serif);
+    font-family: var(--font-sans);
     font-size: 1.05rem;
     line-height: 1.75;
     color: rgba(26, 26, 26, 0.82);
@@ -2464,7 +2661,8 @@ ul {
     .team-quote,
     .team-bio,
     .team-stage,
-    .team-stage-inner {
+    .team-stage-inner,
+    .team-stage-back {
         transition: none;
     }
 
@@ -2510,8 +2708,11 @@ ul {
 }
 
 .footer-logo-text {
-    font-family: var(--font-script);
-    font-size: 2.2rem;
+    font-family: var(--font-sans);
+    font-size: 1.3rem;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
     color: var(--color-white);
     transition: color var(--transition-fast);
 }
@@ -2520,8 +2721,9 @@ ul {
     color: var(--color-tan);
 }
 
-.footer h4 {
+.footer .footer-label {
     font-family: var(--font-sans);
+    font-size: 1.33em;
     text-transform: uppercase;
     letter-spacing: 1px;
     margin-bottom: var(--spacing-sm);
@@ -2727,8 +2929,7 @@ ul {
         gap: var(--spacing-md);
     }
 
-    /* Einspaltig gibt es kein Nebeneinander: Bild nach oben, keine Drehung -
-       die Rueckseite tritt an die Stelle der Vorderseite und waechst mit. */
+    /* Einspaltig: Bild bleibt oben. Resttext blendet in derselben Karte ein. */
     .team-stage {
         order: -1;
         aspect-ratio: 4 / 3;
@@ -2744,24 +2945,15 @@ ul {
         transform: none;
     }
 
-    .team-stage.is-flipped .team-stage-front {
-        display: none;
-    }
-
     .team-stage-back {
         transform: none;
-    }
-
-    /* Aufgeklappt ist die Flaeche kein Bild mehr, sondern die Fortsetzung
-       des Textes - sie gehoert dann unter den Anfang, nicht darueber. */
-    .team-stage.is-flipped {
-        aspect-ratio: auto;
-        order: 0;
+        opacity: 0;
+        transition: opacity 0.45s ease, visibility 0s linear 0.45s;
     }
 
     .team-stage.is-flipped .team-stage-back {
-        position: relative;
-        height: auto;
+        opacity: 1;
+        transition: opacity 0.45s ease, visibility 0s linear 0s;
     }
 
     .team-header {
@@ -3113,7 +3305,7 @@ ul {
 .lc-lead {
     max-width: 30ch;
     margin: 0 0 1.8rem;
-    font-family: var(--font-serif);
+    font-family: var(--font-sans);
     font-size: clamp(0.95rem, 1vw, 1.05rem);
     line-height: 1.6;
     color: rgba(26, 26, 26, 0.6);
@@ -3227,7 +3419,8 @@ ul {
     display: block;
     margin-bottom: 0.7rem;
     font-family: var(--font-sans);
-    font-size: 0.68rem;
+    font-size: 0.7rem;
+    line-height: 1.3;
     letter-spacing: 0.2em;
     font-variant-numeric: tabular-nums;
     color: var(--color-moss-green);
@@ -3237,7 +3430,7 @@ ul {
     margin: 0 0 0.7rem;
     font-family: var(--font-serif);
     font-size: clamp(1.15rem, 1.35vw, 1.5rem);
-    line-height: 1.15;
+    line-height: 1.3;
     letter-spacing: -0.02em;
     font-weight: 400;
     color: var(--color-cafe-noir);
@@ -3246,7 +3439,7 @@ ul {
 .lc-text {
     max-width: 40ch;
     margin: 0;
-    font-family: var(--font-serif);
+    font-family: var(--font-sans);
     font-size: clamp(0.88rem, 0.95vw, 0.98rem);
     line-height: 1.55;
     color: rgba(26, 26, 26, 0.62);
@@ -3301,6 +3494,15 @@ ul {
     color: var(--color-moss-green);
     text-decoration: none;
     border-bottom: 1px solid currentColor;
+}
+
+.ig-lead {
+    max-width: 46rem;
+    margin: 0.35rem auto 0;
+    font-family: var(--font-sans);
+    font-size: 1.08rem;
+    line-height: 1.65;
+    color: rgba(26, 26, 26, 0.78);
 }
 
 .ig-handle:hover { color: var(--color-cafe-noir); }
