@@ -609,46 +609,17 @@ document.addEventListener('DOMContentLoaded', function() {
         const figures = teamSection.querySelectorAll('.team-stage-figure');
         const quotes = teamSection.querySelectorAll('.team-quote');
         const stage = teamSection.querySelector('.team-stage');
-        const stageFront = teamSection.querySelector('.team-stage-front');
         const stageBack = teamSection.querySelector('.team-stage-back');
         const moreButton = teamSection.querySelector('.team-bio-more');
-
-        // Die Rueckseite braucht je nach Spaltenbreite mehr Hoehe als das Bild.
-        // Ohne gemessene Hoehe wuerde der Text bei schmalen Fenstern abgeschnitten.
-        function applyStageHeight() {
-            if (!stage) return;
-
-            if (window.matchMedia('(max-width: 992px)').matches) {
-                stage.style.height = '';
-                return;
-            }
-
-            const text = stageBack ? stageBack.firstElementChild : null;
-
-            if (stage.classList.contains('is-flipped') && text) {
-                stage.style.height = text.scrollHeight + 'px';
-                return;
-            }
-
-            // Die Vorderseite liegt absolut im Container - ihre Hoehe waere nur
-            // die zuletzt gesetzte. Deshalb kurz die Inline-Hoehe entfernen,
-            // damit das aspect-ratio aus dem CSS die natuerliche Hoehe liefert.
-            const bisher = stage.style.height;
-            stage.style.height = '';
-            const natuerlich = stage.offsetHeight;
-
-            if (bisher) {
-                stage.style.height = bisher;
-                void stage.offsetHeight;
-            }
-
-            stage.style.height = natuerlich + 'px';
-        }
 
         function flipStage(open) {
             if (!stage) return;
             stage.classList.toggle('is-flipped', open);
-            applyStageHeight();
+            stage.style.height = '';
+
+            if (stageBack) {
+                stageBack.setAttribute('aria-hidden', String(!open));
+            }
 
             if (moreButton) {
                 moreButton.setAttribute('aria-expanded', String(open));
@@ -686,22 +657,22 @@ document.addEventListener('DOMContentLoaded', function() {
             });
         });
 
+        if (stageBack) {
+            stageBack.setAttribute('aria-hidden', 'true');
+        }
+
         if (moreButton) {
             moreButton.addEventListener('click', () => {
                 const open = !stage.classList.contains('is-flipped');
                 flipStage(open);
 
-                // Der Text erscheint raeumlich woanders als der Ausloeser -
-                // ohne Fokuswechsel muesste man ihn blind suchen.
                 if (open && stageBack && stageBack.firstElementChild) {
                     stageBack.firstElementChild.focus({ preventScroll: true });
+                } else if (!open && moreButton) {
+                    moreButton.focus({ preventScroll: true });
                 }
             });
         }
-
-        window.addEventListener('resize', applyStageHeight);
-        window.addEventListener('load', applyStageHeight);
-        applyStageHeight();
     }
 
     /* ----------------------------------------------------------------
