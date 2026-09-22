@@ -16,7 +16,10 @@
     <meta name="twitter:title" content="Hochzeitslocation Bad Münstereifel | Alte Hettner Fabrik">
     <meta name="twitter:description" content="Industrial-Eventlocation mit Geschichte für Hochzeiten, freie Trauungen und private Feiern in Bad Münstereifel.">
     <title>Hochzeitslocation Bad Münstereifel | Alte Hettner Fabrik</title>
-    <link rel="stylesheet" href="styles.css?v=20260917-leistungen">
+    <link rel="preload" href="assets/fonts/alex-brush-400.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="assets/fonts/cormorant-garamond-400.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="styles.css?v=variante-b">
+    <script>document.documentElement.classList.add("js")</script>
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
@@ -80,519 +83,269 @@
     </script>
 </head>
 <body>
+    <a class="skip" href="#inhalt">Zum Inhalt springen</a>
 
-    <!-- Header / Navigation -->
-    <header id="header">
-        <div class="container header-container">
-            <a href="#" class="logo" aria-label="Startseite">
-                <span class="logo-text logo-placeholder" aria-hidden="true">Alte Hettner Fabrik</span>
-            </a>
-            <nav class="main-nav">
-                <ul>
-                    <li><a href="#home">Home</a></li>
-                    <li><a href="#gallery">Location</a></li>
-                    <li><a href="#history">Geschichte</a></li>
-                    <li><a href="#services">Leistungen</a></li>
-                    <li><a href="#about">Team</a></li>
-                    <li><a href="#contact" class="btn-nav">Kontakt</a></li>
-                </ul>
-            </nav>
-            <button class="mobile-menu-toggle" aria-label="Menü öffnen">
-                <i class="fas fa-bars"></i>
-            </button>
-        </div>
+    <header class="kopf" id="kopf">
+        <a class="kopf-marke" href="#top" aria-label="Alte Hettner Fabrik, zum Seitenanfang">Alte Hettner Fabrik</a>
+        <nav class="kopf-nav" aria-label="Hauptnavigation">
+            <a href="#galerie">Die Halle</a>
+            <a href="#geschichte">Geschichte</a>
+            <a href="#leistungen">Leistungen</a>
+            <a href="#vanessa">Vanessa</a>
+            <a href="#fragen">Fragen</a>
+        </nav>
+        <a class="knopf kopf-anfrage" href="#anfrage">Anfrage<span class="lang"> stellen</span></a>
+        <button class="kopf-menue" type="button" aria-expanded="false" aria-controls="menue" aria-label="Menü öffnen">
+            <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M3 8h18M3 16h18" stroke="currentColor" stroke-width="1.4" fill="none"/></svg>
+        </button>
     </header>
 
-    <!-- Mobile Menu Overlay -->
-    <div class="mobile-menu">
-        <button class="mobile-menu-close" aria-label="Menü schließen">
-            <i class="fas fa-times"></i>
-        </button>
-        <nav>
-            <ul>
-                <li><a href="#home">Home</a></li>
-                <li><a href="#gallery">Location</a></li>
-                <li><a href="#history">Geschichte</a></li>
-                <li><a href="#services">Leistungen</a></li>
-                <li><a href="#about">Team</a></li>
-                <li><a href="#contact">Kontakt</a></li>
-            </ul>
+    <div class="menue" id="menue" hidden>
+        <nav aria-label="Mobile Navigation">
+            <a href="#galerie">Die Halle</a>
+            <a href="#geschichte">Geschichte</a>
+            <a href="#leistungen">Leistungen</a>
+            <a href="#vanessa">Vanessa</a>
+            <a href="#fragen">Fragen</a>
+            <a href="#anfrage">Anfrage stellen</a>
         </nav>
     </div>
 
-    <span class="hero-logo-flight" aria-hidden="true">Alte Hettner Fabrik</span>
+    <main id="inhalt">
 
-    <!-- Hero-to-gallery scroll scene -->
-    <section id="home" class="hero-journey" aria-labelledby="hero-title">
-        <div class="hero-stage">
-            <h2 class="gallery-scene-title">Galerie</h2>
-            <p class="gallery-deck-hint">Karte ziehen</p>
-
-            <button class="gallery-deck-card is-back-3" type="button" data-gallery-card="3" aria-label="Galeriebild mit Blumenarrangement anzeigen" aria-pressed="false">
-                <img src="assets/images/2026-01-16_gallery-12.jpeg" alt="" draggable="false">
-                <span class="gallery-card-tab" aria-hidden="true">04</span>
-            </button>
-            <button class="gallery-deck-card is-back-2" type="button" data-gallery-card="2" aria-label="Galeriebild der industriellen Architektur anzeigen" aria-pressed="false">
-                <img src="assets/images/2026-01-16_gallery-07.jpeg" alt="" draggable="false">
-                <span class="gallery-card-tab" aria-hidden="true">03</span>
-            </button>
-            <button class="gallery-deck-card is-back-1" type="button" data-gallery-card="1" aria-label="Galeriebild der Tischdekoration anzeigen" aria-pressed="false">
-                <img src="assets/images/2026-01-16_gallery-02.jpeg" alt="" draggable="false">
-                <span class="gallery-card-tab" aria-hidden="true">02</span>
-            </button>
-
-            <button class="gallery-deck-card is-active" type="button" data-gallery-card="0" aria-label="Aktuelles Galeriebild: Festlich gedeckte Tafeln" aria-pressed="true">
-                <img src="assets/images/2026-01-16_gallery-01.jpeg" alt="Festlich gedeckte Tafeln in der Alten Hettner Fabrik" fetchpriority="high" draggable="false">
-                <span class="gallery-card-tab" aria-hidden="true">01</span>
-            </button>
-
-            <div class="hero-copy">
-                <h1 id="hero-title">Alte Hettner Fabrik</h1>
-                <p class="hero-text">Außergewöhnliche Eventlocation im Industrial Style</p>
-            </div>
-
-            <p class="hero-scroll-hint" aria-hidden="true">
-                <span>Scrollen, um die Galerie zu entdecken</span>
-                <span class="hero-scroll-line"></span>
-            </p>
-
-            <button class="gallery-preview" type="button" data-scroll-to="#gallery">
-                <span class="gallery-preview-stack" aria-hidden="true">
-                    <img class="gallery-preview-image gallery-preview-image-one" src="assets/images/2026-01-16_gallery-03.jpeg" alt="">
-                    <img class="gallery-preview-image gallery-preview-image-two" src="assets/images/2026-01-16_gallery-08.jpeg" alt="">
-                    <img class="gallery-preview-image gallery-preview-image-three" src="assets/images/2026-01-16_gallery-13.jpeg" alt="">
-                </span>
-                <span class="gallery-preview-label">Galerie ansehen</span>
-                <span class="gallery-preview-expand" aria-hidden="true">↗</span>
-            </button>
-        </div>
-    </section>
-
-    <div class="action-cursor" aria-hidden="true">
-        <span>Ziehen</span>
-    </div>
-
-    <!-- Instagram / Location -->
-    <section id="gallery" class="section ig-section" aria-labelledby="ig-heading">
-        <div class="container">
-            <div class="section-header fade-in">
-                <h2 class="script-font text-accent" id="ig-heading">Momente aus der Fabrik</h2>
-            </div>
-            <ul class="ig-grid" id="ig-grid">
-                <li class="ig-item" style="--i:0"><img src="assets/images/2026-01-16_gallery-01.jpeg" alt="Festlich gedeckte Tafeln im Industrial-Ambiente" loading="lazy" decoding="async"></li>
-                <li class="ig-item" style="--i:1"><img src="assets/images/2026-01-16_gallery-02.jpeg" alt="Tischdekoration mit Kerzen und Blumen" loading="lazy" decoding="async"></li>
-                <li class="ig-item" style="--i:2"><img src="assets/images/2026-01-16_gallery-03.jpeg" alt="Empfangsbereich mit Edison-Birnen" loading="lazy" decoding="async"></li>
-                <li class="ig-item" style="--i:3"><img src="assets/images/2026-01-16_gallery-04.jpeg" alt="Weitläufiger Veranstaltungsraum" loading="lazy" decoding="async"></li>
-                <li class="ig-item" style="--i:4"><img src="assets/images/2026-01-16_gallery-05.jpeg" alt="Detailansicht der Tischgestaltung" loading="lazy" decoding="async"></li>
-                <li class="ig-item" style="--i:5"><img src="assets/images/2026-01-16_gallery-06.jpeg" alt="Stimmungsvolle Beleuchtung am Abend" loading="lazy" decoding="async"></li>
-                <li class="ig-item" style="--i:6"><img src="assets/images/2026-01-16_gallery-07.jpeg" alt="Industrielle Architektur mit warmem Licht" loading="lazy" decoding="async"></li>
-                <li class="ig-item" style="--i:7"><img src="assets/images/2026-01-16_gallery-08.jpeg" alt="Elegante Tischdekoration" loading="lazy" decoding="async"></li>
-                <li class="ig-item" style="--i:8"><img src="assets/images/2026-01-16_gallery-09.jpeg" alt="Atmosphärische Abendstimmung" loading="lazy" decoding="async"></li>
-                <li class="ig-item" style="--i:9"><img src="assets/images/2026-01-16_gallery-10.jpeg" alt="Details der Location" loading="lazy" decoding="async"></li>
-            </ul>
-        </div>
-    </section>
-
-    <!-- History Section -->
-    <section id="history" class="section history-path" aria-labelledby="history-heading">
-        <canvas class="history-path-surface" aria-hidden="true"></canvas>
-        <div class="history-path-veil" aria-hidden="true"></div>
-
-        <div class="container history-path-inner">
-            <div class="history-path-intro fade-in">
-                <h2 id="history-heading">Geschichte</h2>
-            </div>
-
-            <div class="history-path-track">
-                <svg class="history-path-line" aria-hidden="true" preserveAspectRatio="none">
-                    <path class="history-path-line-base" fill="none" />
-                    <path class="history-path-line-draw" fill="none" pathLength="1" />
-                </svg>
-
-                <ol class="history-stations">
-                    <li class="history-station" data-side="left">
-                        <span class="history-station-node" aria-hidden="true"></span>
-                        <div class="history-station-body">
-                            <h3>Gründung der Bohrmaschinenfabrik</h3>
-                            <p>Erich Hettner gründet das Unternehmen in Bad Münstereifel. Dazu gehören eine Ankerwicklerei und eine eigene Schreinerei.</p>
-                            <span class="history-station-year">1901</span>
-                        </div>
-                    </li>
-
-                    <li class="history-station" data-side="right">
-                        <span class="history-station-node" aria-hidden="true"></span>
-                        <div class="history-station-body">
-                            <h3>Rund 1.000 Maschinen</h3>
-                            <p>Bis 1913 verlassen etwa 1.000 Bohrmaschinen die Halle – weltweit geschätzt für Größe und Leistungsfähigkeit.</p>
-                            <span class="history-station-year">1913</span>
-                        </div>
-                    </li>
-
-                    <li class="history-station" data-side="left">
-                        <span class="history-station-node" aria-hidden="true"></span>
-                        <div class="history-station-body">
-                            <h3>Eine Maschine wird zum Denkmal</h3>
-                            <p>Eine der großen Radialbohrmaschinen steht bis heute als Industriedenkmal in einem Kreisverkehr an der B 51.</p>
-                            <span class="history-station-year">Denkmal</span>
-                        </div>
-                    </li>
-
-                    <li class="history-station" data-side="right">
-                        <span class="history-station-node" aria-hidden="true"></span>
-                        <div class="history-station-body">
-                            <h3>Die Halle trägt neue Erinnerungen</h3>
-                            <p>Wo einst Industriegeschichte geschrieben wurde, ist eine Kulisse für Hochzeiten mit Charakter und Tiefe entstanden.</p>
-                            <span class="history-station-year">Heute</span>
-                        </div>
-                    </li>
-                </ol>
-            </div>
-        </div>
-    </section>
-
-    <!-- Services Section -->
-    <section id="services" class="section ls" aria-labelledby="leistungen-heading">
-        <div class="ls-inner">
-            <div class="ls-scroller" style="--ls-anzahl: 4;">
-                <div class="ls-sticky">
-                    <header class="ls-head">
-                        <h2 class="script-font" id="leistungen-heading">Leistungen</h2>
-                    </header>
-
-                    <div class="ls-stage">
-                        <div class="ls-media" aria-hidden="true">
-                            <figure class="ls-figure is-active" data-bild="0">
-                                <img src="assets/images/2026-01-16_gallery-08.jpeg" alt="" decoding="async">
-                            </figure>
-                            <figure class="ls-figure" data-bild="1">
-                                <img src="assets/images/2026-01-16_gallery-11.jpeg" alt="" loading="lazy" decoding="async">
-                            </figure>
-                            <figure class="ls-figure" data-bild="2">
-                                <img src="assets/images/2026-01-16_gallery-15.jpeg" alt="" loading="lazy" decoding="async">
-                            </figure>
-                            <figure class="ls-figure" data-bild="3">
-                                <img src="assets/images/2026-01-16_gallery-13.jpeg" alt="" loading="lazy" decoding="async">
-                            </figure>
-                        </div>
-
-                        <ol class="ls-list">
-                            <li class="ls-item is-active">
-                                <img class="ls-static-bild" src="assets/images/2026-01-16_gallery-08.jpeg" alt="" loading="lazy" decoding="async">
-                                <button class="ls-trigger" type="button" aria-expanded="true" aria-controls="ls-panel-0">
-                                    <span class="ls-num">01</span>
-                                    <span class="ls-titel">Planung &amp; Konzept</span>
-                                </button>
-                                <div class="ls-panel" id="ls-panel-0">
-                                    <div><p>Vom ersten Kontakt über die Besichtigung bis durch die gesamte Planungsphase. Gemeinsam entwickeln wir ein stimmiges Gesamtkonzept.</p></div>
-                                </div>
-                            </li>
-                            <li class="ls-item">
-                                <img class="ls-static-bild" src="assets/images/2026-01-16_gallery-11.jpeg" alt="" loading="lazy" decoding="async">
-                                <button class="ls-trigger" type="button" aria-expanded="false" aria-controls="ls-panel-1">
-                                    <span class="ls-num">02</span>
-                                    <span class="ls-titel">Kulinarik &amp; Service</span>
-                                </button>
-                                <div class="ls-panel" id="ls-panel-1">
-                                    <div><p>Trauung, Raum- und Lichtkonzept, Setting, Kulinarik, Service und Getränke – abgestimmt auf Euren Tag.</p></div>
-                                </div>
-                            </li>
-                            <li class="ls-item">
-                                <img class="ls-static-bild" src="assets/images/2026-01-16_gallery-15.jpeg" alt="" loading="lazy" decoding="async">
-                                <button class="ls-trigger" type="button" aria-expanded="false" aria-controls="ls-panel-2">
-                                    <span class="ls-num">03</span>
-                                    <span class="ls-titel">Netzwerk</span>
-                                </button>
-                                <div class="ls-panel" id="ls-panel-2">
-                                    <div><p>Floristik, Musik, Foto- und Videografie bis hin zu Entertainment: Ich helfe Euch bei der Auswahl der passenden Dienstleister.</p></div>
-                                </div>
-                            </li>
-                            <li class="ls-item">
-                                <img class="ls-static-bild" src="assets/images/2026-01-16_gallery-13.jpeg" alt="" loading="lazy" decoding="async">
-                                <button class="ls-trigger" type="button" aria-expanded="false" aria-controls="ls-panel-3">
-                                    <span class="ls-num">04</span>
-                                    <span class="ls-titel">Persönliche Begleitung</span>
-                                </button>
-                                <div class="ls-panel" id="ls-panel-3">
-                                    <div><p>Am Hochzeitstag bin ich im Hintergrund für Euch da – als Ansprechpartnerin für Eure Gäste und mit Blick auf den Ablauf.</p></div>
-                                </div>
-                            </li>
-                        </ol>
-                    </div>
+        <!-- Vorspann: Kamerafahrt durch die Halle -->
+        <section class="vorspann" id="top" data-szene aria-labelledby="hero-title">
+            <div class="vorspann-buehne">
+                <div class="vorspann-bilder" aria-hidden="true">
+                    <img class="vb vb1" src="assets/images/2026-01-16_whatsapp-06.jpeg" alt="" fetchpriority="high">
+                    <img class="vb vb2" src="assets/images/2026-01-16_whatsapp-20.jpeg" alt="">
+                    <img class="vb vb3" src="assets/images/2026-01-16_gallery-13.jpeg" alt="">
                 </div>
-                <div class="ls-spacer" aria-hidden="true"></div>
+                <div class="vorspann-schleier" aria-hidden="true"></div>
+                <div class="vorspann-titel">
+                    <h1 id="hero-title">Alte Hettner Fabrik</h1>
+                    <p class="vorspann-zeile">Außergewöhnliche Eventlocation im Industrial Style</p>
+                </div>
+                <p class="vorspann-zwischen vz1">Eine Bohrmaschinenfabrik, gegründet 1901.</p>
+                <p class="vorspann-zwischen vz2">Heute eine Halle für Hochzeiten, freie Trauungen und private Feiern.</p>
+                <div class="vorspann-ende">
+                    <a class="knopf" href="#anfrage">Termin anfragen</a>
+                    <p>Alte Landstraße 23 · Bad Münstereifel</p>
+                </div>
+                <p class="vorspann-hinweis" aria-hidden="true">Scrollen</p>
             </div>
+        </section>
 
-            <div class="ls-fuss">
-                <a class="ls-cta" href="#contact">Termin anfragen</a>
-            </div>
-        </div>
-    </section>
-
-    <!-- Team Section -->
-    <section id="about" class="section bg-light team-section" aria-labelledby="team-heading">
-        <div class="container">
-
-            <div class="team-header team-header--label fade-in">
-                <h2 id="team-heading" class="team-kicker team-kicker--heading">Team</h2>
-            </div>
-
-            <div class="team-layout fade-in">
-
-                <ul class="team-people">
-
-                    <li class="team-person is-active" data-team-person="vanessa">
-                        <div class="team-bio" id="team-bio-vanessa">
-                            <div class="team-bio-inner">
-                                <p>Mit der Alten Hettner Fabrik biete ich Euch nicht nur eine außergewöhnliche Eventlocation im Industrial Style, sondern einen Ort voller Charakter, Geschichte und kreativer Freiheit. Die rohe Industriearchitektur trifft hier auf moderne Eleganz – perfekt für Paare, die sich eine Hochzeit abseits des Gewöhnlichen wünschen.</p>
-                                <p>Meine Erfahrung aus Fotografie, Styling und dem Gastro-Eventbereich ermöglicht mir einen ganzheitlichen Blick auf Euren Hochzeitstag. Ich weiß, wie Räume wirken, wie Licht Stimmungen schafft, wie Details harmonieren – und wie wichtig ein reibungsloser Ablauf hinter den Kulissen ist. Genau dieses Zusammenspiel macht den Unterschied.</p>
-                                <p>Ich begleite Euch vom ersten Kontakt über die Besichtigung und gesamte Planungsphase bis hin zu Eurem großen Tag. Gemeinsam entwickeln wir ein stimmiges Gesamtkonzept, das zu Euch passt und Eure Persönlichkeit widerspiegelt.</p>
-                                <p>Ich unterstütze Euch bei allen locationspezifischen Themen wie Trauung, Raum- und Lichtkonzept, Setting, Kulinarik, Service und Getränke. Durch meinen Hintergrund in Styling und Fotografie achte ich besonders auf Ästhetik, Blickachsen und die vielen kleinen Details, die Euren Tag nicht nur erlebbar, sondern auch zeitlos festgehalten machen.</p>
-                                <button type="button" class="team-bio-more" aria-expanded="false" aria-controls="team-stage-text-vanessa">Weiterlesen</button>
-                            </div>
-                        </div>
-                    </li>
-
-
+        <!-- Galerie als Filmstreifen -->
+        <section class="streifen" id="galerie" data-szene aria-labelledby="galerie-titel">
+            <div class="streifen-buehne">
+                <h2 id="galerie-titel"><span class="kapitel">I</span> Die Halle</h2>
+                <ul class="streifen-band">
+                    <li><figure><img src="assets/images/2026-01-16_gallery-01.jpeg" alt="Festlich gedeckte Tafeln im Industrial-Ambiente" loading="lazy" decoding="async"><figcaption>Lange Tafeln unter Stahlregalen</figcaption></figure></li>
+                    <li><figure><img src="assets/images/2026-01-16_whatsapp-15.jpeg" alt="Kerzen, Leinen und Messing auf der gedeckten Tafel" loading="lazy" decoding="async"><figcaption>Leinen, Messing, Kerzenlicht</figcaption></figure></li>
+                    <li><figure><img src="assets/images/2026-01-16_gallery-13.jpeg" alt="Sitzplan im alten Fensterrahmen vor der Backsteinwand" loading="lazy" decoding="async"><figcaption>Sitzplan vor der Backsteinwand</figcaption></figure></li>
+                    <li><figure><img src="assets/images/2026-01-16_whatsapp-07.jpeg" alt="Blick über die gedeckten Tische in der Halle" loading="lazy" decoding="async"><figcaption>Raum für viele Gäste</figcaption></figure></li>
+                    <li><figure><img src="assets/images/2026-01-16_gallery-12.jpeg" alt="Holzleiter als Candybar vor dem Scheunentor" loading="lazy" decoding="async"><figcaption>Das alte Scheunentor</figcaption></figure></li>
+                    <li><figure><img src="assets/images/2026-01-16_whatsapp-20.jpeg" alt="Tischnummer drei zwischen Kerzen und Blumen" loading="lazy" decoding="async"><figcaption>Tisch drei</figcaption></figure></li>
+                    <li><figure><img src="assets/images/2026-01-16_gallery-15.jpeg" alt="Blumen und Fenster-Deko auf weißem Sideboard" loading="lazy" decoding="async"><figcaption>Details, die bleiben</figcaption></figure></li>
                 </ul>
+            </div>
+        </section>
 
-                <div class="team-stage">
-                    <div class="team-stage-inner">
+        <!-- Geschichte -->
+        <section class="geschichte" id="geschichte" aria-labelledby="geschichte-titel">
+            <div class="geschichte-grund" aria-hidden="true"><img src="assets/images/2026-01-16_whatsapp-16.jpeg" alt="" loading="lazy" decoding="async"></div>
+            <h2 id="geschichte-titel"><span class="kapitel">II</span> Geschichte</h2>
+            <ol class="stationen">
+                <li class="station zeigen">
+                    <span class="station-jahr">1901</span>
+                    <h3>Gründung der Bohrmaschinenfabrik</h3>
+                    <p>Erich Hettner gründet das Unternehmen in Bad Münstereifel. Dazu gehören eine Ankerwicklerei und eine eigene Schreinerei.</p>
+                </li>
+                <li class="station zeigen">
+                    <span class="station-jahr">1913</span>
+                    <h3>Rund 1.000 Maschinen</h3>
+                    <p>Bis 1913 verlassen etwa 1.000 Bohrmaschinen die Halle – weltweit geschätzt für Größe und Leistungsfähigkeit.</p>
+                </li>
+                <li class="station zeigen">
+                    <span class="station-jahr">B 51</span>
+                    <h3>Eine Maschine wird zum Denkmal</h3>
+                    <p>Eine der großen Radialbohrmaschinen steht bis heute als Industriedenkmal in einem Kreisverkehr an der B 51.</p>
+                </li>
+                <li class="station zeigen">
+                    <span class="station-jahr">Heute</span>
+                    <h3>Die Halle trägt neue Erinnerungen</h3>
+                    <p>Wo einst Industriegeschichte geschrieben wurde, ist eine Kulisse für Feiern mit Charakter und Tiefe entstanden.</p>
+                </li>
+            </ol>
+        </section>
 
-                        <div class="team-stage-front">
-                            <div class="team-stage-media">
-                                <div class="team-stage-figure is-active" data-team-figure="vanessa">
-                                    <img class="team-stage-photo"
-                                         src="assets/images/2026-08-29_team-vanessa.jpeg"
-                                         alt="Vanessa, Eventmanagerin der Alten Hettner Fabrik"
-                                         width="1365" height="2048" loading="lazy" decoding="async">
-                                </div>
-                            </div>
-                            <figure class="team-quote is-active" data-team-quote="vanessa">
-                                <blockquote>Gemeinsam erschaffen wir in der einzigartigen Atmosphäre der Alten Hettner Fabrik Erinnerungen, die bleiben.</blockquote>
-                                <figcaption>Vanessa</figcaption>
-                            </figure>
-                        </div>
+        <!-- Leistungen -->
+        <section class="leistungen" id="leistungen" aria-labelledby="leistungen-titel">
+            <div class="leistungen-bild" aria-hidden="true">
+                <img class="ist-aktiv" data-bild="0" src="assets/images/2026-01-16_gallery-08.jpeg" alt="" loading="lazy" decoding="async">
+                <img data-bild="1" src="assets/images/2026-01-16_gallery-11.jpeg" alt="" loading="lazy" decoding="async">
+                <img data-bild="2" src="assets/images/2026-01-16_whatsapp-19.jpeg" alt="" loading="lazy" decoding="async">
+                <img data-bild="3" src="assets/images/2026-01-16_whatsapp-25.jpeg" alt="" loading="lazy" decoding="async">
+            </div>
+            <div class="leistungen-text">
+                <h2 id="leistungen-titel"><span class="kapitel">III</span> Leistungen</h2>
+                <p class="leistungen-lead">Mehr als nur eine Location. Vier Felder, in denen ich Euch begleite.</p>
+                <ul class="leistungen-liste">
+                    <li class="leistung ist-aktiv" data-bild="0" tabindex="0">
+                        <h3>Planung &amp; Konzept</h3>
+                        <p>Vom ersten Kontakt über die Besichtigung bis durch die gesamte Planungsphase. Gemeinsam entwickeln wir ein stimmiges Gesamtkonzept.</p>
+                    </li>
+                    <li class="leistung" data-bild="1" tabindex="0">
+                        <h3>Kulinarik &amp; Service</h3>
+                        <p>Trauung, Raum- und Lichtkonzept, Setting, Kulinarik, Service und Getränke – abgestimmt auf Euren Tag.</p>
+                    </li>
+                    <li class="leistung" data-bild="2" tabindex="0">
+                        <h3>Netzwerk</h3>
+                        <p>Floristik, Musik, Foto- und Videografie bis hin zu Entertainment: Ich helfe Euch bei der Auswahl der passenden Dienstleister.</p>
+                    </li>
+                    <li class="leistung" data-bild="3" tabindex="0">
+                        <h3>Persönliche Begleitung</h3>
+                        <p>Am Tag Eurer Feier bin ich im Hintergrund für Euch da – als Ansprechpartnerin für Eure Gäste und mit Blick auf den Ablauf.</p>
+                    </li>
+                </ul>
+            </div>
+        </section>
 
-                        <div class="team-stage-back">
-                            <div class="team-stage-text" id="team-stage-text-vanessa" data-team-text="vanessa" tabindex="-1">
-                                
-                                <p>Gerne helfe ich Euch auch bei der Auswahl passender Dienstleister – von Floristik und Musik über Foto- und Videografie bis hin zu Entertainment und Übernachtungsmöglichkeiten – immer abgestimmt auf Euch und Eure Wünsche.</p>
-                                <p>Bei mir bekommt Ihr nicht nur eine Location, sondern persönliche Begleitung, Erfahrung und Sicherheit. Während Eurer Planungszeit begleite ich Euch eng, und am Hochzeitstag selbst bin ich – falls gewünscht – im Hintergrund für Euch da: als Ansprechpartnerin für Eure Gäste, mit Blick auf Konzept und Ablauf, damit Ihr jeden Moment entspannt genießen könnt.</p>
-                                <p>Gemeinsam erschaffen wir in der einzigartigen Atmosphäre der Alten Hettner Fabrik Erinnerungen, die bleiben.</p>
-                                <p class="highlight-text-inline">Ich freue mich darauf, Euch kennenzulernen und gemeinsam etwas Besonderes entstehen zu lassen.</p>
-                            </div>
-                        </div>
+        <!-- Vanessa -->
+        <section class="vanessa" id="vanessa" aria-labelledby="vanessa-titel">
+            <div class="vanessa-bild">
+                <img src="assets/images/2026-08-29_team-vanessa.jpeg" alt="Vanessa, Eventmanagerin der Alten Hettner Fabrik" width="1365" height="2048" loading="lazy" decoding="async">
+            </div>
+            <div class="vanessa-text">
+                <h2 id="vanessa-titel"><span class="kapitel">IV</span> Vanessa</h2>
+                <blockquote class="zitat zeigen">„Gemeinsam erschaffen wir in der einzigartigen Atmosphäre der Alten Hettner Fabrik Erinnerungen, die bleiben.“</blockquote>
+                <div class="fliesstext">
+                    <p>Mit der Alten Hettner Fabrik biete ich Euch nicht nur eine außergewöhnliche Eventlocation im Industrial Style, sondern einen Ort voller Charakter, Geschichte und kreativer Freiheit. Die rohe Industriearchitektur trifft hier auf moderne Eleganz.</p>
+                    <p>Meine Erfahrung aus Fotografie, Styling und dem Gastro-Eventbereich ermöglicht mir einen ganzheitlichen Blick auf Euren Tag. Ich weiß, wie Räume wirken, wie Licht Stimmungen schafft, wie Details harmonieren – und wie wichtig ein reibungsloser Ablauf hinter den Kulissen ist.</p>
+                    <details class="mehr">
+                        <summary>Weiterlesen</summary>
+                        <p>Ich begleite Euch vom ersten Kontakt über die Besichtigung und gesamte Planungsphase bis hin zu Eurem großen Tag. Gemeinsam entwickeln wir ein stimmiges Gesamtkonzept, das zu Euch passt und Eure Persönlichkeit widerspiegelt.</p>
+                        <p>Ich unterstütze Euch bei allen locationspezifischen Themen wie Trauung, Raum- und Lichtkonzept, Setting, Kulinarik, Service und Getränke. Durch meinen Hintergrund in Styling und Fotografie achte ich besonders auf Ästhetik, Blickachsen und die vielen kleinen Details.</p>
+                        <p>Gerne helfe ich Euch auch bei der Auswahl passender Dienstleister – von Floristik und Musik über Foto- und Videografie bis hin zu Entertainment und Übernachtungsmöglichkeiten – immer abgestimmt auf Euch und Eure Wünsche.</p>
+                        <p>Ich freue mich darauf, Euch kennenzulernen und gemeinsam etwas Besonderes entstehen zu lassen.</p>
+                    </details>
+                </div>
+            </div>
+        </section>
 
+        <!-- Anfrage -->
+        <section class="anfrage" id="anfrage" aria-labelledby="anfrage-titel">
+            <div class="anfrage-info">
+                <h2 id="anfrage-titel"><span class="kapitel">V</span> Anfrage</h2>
+                <p class="anfrage-lead">Erzählt mir von Eurem Tag. Ich melde mich persönlich bei Euch.</p>
+                <ul class="haken">
+                    <li>Persönliche Rückmeldung statt automatischer Buchung</li>
+                    <li>Besichtigung nach Absprache vor Ort</li>
+                    <li>Erste Einordnung von Datum, Gästezahl und Konzept</li>
+                </ul>
+                <address>
+                    Alte Hettner Fabrik<br>Alte Landstraße 23<br>53902 Bad Münstereifel<br>
+                    <a href="mailto:vanessa@events-altehettnerfabrik.de">vanessa@events-altehettnerfabrik.de</a>
+                </address>
+            </div>
+            <form id="contactForm" class="formular" action="contact.php" method="POST">
+                <input type="hidden" name="form_source" value="website-kontaktformular">
+                <div class="honig" aria-hidden="true">
+                    <label for="website">Website</label>
+                    <input type="text" id="website" name="website" tabindex="-1" autocomplete="off">
+                </div>
+                <div class="feld-paar">
+                    <p class="feld"><label for="vorname">Vorname *</label><input type="text" id="vorname" name="vorname" autocomplete="given-name" required></p>
+                    <p class="feld"><label for="nachname">Nachname *</label><input type="text" id="nachname" name="nachname" autocomplete="family-name" required></p>
+                </div>
+                <div class="feld-paar">
+                    <p class="feld"><label for="email">E-Mail *</label><input type="email" id="email" name="email" autocomplete="email" required></p>
+                    <p class="feld"><label for="telefon">Telefonnummer *</label><input type="tel" id="telefon" name="telefon" autocomplete="tel" required></p>
+                </div>
+                <div class="feld-paar">
+                    <p class="feld"><label for="date">Wunschdatum</label><input type="date" id="date" name="date"></p>
+                    <p class="feld"><label for="guests">Gästeanzahl *</label>
+                        <select id="guests" name="guests" required>
+                            <option value="">Bitte wählen</option>
+                            <option value="bis-50">bis 50 Gäste</option>
+                            <option value="50-100">50 – 100 Gäste</option>
+                            <option value="100-150">100 – 150 Gäste</option>
+                            <option value="150-200">150 – 200 Gäste</option>
+                        </select>
+                    </p>
+                </div>
+                <p class="feld"><label for="budget">Budget für die Eventlocation</label>
+                    <select id="budget" name="budget">
+                        <option value="">Bitte wählen</option>
+                        <option value="bis-5000">bis 5.000 €</option>
+                        <option value="5000-10000">5.000 € – 10.000 €</option>
+                        <option value="10000-15000">10.000 € – 15.000 €</option>
+                        <option value="15000-20000">15.000 € – 20.000 €</option>
+                        <option value="ueber-20000">über 20.000 €</option>
+                    </select>
+                </p>
+                <details class="guide">
+                    <summary>Hochzeitsguide – ich benötige noch Unterstützung bei … (optional)</summary>
+                    <p class="guide-hinweis">Wenn Ihr einen Bereich markiert, senden wir Euch passende Vorschläge.</p>
+                    <div class="guide-wahl">
+                        <label><input type="checkbox" name="guide[]" value="florist"> Floristik</label>
+                        <label><input type="checkbox" name="guide[]" value="catering"> Catering</label>
+                        <label><input type="checkbox" name="guide[]" value="fotograf"> Fotografie</label>
+                        <label><input type="checkbox" name="guide[]" value="dj"> DJ</label>
+                        <label><input type="checkbox" name="guide[]" value="band"> Hochzeitsband</label>
+                        <label><input type="checkbox" name="guide[]" value="gastgeschenke"> Gastgeschenke</label>
+                        <label><input type="checkbox" name="guide[]" value="wedding-design"> Hochzeitsdesign</label>
+                        <label><input type="checkbox" name="guide[]" value="kinderbetreuung"> Kinderbetreuung</label>
+                        <label><input type="checkbox" name="guide[]" value="fotobox"> Fotobox</label>
+                        <label><input type="checkbox" name="guide[]" value="weddingplanner"> Hochzeitsplaner:in</label>
                     </div>
-                </div>
+                </details>
+                <p class="feld"><label for="message">Nachricht</label><textarea id="message" name="message" rows="4"></textarea></p>
+                <button type="submit" class="knopf">Anfrage senden</button>
+                <p class="form-status" id="contactFormStatus" role="status" aria-live="polite" hidden></p>
+                <p class="datenschutz">Hinweise zur Verarbeitung Eurer Angaben findet Ihr in der <a href="datenschutz.html">Datenschutzerklärung</a>.</p>
+            </form>
+        </section>
 
+        <!-- FAQ -->
+        <section class="fragen" id="fragen" aria-labelledby="fragen-titel">
+            <h2 id="fragen-titel">Fragen zur Location</h2>
+            <div class="fragen-liste">
+                <details>
+                    <summary>Für welche Feiern eignet sich die Alte Hettner Fabrik?</summary>
+                    <p>Die Location eignet sich besonders für Hochzeiten, freie Trauungen, private Feiern und Events, die einen historischen Ort mit Industrial-Charakter suchen.</p>
+                </details>
+                <details>
+                    <summary>Wo liegt die Eventlocation?</summary>
+                    <p>Die Alte Hettner Fabrik liegt in Bad Münstereifel in Nordrhein-Westfalen und ist aus Richtung Köln, Bonn, Euskirchen und der Eifel gut erreichbar.</p>
+                </details>
+                <details>
+                    <summary>Gibt es Unterstützung bei der Planung?</summary>
+                    <p>Vanessa begleitet Euch auf Wunsch von der Besichtigung über das Raum- und Ablaufkonzept bis zur Abstimmung passender Dienstleister.</p>
+                </details>
             </div>
-        </div>
-    </section>
+        </section>
+    </main>
 
-    <!-- Contact Section -->
-    <section id="contact" class="section contact-split">
-        <div class="container container-flush">
-            <div class="contact-wrapper fade-in">
-                <div class="contact-media">
-                    <img src="assets/images/2026-01-16_gallery-01.jpeg" alt="Festlich gedeckte Tafeln in der Alten Hettner Fabrik" loading="lazy" decoding="async">
-                    <div class="contact-info">
-                        <h2 class="script-font">Kontakt</h2>
-                        <ul class="contact-highlights">
-                            <li><i class="fas fa-check"></i> Persönliche Rückmeldung statt automatischer Buchung</li>
-                            <li><i class="fas fa-check"></i> Besichtigung nach Absprache vor Ort</li>
-                            <li><i class="fas fa-check"></i> Erste Einordnung von Datum, Gästezahl und Konzept</li>
-                        </ul>
-                        <div class="contact-details">
-                            <p><i class="fas fa-map-marker-alt"></i> Alte Hettner Fabrik, Alte Landstraße 23, 53902 Bad Münstereifel</p>
-                            <p><i class="fas fa-envelope"></i> <a href="mailto:vanessa@events-altehettnerfabrik.de">vanessa@events-altehettnerfabrik.de</a></p>
-                        </div>
-                    </div>
-                </div>
-                <div class="contact-form-container">
-                    <form id="contactForm" class="contact-form" action="contact.php" method="POST">
-                        <input type="hidden" name="form_source" value="website-kontaktformular">
-                        <div style="position:absolute;left:-9999px;opacity:0;pointer-events:none;" aria-hidden="true">
-                            <label for="website">Website</label>
-                            <input type="text" id="website" name="website" tabindex="-1" autocomplete="off">
-                        </div>
-                        <div class="form-row">
-                            <div class="form-group">
-                                <label for="vorname">Vorname *</label>
-                                <input type="text" id="vorname" name="vorname" required>
-                            </div>
-                            <div class="form-group">
-                                <label for="nachname">Nachname *</label>
-                                <input type="text" id="nachname" name="nachname" required>
-                            </div>
-                        </div>
-                        <div class="form-group">
-                            <label for="email">Email *</label>
-                            <input type="email" id="email" name="email" required>
-                        </div>
-                        <div class="form-group">
-                            <label for="telefon">Telefonnummer *</label>
-                            <input type="tel" id="telefon" name="telefon" required>
-                        </div>
-                        <div class="form-row">
-                            <div class="form-group">
-                                <label for="date">Wunschdatum</label>
-                                <input type="date" id="date" name="date">
-                            </div>
-                            <div class="form-group">
-                                <label for="budget">Budget für Eventlocation</label>
-                                <select id="budget" name="budget">
-                                    <option value="">---</option>
-                                    <option value="bis-5000">bis 5.000 €</option>
-                                    <option value="5000-10000">5.000 € - 10.000 €</option>
-                                    <option value="10000-15000">10.000 € - 15.000 €</option>
-                                    <option value="15000-20000">15.000 € - 20.000 €</option>
-                                    <option value="ueber-20000">über 20.000 €</option>
-                                </select>
-                            </div>
-                        </div>
-                        <div class="form-group">
-                            <label for="guests">Gästeanzahl *</label>
-                            <select id="guests" name="guests" required>
-                                <option value="">---</option>
-                                <option value="bis-50">bis 50 Gäste</option>
-                                <option value="50-100">50 - 100 Gäste</option>
-                                <option value="100-150">100 - 150 Gäste</option>
-                                <option value="150-200">150 - 200 Gäste</option>
-                            </select>
-                        </div>
-                        
-                        <div class="form-group accordion-group">
-                            <button type="button" class="accordion-toggle">
-                                <span>Hochzeitsguide — Ich benötige: (optional)</span>
-                                <i class="fas fa-chevron-down accordion-icon"></i>
-                            </button>
-                            <div class="accordion-content">
-                                <p class="form-helper-text">Hier kannst du angeben, in welchen Bereichen du noch Unterstützung bei der Hochzeitsplanung benötigst. Wenn du die jeweilige Branche aktivierst, senden wir dir passende Vorschläge.</p>
-                                <div class="checkbox-grid">
-                                <label class="checkbox-item">
-                                    <input type="checkbox" name="guide[]" value="florist">
-                                    <span>Floristik</span>
-                                </label>
-                                <label class="checkbox-item">
-                                    <input type="checkbox" name="guide[]" value="catering">
-                                    <span>Catering</span>
-                                </label>
-                                <label class="checkbox-item">
-                                    <input type="checkbox" name="guide[]" value="fotograf">
-                                    <span>Fotografie</span>
-                                </label>
-                                <label class="checkbox-item">
-                                    <input type="checkbox" name="guide[]" value="dj">
-                                    <span>DJ</span>
-                                </label>
-                                <label class="checkbox-item">
-                                    <input type="checkbox" name="guide[]" value="band">
-                                    <span>Hochzeitsband</span>
-                                </label>
-                                <label class="checkbox-item">
-                                    <input type="checkbox" name="guide[]" value="gastgeschenke">
-                                    <span>Gastgeschenke</span>
-                                </label>
-                                <label class="checkbox-item">
-                                    <input type="checkbox" name="guide[]" value="wedding-design">
-                                    <span>Hochzeitsdesign</span>
-                                </label>
-                                <label class="checkbox-item">
-                                    <input type="checkbox" name="guide[]" value="kinderbetreuung">
-                                    <span>Kinderbetreuung</span>
-                                </label>
-                                <label class="checkbox-item">
-                                    <input type="checkbox" name="guide[]" value="fotobox">
-                                    <span>Fotobox</span>
-                                </label>
-                                <label class="checkbox-item">
-                                    <input type="checkbox" name="guide[]" value="weddingplanner">
-                                    <span>Hochzeitsplanner:in</span>
-                                </label>
-                                </div>
-                            </div>
-                        </div>
-                        
-                        <div class="form-group">
-                            <label for="message">Nachricht</label>
-                            <textarea id="message" name="message" rows="5"></textarea>
-                        </div>
-                        
-                        <button type="submit" class="btn btn-primary full-width">Nachricht senden</button>
-                        <p class="form-status" id="contactFormStatus" role="status" aria-live="polite" hidden></p>
-                        <p class="form-privacy-note">
-                            Hinweise zur Verarbeitung Eurer Angaben findet Ihr in der <a href="datenschutz.html">Datenschutzerklärung</a>.
-                        </p>
-                    </form>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- FAQ Section -->
-    <section id="faq" class="section bg-light">
-        <div class="container">
-            <div class="section-header fade-in">
-                <h2 class="script-font text-accent">Fragen zur Location</h2>
-            </div>
-            <div class="history-text-block fade-in">
-                <h3>Für welche Feiern eignet sich die Alte Hettner Fabrik?</h3>
-                <p>Die Location eignet sich besonders für Hochzeiten, freie Trauungen, private Feiern und Events, die einen historischen Ort mit Industrial-Charakter suchen.</p>
-                <h3>Wo liegt die Eventlocation?</h3>
-                <p>Die Alte Hettner Fabrik liegt in Bad Münstereifel in Nordrhein-Westfalen und ist aus Richtung Köln, Bonn, Euskirchen und der Eifel gut erreichbar.</p>
-                <h3>Gibt es Unterstützung bei der Hochzeitsplanung?</h3>
-                <p>Vanessa begleitet Euch auf Wunsch von der Besichtigung über das Raum- und Ablaufkonzept bis zur Abstimmung passender Dienstleister.</p>
-            </div>
-        </div>
-    </section>
-
-    <!-- Footer -->
-    <footer class="footer">
-        <div class="container">
-            <div class="footer-grid">
-                <div class="footer-col">
-                    <a href="#" class="footer-logo-link" aria-label="Startseite">
-                        <span class="footer-logo-text">Alte Hettner Fabrik</span>
-                    </a>
-                    <p>Außergewöhnliche Eventlocation im Industrial Style mit Charakter und Geschichte.</p>
-                </div>
-                <div class="footer-col">
-                    <p class="footer-label">Navigation</p>
-                    <ul>
-                        <li><a href="#home">Home</a></li>
-                        <li><a href="#gallery">Location</a></li>
-                        <li><a href="#history">Geschichte</a></li>
-                        <li><a href="#services">Leistungen</a></li>
-                        <li><a href="#about">Team</a></li>
-                        <li><a href="#contact">Kontakt</a></li>
-                    </ul>
-                </div>
-                <div class="footer-col">
-                    <p class="footer-label">Rechtliches</p>
-                    <ul>
-                        <li><a href="impressum.html">Impressum</a></li>
-                        <li><a href="datenschutz.html">Datenschutz</a></li>
-                        <li><a href="agb.html">AGB</a></li>
-                    </ul>
-                </div>
-                <div class="footer-col">
-                    <p class="footer-label">Social Media</p>
-                    <div class="social-links">
-                        <a href="#"><i class="fab fa-instagram"></i></a>
-                        <a href="#"><i class="fab fa-facebook-f"></i></a>
-                        <a href="#"><i class="fab fa-pinterest-p"></i></a>
-                    </div>
-                </div>
-            </div>
-            <div class="footer-bottom">
-                <p>&copy; 2026 Eventlocation Alte Hettner Fabrik. Alle Rechte vorbehalten.</p>
-            </div>
-        </div>
+    <!-- Abspann -->
+    <footer class="abspann">
+        <p class="abspann-marke">Alte Hettner Fabrik</p>
+        <dl class="abspann-liste">
+            <div><dt>Location</dt><dd>Alte Hettner Fabrik</dd></div>
+            <div><dt>Gastgeberin</dt><dd>Vanessa</dd></div>
+            <div><dt>Gegründet</dt><dd>1901 als Bohrmaschinenfabrik</dd></div>
+            <div><dt>Adresse</dt><dd>Alte Landstraße 23, 53902 Bad Münstereifel</dd></div>
+            <div><dt>Kontakt</dt><dd><a href="mailto:vanessa@events-altehettnerfabrik.de">vanessa@events-altehettnerfabrik.de</a></dd></div>
+        </dl>
+        <nav class="abspann-nav" aria-label="Rechtliches">
+            <a href="impressum.html">Impressum</a>
+            <a href="datenschutz.html">Datenschutz</a>
+            <a href="agb.html">AGB</a>
+        </nav>
+        <p class="abspann-copy">© 2026 Eventlocation Alte Hettner Fabrik</p>
     </footer>
 
-
-    <script src="script.js?v=20260917-leistungen"></script>
-    <script src="history-scene.js" defer></script>
+    <script src="script.js?v=variante-b"></script>
 </body>
 </html>
