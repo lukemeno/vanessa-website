@@ -146,6 +146,20 @@ document.addEventListener('DOMContentLoaded', function() {
     let heroFrameRequested = false;
     let logoSource = null;
 
+    // Alex Brush weicht in der Breite stark vom cursive-Fallback ab. Ohne
+    // Neumessung nach dem Font-Load bliebe der Logoflug falsch skaliert.
+    // fonts.ready allein genuegt nicht: es loest bereits auf, bevor der
+    // Browser die Schrift ueberhaupt angefordert hat. Darum erst laden.
+    if (document.fonts) {
+        Promise.all([
+            document.fonts.load('1em "Alex Brush"'),
+            document.fonts.ready
+        ]).then(() => {
+            logoSource = null;
+            requestHeroRender();
+        }).catch(() => {});
+    }
+
     const clamp = (value, min, max) => Math.min(Math.max(value, min), max);
     const lerp = (start, end, progress) => start + ((end - start) * progress);
     const smoothstep = (start, end, value) => {
@@ -159,7 +173,14 @@ document.addEventListener('DOMContentLoaded', function() {
         const titleStyle = window.getComputedStyle(heroTitle);
         const titleRect = heroTitle.getBoundingClientRect();
         heroLogoFlight.style.fontSize = titleStyle.fontSize;
+
+        // Ohne Zuruecksetzen misst getBoundingClientRect die bereits
+        // skalierte Kopie. Der daraus berechnete Faktor schaukelt sich
+        // dann bei jeder Neumessung (Resize, Font-Load) weiter auf.
+        const previousTransform = heroLogoFlight.style.transform;
+        heroLogoFlight.style.transform = 'none';
         const flightRect = heroLogoFlight.getBoundingClientRect();
+        heroLogoFlight.style.transform = previousTransform;
 
         return {
             x: (window.innerWidth - flightRect.width) / 2,
@@ -756,42 +777,86 @@ document.addEventListener('DOMContentLoaded', function() {
 
 
 /* ----------------------------------------------------------------
-   Leistungen: Karten-Karussell — Pfeile, Fortschritt, Tastatur
+   Leistungen: scroll-gefuehrte Liste
 ---------------------------------------------------------------- */
 document.addEventListener('DOMContentLoaded', function () {
-    const rail = document.querySelector('.lc-rail');
-    if (!rail) return;
+    const sektion = document.querySelector('.ls');
+    if (!sektion) return;
 
-    const arrows = Array.from(document.querySelectorAll('.lc-arrow'));
-    const bar = document.querySelector('.lc-progress-bar');
-    const cards = Array.from(rail.querySelectorAll('.lc-card'));
+    const scroller = sektion.querySelector('.ls-scroller');
+    const sticky = sektion.querySelector('.ls-sticky');
+    const eintraege = [...sektion.querySelectorAll('.ls-item')];
+    const bilder = [...sektion.querySelectorAll('.ls-figure')];
+    const schmal = window.matchMedia('(max-width: 992px)');
+    const wenigerBewegung = window.matchMedia('(prefers-reduced-motion: reduce)');
 
-    function step() {
-        const card = cards[0];
-        if (!card) return 320;
-        const gap = parseFloat(getComputedStyle(rail).columnGap) || 16;
-        return card.getBoundingClientRect().width + gap;
-    }
+    let aktiv = -1;
+    let frameAngefordert = false;
 
-    function sync() {
-        const max = rail.scrollWidth - rail.clientWidth;
-        const ratio = max > 0 ? rail.scrollLeft / max : 0;
-        const visible = rail.clientWidth / rail.scrollWidth;
-        bar.style.width = `${Math.min(visible * 100, 100)}%`;
-        bar.style.transform = `translateX(${ratio * (100 / Math.max(visible, 0.01) - 100)}%)`;
-        arrows.forEach((arrow) => {
-            const direction = Number(arrow.dataset.direction);
-            arrow.disabled = direction < 0 ? rail.scrollLeft <= 1 : rail.scrollLeft >= max - 1;
+    function setzeAktiv(index) {
+        if (index === aktiv) return;
+        aktiv = index;
+        eintraege.forEach((el, i) => {
+            const an = i === index;
+            el.classList.toggle('is-active', an);
+            el.querySelector('.ls-trigger').setAttribute('aria-expanded', String(an));
         });
+        bilder.forEach((el, i) => el.classList.toggle('is-active', i === index));
     }
 
-    arrows.forEach((arrow) => {
-        arrow.addEventListener('click', () => {
-            rail.scrollBy({ left: Number(arrow.dataset.direction) * step(), behavior: 'smooth' });
+    function aufgeloest() {
+        return schmal.matches || wenigerBewegung.matches;
+    }
+
+    function klebeVersatz() {
+        const top = parseFloat(getComputedStyle(sticky).top);
+        return Number.isFinite(top) ? top : 0;
+    }
+
+    function fortschritt() {
+        const kasten = scroller.getBoundingClientRect();
+        const strecke = scroller.offsetHeight - sticky.offsetHeight;
+        if (strecke <= 0) return 0;
+        const versatz = klebeVersatz();
+        return Math.min(Math.max((versatz - kasten.top) / strecke, 0), 0.9999);
+    }
+
+    function zeichne() {
+        frameAngefordert = false;
+        const statisch = aufgeloest();
+        sektion.classList.toggle('is-static', statisch);
+
+        if (statisch) {
+            eintraege.forEach(el => {
+                el.classList.add('is-active');
+                el.querySelector('.ls-trigger').setAttribute('aria-expanded', 'true');
+            });
+            aktiv = -1;
+            return;
+        }
+
+        setzeAktiv(Math.floor(fortschritt() * eintraege.length));
+    }
+
+    function fordereFrame() {
+        if (frameAngefordert) return;
+        frameAngefordert = true;
+        requestAnimationFrame(zeichne);
+    }
+
+    eintraege.forEach((el, i) => {
+        el.querySelector('.ls-trigger').addEventListener('click', () => {
+            if (aufgeloest()) return;
+            const strecke = scroller.offsetHeight - sticky.offsetHeight;
+            const start = scroller.getBoundingClientRect().top + window.scrollY - klebeVersatz();
+            const ziel = start + (strecke * (i + 0.45) / eintraege.length);
+            window.scrollTo({ top: ziel, behavior: wenigerBewegung.matches ? 'auto' : 'smooth' });
         });
     });
 
-    rail.addEventListener('scroll', sync, { passive: true });
-    window.addEventListener('resize', sync);
-    sync();
+    window.addEventListener('scroll', fordereFrame, { passive: true });
+    window.addEventListener('resize', fordereFrame);
+    schmal.addEventListener('change', fordereFrame);
+    wenigerBewegung.addEventListener('change', fordereFrame);
+    zeichne();
 });

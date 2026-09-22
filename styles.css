@@ -345,6 +345,28 @@
     font-size: 0.85rem;
 }
 
+/* Lesbarkeitsschleier: weisser Text erreicht gegen die hellsten Stellen
+   des Hero-Fotos nur 1.4:1 bis 1.7:1. Der weich auslaufende Verlauf hebt
+   den Textbereich ueber die geforderten Kontrastwerte, ohne das Bild an
+   den Raendern anzufassen. */
+.hero-copy::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    left: 50%;
+    top: 50%;
+    width: 170%;
+    height: 300%;
+    transform: translate(-50%, -50%);
+    background: radial-gradient(ellipse at center,
+        rgba(0, 0, 0, 0.58) 0%,
+        rgba(0, 0, 0, 0.52) 30%,
+        rgba(0, 0, 0, 0.32) 52%,
+        rgba(0, 0, 0, 0.1) 70%,
+        rgba(0, 0, 0, 0) 82%);
+    pointer-events: none;
+}
+
 .hero-copy {
     position: absolute;
     z-index: 2;
@@ -371,12 +393,15 @@
 
 .hero-copy h1 {
     margin: 0;
-    font-family: var(--font-sans);
-    font-size: clamp(1.9rem, 4.6vw, 3.6rem);
-    font-weight: 500;
-    line-height: 1.08;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
+    font-family: var(--font-script);
+    /* Alex Brush traegt viel Hoehe in Schwuengen statt in der x-Hoehe.
+       Die Grade liegt darum deutlich ueber der einer Serifenschrift
+       gleicher optischer Wirkung. */
+    font-size: clamp(3.1rem, 8.4vw, 7rem);
+    font-weight: 400;
+    line-height: 1.04;
+    letter-spacing: 0;
+    text-transform: none;
     text-shadow: 0 4px 28px rgba(0, 0, 0, 0.34);
 }
 
@@ -389,11 +414,11 @@
     width: max-content;
     margin: 0;
     color: var(--color-white);
-    font-family: var(--font-sans);
-    font-weight: 500;
-    line-height: 1.08;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
+    font-family: var(--font-script);
+    font-weight: 400;
+    line-height: 1.04;
+    letter-spacing: 0;
+    text-transform: none;
     white-space: nowrap;
     text-shadow: 0 4px 28px rgba(0, 0, 0, 0.34);
     transform: translate3d(-200vw, -200vh, 0);
@@ -420,7 +445,7 @@
     font-size: 0.65rem;
     letter-spacing: 0.16em;
     text-transform: uppercase;
-    color: rgba(255, 255, 255, 0.78);
+    color: rgba(255, 255, 255, 0.7);
     opacity: var(--hero-copy-opacity);
     pointer-events: none;
 }
@@ -818,12 +843,14 @@ ul {
     display: flex;
     justify-content: space-between;
     align-items: center;
+    gap: clamp(1.5rem, 4vw, 3.5rem);
     position: relative;
 }
 
 .logo {
     display: flex;
     align-items: center;
+    flex: 0 0 auto;
 }
 
 .logo-img {
@@ -838,11 +865,11 @@ ul {
 }
 
 .logo-text {
-    font-family: var(--font-sans);
-    font-size: 1.1rem;
-    font-weight: 500;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
+    font-family: var(--font-script);
+    font-size: 1.35rem;
+    font-weight: 400;
+    letter-spacing: 0;
+    text-transform: none;
     color: var(--color-white);
     white-space: nowrap;
     transition: all var(--transition-fast);
@@ -854,13 +881,19 @@ ul {
 
 #header.scrolled .logo-text {
     color: var(--color-cafe-noir);
-    font-size: 1.5rem;
+    /* Zielgroesse des Logoflugs: script.js skaliert die fliegende Kopie
+       auf die Breite dieses Platzhalters. Kleiner als im Ruhezustand,
+       damit der Titel beim Andocken zurueckweicht statt anzuwachsen. */
+    font-size: 1.3rem;
 }
 
 .main-nav {
-    position: absolute;
-    left: 50%;
-    transform: translateX(-50%);
+    /* Im Fluss statt absolut: so kann das Logo nie unter die Navigation
+       laufen, egal wie breit die Schrift baut. */
+    flex: 1 1 auto;
+    display: flex;
+    justify-content: center;
+    min-width: 0;
 }
 
 .main-nav ul {
@@ -1012,43 +1045,16 @@ ul {
     margin-bottom: var(--spacing-xs);
 }
 
-.hero h1 {
-    font-family: var(--font-serif) !important; /* Normale Serif-Font statt Script-Font */
-    font-size: 5rem;
-    line-height: 1.2;
-    margin-bottom: 0;
-    text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
-    font-weight: 400;
-}
-
-/* Überschreibe die script-font Klasse für hero h1 */
-.hero h1.script-font {
-    font-family: var(--font-serif) !important;
-}
-
-.hero-subtitle {
-    font-family: var(--font-script); /* Script-Font */
-    font-size: 6rem; /* Größer als h1, damit es mehr heraussticht */
-    letter-spacing: 0; /* Script-Fonts brauchen normalerweise kein letter-spacing */
-    text-transform: none; /* Keine uppercase, da Script-Font */
-    margin-bottom: var(--spacing-sm);
-    text-shadow: 2px 2px 4px rgba(0,0,0,0.3); /* Gleicher Text-Shadow wie h1 */
-    line-height: 1.2; /* Gleiche Line-Height wie h1 */
-    font-weight: 400; /* Gleiche Font-Weight wie h1 */
-}
-
 .hero-text {
-    font-size: 1.3rem;
-    margin-bottom: var(--spacing-md);
-    font-weight: 300;
-    max-width: 560px;
-}
-
-.hero-actions {
-    display: flex;
-    flex-wrap: wrap;
-    gap: var(--spacing-sm);
-    margin-bottom: var(--spacing-lg);
+    margin: 1.5rem auto 0;
+    font-family: var(--font-serif);
+    font-size: clamp(1.05rem, 2.2vw, 1.7rem);
+    font-weight: 400;
+    line-height: 1.4;
+    letter-spacing: 0.02em;
+    color: rgba(255, 255, 255, 0.92);
+    text-shadow: 0 2px 20px rgba(0, 0, 0, 0.45);
+    text-wrap: balance;
 }
 
 .hero-meta {
@@ -1437,12 +1443,12 @@ ul {
 
 .history-path-intro h2 {
     margin: 0 0 var(--spacing-sm);
-    font-family: var(--font-serif);
+    font-family: var(--font-script);
     font-size: clamp(2.4rem, 6vw, 4.2rem);
     font-weight: 400;
     line-height: 1.3;
-    letter-spacing: 0.04em;
-    text-transform: uppercase;
+    letter-spacing: normal;
+    text-transform: none;
     color: var(--color-bone);
 }
 
@@ -1567,12 +1573,12 @@ ul {
 
 .history-station-body h3 {
     margin: 0 0 0.6em;
-    font-family: var(--font-sans);
-    font-size: clamp(0.78rem, 1.3vw, 0.88rem);
-    font-weight: 700;
+    font-family: var(--font-serif);
+    font-size: clamp(1.3rem, 2vw, 1.6rem);
+    font-weight: 400;
     line-height: 1.3;
-    letter-spacing: 0.16em;
-    text-transform: uppercase;
+    letter-spacing: normal;
+    text-transform: none;
     color: var(--color-bone);
 }
 
@@ -2839,8 +2845,6 @@ ul {
         --spacing-xl: 4rem;
     }
 
-    .hero h1 { font-size: 3.5rem; }
-    .hero-subtitle { font-size: 4.2rem; } /* Größer als h1, damit es mehr heraussticht */
 
     .hero-content {
         width: min(100% - 3rem, 880px);
@@ -2970,8 +2974,6 @@ ul {
     .main-nav { display: none; }
     .mobile-menu-toggle { display: block; }
     
-    .hero h1 { font-size: 2.8rem; }
-    .hero-subtitle { font-size: 3.4rem; } /* Größer als h1, damit es mehr heraussticht */
     .hero-text {
         font-size: 1rem;
         line-height: 1.5;
@@ -2995,11 +2997,6 @@ ul {
     .hero-content {
         width: min(100% - 2rem, 620px);
         padding-bottom: 3.5rem;
-    }
-
-    .hero-actions {
-        justify-content: center;
-        margin-bottom: var(--spacing-md);
     }
 
     .hero-meta {
@@ -3118,8 +3115,6 @@ ul {
         --spacing-md: 1.5rem;
     }
 
-    .hero h1 { font-size: 2.2rem; }
-    .hero-subtitle { font-size: 2.6rem; } /* Größer als h1, damit es mehr heraussticht */
 
     .hero {
         min-height: 720px;
@@ -3128,11 +3123,6 @@ ul {
     .hero-kicker {
         font-size: 0.7rem;
         letter-spacing: 2px;
-    }
-
-    .hero-actions .btn {
-        width: 100%;
-        text-align: center;
     }
 
     .hero-meta span {
@@ -3274,213 +3264,276 @@ ul {
 }
 
 /* ==========================================================================
-   Leistungen — Variante: Karten-Karussell
-   Referenz-Grammatik: ruhige Titelspalte links, horizontal laufende Karten
-   rechts, Pfeile und Fortschrittsbalken als Navigation.
+   Leistungen — scroll-gefuehrte Liste
+   Zwei Spalten, klebendes Foto links, alle Titel rechts.
+   Aktiv nur per Farbe; CTA steht unter der Argumentation.
    ========================================================================== */
 
-.leistungen-carousel {
-    padding: clamp(5rem, 8vw, 8rem) 0;
+.ls {
+    padding: clamp(3.5rem, 6vw, 6rem) clamp(1.25rem, 4vw, 3rem) clamp(4rem, 6vw, 6rem);
     background: var(--color-light-gray);
     color: var(--color-text-dark);
-    overflow: clip;
 }
 
-.lc-shell {
-    display: grid;
-    grid-template-columns: minmax(230px, 0.62fr) minmax(0, 2fr);
-    gap: clamp(2rem, 4vw, 4.5rem);
-    align-items: start;
-    width: min(100% - clamp(2rem, 6vw, 6rem), 1440px);
+.ls-inner {
+    width: min(100%, 1240px);
     margin: 0 auto;
 }
 
-.lc-aside h2 {
-    margin: 0 0 1.2rem;
-    font-size: clamp(3rem, 5.5vw, 5.6rem);
-    line-height: 0.85;
+.ls-scroller {
+    --ls-schritt: 420px;
+    --ls-buehne: min(520px, calc(100svh - 18rem));
+}
+
+.ls-spacer {
+    height: calc(var(--ls-anzahl, 4) * var(--ls-schritt));
+    pointer-events: none;
+}
+
+.ls-sticky {
+    position: sticky;
+    top: 72px;
+    display: grid;
+    gap: clamp(1.6rem, 3vw, 2.6rem);
+    padding: 0.75rem 0 1rem;
+    background: var(--color-light-gray);
+}
+
+.ls-head h2 {
+    margin: 0;
+    font-family: var(--font-script);
+    font-size: clamp(2.4rem, 5vw, 4.2rem);
+    font-weight: 400;
+    line-height: 1.3;
     color: var(--color-cafe-noir);
 }
 
-.lc-lead {
-    max-width: 30ch;
-    margin: 0 0 1.8rem;
-    font-family: var(--font-sans);
-    font-size: clamp(0.95rem, 1vw, 1.05rem);
-    line-height: 1.6;
-    color: rgba(26, 26, 26, 0.6);
+.ls-stage {
+    display: grid;
+    grid-template-columns: minmax(0, 0.92fr) minmax(0, 1fr);
+    gap: clamp(2rem, 5vw, 5rem);
+    align-items: center;
 }
 
-.lc-cta {
+.ls-media {
+    position: relative;
+    aspect-ratio: 4 / 5;
+    max-height: var(--ls-buehne);
+    border-radius: 2px;
+    overflow: hidden;
+    background: var(--color-tan);
+}
+
+.ls-figure {
+    position: absolute;
+    inset: 0;
+    margin: 0;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 620ms cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+
+.ls-figure.is-active {
+    opacity: 1;
+}
+
+.ls-figure img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 42%;
+    display: block;
+}
+
+.ls-list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.ls-item + .ls-item {
+    margin-top: clamp(0.85rem, 1.5vw, 1.35rem);
+}
+
+.ls-trigger {
+    display: flex;
+    align-items: baseline;
+    gap: clamp(0.8rem, 1.6vw, 1.4rem);
+    width: 100%;
+    padding: 0.65rem 0.75rem;
+    border: 0;
+    background: none;
+    text-align: left;
+    cursor: pointer;
+    font-family: var(--font-serif);
+    font-size: clamp(1.5rem, 2.9vw, 2.55rem);
+    font-weight: 400;
+    line-height: 1.3;
+    letter-spacing: -0.02em;
+    color: var(--color-moss-green);
+    transition: color 420ms ease;
+}
+
+.ls-item.is-active .ls-trigger {
+    color: var(--color-cafe-noir);
+}
+
+.ls-trigger:focus-visible {
+    outline: 2px solid var(--color-cafe-noir);
+    outline-offset: 6px;
+}
+
+.ls-num {
+    flex: 0 0 auto;
+    font-family: var(--font-sans);
+    font-size: 0.75rem;
+    letter-spacing: 0.16em;
+    font-variant-numeric: tabular-nums;
+    line-height: 1.3;
+    color: currentColor;
+    opacity: 0.85;
+}
+
+.ls-panel {
+    display: grid;
+    grid-template-rows: 0fr;
+    transition: grid-template-rows 480ms cubic-bezier(0.22, 0.61, 0.36, 1),
+                opacity 380ms ease;
+    opacity: 0;
+}
+
+.ls-item.is-active .ls-panel {
+    grid-template-rows: 1fr;
+    opacity: 1;
+}
+
+.ls-panel > div {
+    overflow: hidden;
+}
+
+.ls-panel p {
+    max-width: 46ch;
+    margin: 0.75rem 0 0 calc(0.75rem + clamp(0.8rem, 1.6vw, 1.4rem));
+    padding: 0 0.75rem 0.35rem;
+    font-family: var(--font-sans);
+    font-size: 1rem;
+    line-height: 1.6;
+    color: rgba(26, 26, 26, 0.72);
+}
+
+.ls-fuss {
+    margin-top: clamp(2.5rem, 5vw, 4rem);
+    padding: clamp(1.8rem, 3vw, 2.6rem) 0.75rem 0;
+    border-top: 1px solid rgba(76, 61, 25, 0.16);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.2rem;
+}
+
+.ls-cta {
     display: inline-block;
-    padding: 0.85rem 1.6rem;
+    padding: 0.95rem 1.85rem;
     border: 1px solid var(--color-cafe-noir);
     border-radius: 999px;
     font-family: var(--font-sans);
-    font-size: 0.74rem;
-    letter-spacing: 0.16em;
-    text-transform: uppercase;
+    font-size: 0.8125rem;
+    letter-spacing: 0.08em;
     text-decoration: none;
+    white-space: nowrap;
     color: var(--color-cafe-noir);
     transition: background-color 260ms ease, color 260ms ease;
 }
 
-.lc-cta:hover,
-.lc-cta:focus-visible {
+.ls-cta:hover,
+.ls-cta:focus-visible {
     background: var(--color-cafe-noir);
     color: var(--color-white);
 }
 
-.lc-controls {
-    display: flex;
-    gap: 0.6rem;
-    margin-top: clamp(2rem, 4vw, 3.5rem);
-}
-
-.lc-arrow {
-    width: 46px;
-    height: 46px;
-    border: 1px solid rgba(76, 61, 25, 0.32);
-    border-radius: 50%;
-    background: transparent;
-    color: var(--color-cafe-noir);
-    font-size: 1rem;
-    line-height: 1;
-    cursor: pointer;
-    transition: background-color 240ms ease, color 240ms ease, border-color 240ms ease;
-}
-
-.lc-arrow:hover:not(:disabled) {
-    background: var(--color-cafe-noir);
-    border-color: var(--color-cafe-noir);
-    color: var(--color-white);
-}
-
-.lc-arrow:disabled {
-    opacity: 0.32;
-    cursor: default;
-}
-
-.lc-arrow:focus-visible {
+.ls-cta:focus-visible {
     outline: 2px solid var(--color-moss-green);
     outline-offset: 3px;
 }
 
-.lc-viewport {
-    position: relative;
-    min-width: 0;
+.ls.is-static .ls-spacer {
+    display: none;
 }
 
-.lc-rail {
-    display: flex;
-    gap: clamp(1rem, 1.6vw, 1.6rem);
-    margin: 0;
-    padding: 0 0 1.6rem;
-    list-style: none;
-    overflow-x: auto;
-    scroll-snap-type: x mandatory;
-    scrollbar-width: none;
+.ls.is-static .ls-sticky {
+    position: static;
 }
 
-.lc-rail::-webkit-scrollbar { display: none; }
-
-.lc-card {
-    flex: 0 0 clamp(240px, 25vw, 330px);
-    scroll-snap-align: start;
-    display: flex;
-    flex-direction: column;
-    background: var(--color-white);
-    border: 1px solid rgba(76, 61, 25, 0.1);
-}
-
-.lc-media {
-    margin: 0;
-    overflow: hidden;
-    aspect-ratio: 4 / 3;
-    background: var(--color-bone);
-}
-
-.lc-media img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    transition: transform 900ms cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-.lc-card:hover .lc-media img {
-    transform: scale(1.05);
-}
-
-.lc-body {
-    padding: clamp(1.2rem, 1.8vw, 1.7rem);
-}
-
-.lc-num {
+.ls.is-static .ls-stage {
     display: block;
-    margin-bottom: 0.7rem;
-    font-family: var(--font-sans);
-    font-size: 0.7rem;
-    line-height: 1.3;
-    letter-spacing: 0.2em;
-    font-variant-numeric: tabular-nums;
-    color: var(--color-moss-green);
 }
 
-.lc-title {
-    margin: 0 0 0.7rem;
-    font-family: var(--font-serif);
-    font-size: clamp(1.15rem, 1.35vw, 1.5rem);
-    line-height: 1.3;
-    letter-spacing: -0.02em;
-    font-weight: 400;
+.ls.is-static .ls-media {
+    display: none;
+}
+
+.ls.is-static .ls-item + .ls-item {
+    margin-top: clamp(2.2rem, 7vw, 3rem);
+}
+
+.ls.is-static .ls-trigger {
     color: var(--color-cafe-noir);
-}
-
-.lc-text {
-    max-width: 40ch;
-    margin: 0;
-    font-family: var(--font-sans);
-    font-size: clamp(0.88rem, 0.95vw, 0.98rem);
-    line-height: 1.55;
-    color: rgba(26, 26, 26, 0.62);
-}
-
-.lc-progress {
-    height: 2px;
-    background: rgba(76, 61, 25, 0.14);
-}
-
-.lc-progress-bar {
+    cursor: default;
     display: block;
-    width: 30%;
-    height: 100%;
-    background: var(--color-cafe-noir);
-    transform-origin: left;
-    transition: transform 320ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.ls.is-static .ls-num {
+    display: block;
+    margin-bottom: 0.6rem;
+}
+
+.ls.is-static .ls-panel {
+    grid-template-rows: 1fr;
+    opacity: 1;
+}
+
+.ls.is-static .ls-panel p {
+    margin-left: 0;
+}
+
+.ls-static-bild {
+    display: none;
+    width: 100%;
+    aspect-ratio: 4 / 5;
+    max-height: 62svh;
+    object-fit: cover;
+    object-position: center 42%;
+    margin-bottom: 1.1rem;
+    border-radius: 2px;
+}
+
+.ls.is-static .ls-static-bild {
+    display: block;
 }
 
 @media (max-width: 992px) {
-    .lc-shell {
-        grid-template-columns: 1fr;
-    }
+    .ls-sticky { top: 0; }
+    .ls-stage { grid-template-columns: 1fr; }
+}
 
-    .lc-controls {
-        margin-top: 1.6rem;
-    }
-
-    .lc-card {
-        flex-basis: min(78vw, 320px);
+@media (prefers-reduced-motion: reduce) {
+    .ls-figure,
+    .ls-trigger,
+    .ls-panel,
+    .ls-cta {
+        transition: none;
     }
 }
 
-/* Variante A - Label als Ueberschrift (Kalstore/Slack-Prinzip) */
 .team-header--label { display: block; margin-bottom: var(--spacing-lg); }
 .team-kicker--heading {
-    font-family: var(--font-sans);
-    font-size: 0.82rem;
-    font-weight: 500;
-    text-transform: uppercase;
-    letter-spacing: 0.24em;
+    font-family: var(--font-script);
+    font-size: clamp(2.5rem, 5vw, 4.5rem);
+    font-weight: 400;
+    line-height: 1.2;
+    text-transform: none;
+    letter-spacing: normal;
     color: var(--color-moss-green);
     margin: 0;
     text-shadow: none;
