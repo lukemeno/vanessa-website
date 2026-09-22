@@ -115,7 +115,7 @@ document.addEventListener('DOMContentLoaded', () => {
             const vh = window.innerHeight;
             const p = Math.min(1, Math.max(0, (vh * 0.6 - r.top) / (r.height)));
             document.documentElement.style.setProperty('--tag', p.toFixed(4));
-            document.documentElement.classList.toggle('ist-tag', p > 0.55);
+            document.documentElement.classList.toggle('ist-tag', p > 0.5);
         };
         const plane = () => { if (!geplant) { geplant = true; requestAnimationFrame(rechne); } };
         rechne();

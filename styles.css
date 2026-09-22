@@ -295,7 +295,7 @@ html:not(.js) .streifen-band { transform: none; width: auto; overflow-x: auto; }
 .honig { position: absolute; left: -9999px; opacity: 0; pointer-events: none; }
 .feld-paar { display: grid; grid-template-columns: 1fr 1fr; gap: 26px 32px; }
 .feld { display: grid; gap: 6px; }
-.feld label { font-size: .8125rem; letter-spacing: .06em; color: var(--bone-leise); }
+.feld label { font-size: .8125rem; letter-spacing: .03em; color: var(--bone-leise); }
 .feld input, .feld select, .feld textarea { width: 100%; font: 300 1.0625rem/1.4 var(--schrift-sans); color: var(--bone); background: transparent; border: 0; border-bottom: 1px solid rgba(229,215,196,.3); padding: 10px 0; border-radius: 0; appearance: none; caret-color: var(--tan); transition: border-color .3s var(--ease); }
 .feld select { background-image: linear-gradient(45deg, transparent 50%, var(--tan) 50%), linear-gradient(-45deg, transparent 50%, var(--tan) 50%); background-size: 6px 6px; background-position: calc(100% - 10px) 55%, calc(100% - 4px) 55%; background-repeat: no-repeat; }
 .feld select option { color: #222; }
@@ -339,7 +339,7 @@ input[type="date"] { color-scheme: dark; }
 .abspann-nav { display: flex; justify-content: center; gap: 28px; }
 .abspann-nav a { text-decoration: none; font-size: .9375rem; color: var(--bone-leise); }
 .abspann-nav a:hover { color: var(--bone); text-decoration: underline; }
-.abspann-copy { margin-top: 28px; font-size: .8125rem; color: #7d7261; }
+.abspann-copy { margin-top: 28px; font-size: .8125rem; color: #9a8e7a; }
 @media (max-width: 560px) { .abspann-liste div { grid-template-columns: 1fr; gap: 2px; } .abspann-liste dt, .abspann-liste dd { text-align: center; } }
 
 /* ---------- Auftritt ---------- */
@@ -349,3 +349,4 @@ input[type="date"] { color-scheme: dark; }
 
 @media (max-width: 480px) { .kopf-anfrage .lang { display: none; } .kopf-marke { font-size: 1.3rem; } }
 @media (max-width: 860px) { .vanessa-bild img { object-position: 50% 8%; } }
+.kopf-anfrage .lang { white-space: pre; }
