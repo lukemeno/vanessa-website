@@ -611,6 +611,7 @@ document.addEventListener('DOMContentLoaded', function() {
         const stage = teamSection.querySelector('.team-stage');
         const stageBack = teamSection.querySelector('.team-stage-back');
         const moreButton = teamSection.querySelector('.team-bio-more');
+        const photoCaption = teamSection.querySelector('.team-photo-caption');
 
         function flipStage(open) {
             if (!stage) return;
@@ -628,32 +629,49 @@ document.addEventListener('DOMContentLoaded', function() {
         }
 
         function activateTeamPerson(key) {
-            // Ein Personenwechsel zeigt immer erst wieder das Bild.
             flipStage(false);
 
             people.forEach(person => {
                 const isActive = person.dataset.teamPerson === key;
                 person.classList.toggle('is-active', isActive);
-                person.querySelector('.team-person-toggle')
-                      .setAttribute('aria-expanded', String(isActive));
+                const toggle = person.querySelector('.team-person-toggle');
+                toggle.setAttribute('aria-pressed', String(isActive));
+                if (toggle.dataset.teamTarget === 'vanessa') {
+                    toggle.setAttribute('aria-expanded', String(isActive));
+                    person.querySelector('.team-bio')
+                          ?.setAttribute('aria-hidden', String(!isActive));
+                }
             });
 
             figures.forEach(figure => {
-                const isActive = figure.dataset.teamFigure === key;
+                const isActive = key === null
+                    ? figure.dataset.teamFigure === 'team'
+                    : figure.dataset.teamFigure === key;
                 figure.classList.toggle('is-active', isActive);
                 figure.setAttribute('aria-hidden', String(!isActive));
             });
 
             quotes.forEach(quote => {
-                const isActive = quote.dataset.teamQuote === key;
+                const isActive = key !== null && quote.dataset.teamQuote === key;
                 quote.classList.toggle('is-active', isActive);
                 quote.setAttribute('aria-hidden', String(!isActive));
             });
+
+            if (photoCaption) {
+                const captions = {
+                    team: 'Vanessa & Sebastian · Foto: Glorious Pictures',
+                    vanessa: 'Vanessa · Foto: Glorious Pictures',
+                    sebastian: 'Sebastian · Foto: Glorious Pictures'
+                };
+                photoCaption.textContent = captions[key ?? 'team'];
+            }
         }
 
         teamSection.querySelectorAll('.team-person-toggle').forEach(toggle => {
             toggle.addEventListener('click', () => {
-                activateTeamPerson(toggle.dataset.teamTarget);
+                const person = toggle.closest('.team-person');
+                const isActive = person?.classList.contains('is-active');
+                activateTeamPerson(isActive ? null : toggle.dataset.teamTarget);
             });
         });
 
