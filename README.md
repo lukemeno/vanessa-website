@@ -6,7 +6,7 @@ Eine moderne One-Pager Website für die Hochzeitslocation "Alte Hettner Fabrik",
 - Responsives Design
 - Parallax Scrolling Effekt
 - Scroll-Animationen (Fade-In)
-- Lightbox Galerie
+- Instagram-Raster mit geschützter Konto-Verbindung
 - Integriertes Kontaktformular (Demo)
 
 ## Technologien
@@ -17,6 +17,10 @@ Eine moderne One-Pager Website für die Hochzeitslocation "Alte Hettner Fabrik",
 ## Setup
 1. Repository klonen oder herunterladen
 2. `index.html` im Browser öffnen
+
+## Instagram
+Einrichtung und noch erforderliche Freigaben: [INSTAGRAM_SETUP.md](INSTAGRAM_SETUP.md).
+Die echte Verbindung benötigt den PHP-Webspace; lokal sind bis zur Verbindung neutrale Platzhalter sichtbar.
 
 ## Credits
 Design-Inspiration: gut-ludwigsruhe.de

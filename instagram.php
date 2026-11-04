@@ -1,0 +1,223 @@
+<?php
+declare(strict_types=1);
+
+function igInside(string $path, string $root): bool
+{
+    return $path === $root || strpos($path, $root . DIRECTORY_SEPARATOR) === 0;
+}
+
+function igConfig(): ?array
+{
+    $publicRoot = realpath($_SERVER['DOCUMENT_ROOT'] ?? __DIR__) ?: __DIR__;
+    $file = realpath(getenv('INSTAGRAM_CONFIG_FILE') ?: dirname(__DIR__) . '/vanessa-instagram/config.php');
+    if (!$file || igInside($file, $publicRoot) || igInside($file, __DIR__)) return null;
+    $config = require $file;
+    if (!is_array($config)) return null;
+    foreach (['app_id', 'app_secret', 'redirect_uri', 'expected_username', 'admin_password_hash', 'data_dir'] as $key) {
+        if (empty($config[$key]) || !is_string($config[$key])) return null;
+    }
+    if (!preg_match('/^\d+$/', $config['app_id']) || !preg_match('/^[a-zA-Z0-9_.]{1,30}$/', $config['expected_username'])) return null;
+    $callback = parse_url($config['redirect_uri']);
+    if (!$callback || ($callback['scheme'] ?? '') !== 'https' || empty($callback['host'])
+        || isset($callback['user']) || isset($callback['fragment'])
+        || ($callback['query'] ?? '') !== 'action=callback') return null;
+    $directory = realpath($config['data_dir']);
+    if (!$directory || igInside($directory, $publicRoot) || igInside($directory, __DIR__) || !is_writable($directory)) return null;
+    $config['data_dir'] = $directory;
+    return $config;
+}
+
+function igRead(string $file): array
+{
+    if (!is_file($file)) return [];
+    $data = json_decode((string) file_get_contents($file), true);
+    return is_array($data) ? $data : [];
+}
+
+function igWrite(string $file, array $data): void
+{
+    $temporary = tempnam(dirname($file), '.ig-');
+    if (!$temporary) throw new RuntimeException('storage');
+    chmod($temporary, 0600);
+    try {
+        if (file_put_contents($temporary, json_encode($data, JSON_THROW_ON_ERROR), LOCK_EX) === false || !rename($temporary, $file)) {
+            throw new RuntimeException('storage');
+        }
+    } finally {
+        if (is_file($temporary)) unlink($temporary);
+    }
+}
+
+function igRequest(string $url, array $parameters = [], bool $post = false, string $token = ''): array
+{
+    if (!function_exists('curl_init')) throw new RuntimeException('curl');
+    if (!$post && $parameters) $url .= '?' . http_build_query($parameters);
+    $request = curl_init($url);
+    curl_setopt_array($request, [
+        CURLOPT_RETURNTRANSFER => true,
+        CURLOPT_CONNECTTIMEOUT => 5,
+        CURLOPT_TIMEOUT => 15,
+        CURLOPT_FOLLOWLOCATION => false,
+        CURLOPT_SSL_VERIFYPEER => true,
+        CURLOPT_SSL_VERIFYHOST => 2,
+        CURLOPT_HTTPHEADER => $token ? ['Authorization: Bearer ' . $token] : [],
+    ]);
+    if ($post) curl_setopt_array($request, [CURLOPT_POST => true, CURLOPT_POSTFIELDS => $parameters]);
+    $body = curl_exec($request);
+    $status = curl_getinfo($request, CURLINFO_HTTP_CODE);
+    curl_close($request);
+    $response = is_string($body) ? json_decode($body, true) : null;
+    if ($status < 200 || $status >= 300 || !is_array($response) || isset($response['error'])) throw new RuntimeException('instagram');
+    return $response;
+}
+
+function igRefresh(array $config, array $token): array
+{
+    if (empty($token['access_token']) || ($token['expires_at'] ?? 0) <= time()) throw new RuntimeException('expired');
+    if (time() - ($token['refreshed_at'] ?? 0) < 7 * 86400) return $token;
+    $response = igRequest('https://graph.instagram.com/refresh_access_token', [
+        'grant_type' => 'ig_refresh_token', 'access_token' => $token['access_token'],
+    ]);
+    if (empty($response['access_token']) || empty($response['expires_in'])) throw new RuntimeException('token');
+    $token['access_token'] = $response['access_token'];
+    $token['expires_at'] = time() + (int) $response['expires_in'];
+    $token['refreshed_at'] = time();
+    igWrite($config['data_dir'] . '/token.json', $token);
+    return $token;
+}
+
+function igFeed(array $config): array
+{
+    $cacheFile = $config['data_dir'] . '/feed.json';
+    $tokenFile = $config['data_dir'] . '/token.json';
+    $cache = igRead($cacheFile);
+    if (($cache['updated_at'] ?? 0) > time() - 3600) return $cache;
+    $token = igRead($tokenFile);
+    if (!$token) return ['connected' => false, 'items' => []];
+    $lock = fopen($config['data_dir'] . '/feed.lock', 'c');
+    if (!$lock) throw new RuntimeException('storage');
+    chmod($config['data_dir'] . '/feed.lock', 0600);
+    if (!flock($lock, LOCK_EX | LOCK_NB)) {
+        fclose($lock);
+        return ($cache['updated_at'] ?? 0) > time() - 86400 ? $cache : ['connected' => true, 'items' => []];
+    }
+    try {
+        try { $token = igRefresh($config, $token); }
+        catch (Throwable $error) { if (($token['expires_at'] ?? 0) <= time()) throw $error; }
+        $response = igRequest('https://graph.instagram.com/me/media', [
+            'fields' => 'id,caption,media_type,media_url,thumbnail_url,permalink', 'limit' => 12,
+        ], false, $token['access_token']);
+        $items = [];
+        foreach ($response['data'] ?? [] as $entry) {
+            $src = ($entry['media_type'] ?? '') === 'VIDEO' ? ($entry['thumbnail_url'] ?? '') : ($entry['media_url'] ?? '');
+            $host = parse_url($src, PHP_URL_HOST) ?: '';
+            if (parse_url($src, PHP_URL_SCHEME) !== 'https' || !preg_match('/(^|\.)(cdninstagram\.com|fbcdn\.net)$/i', $host)) continue;
+            if (!preg_match('~^https://(www\.)?instagram\.com/~i', $entry['permalink'] ?? '')) continue;
+            $items[] = ['src' => $src, 'permalink' => $entry['permalink'], 'caption' => (string) ($entry['caption'] ?? ''), 'type' => $entry['media_type'] ?? 'IMAGE'];
+        }
+        $feed = ['connected' => true, 'username' => $token['username'], 'updated_at' => time(), 'items' => $items];
+        igWrite($cacheFile, $feed);
+        return $feed;
+    } catch (Throwable $error) {
+        return ($cache['updated_at'] ?? 0) > time() - 86400 ? $cache : ['connected' => true, 'username' => $token['username'] ?? '', 'items' => []];
+    } finally {
+        flock($lock, LOCK_UN);
+        fclose($lock);
+    }
+}
+
+function igPage(string $title, string $message, string $form = '', int $status = 200): void
+{
+    http_response_code($status);
+    header('Content-Type: text/html; charset=UTF-8');
+    $title = htmlspecialchars($title, ENT_QUOTES, 'UTF-8');
+    $message = htmlspecialchars($message, ENT_QUOTES, 'UTF-8');
+    echo '<!doctype html><html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>' . $title . '</title><link rel="stylesheet" href="styles.css"></head><body><main class="ig-connect"><p class="hero-eyebrow">Alte Hettner Fabrik</p><h1>' . $title . '</h1><p>' . $message . '</p>' . $form . '<a href="index.html#gallery">Zurück zur Website</a></main></body></html>';
+    exit;
+}
+
+$config = igConfig();
+if (PHP_SAPI === 'cli') {
+    if (!$config) { fwrite(STDERR, "Instagram-Konfiguration fehlt.\n"); exit(1); }
+    try { igRefresh($config, igRead($config['data_dir'] . '/token.json')); igFeed($config); echo "Instagram aktualisiert.\n"; }
+    catch (Throwable $error) { fwrite(STDERR, "Instagram muss erneut verbunden werden.\n"); exit(1); }
+    exit;
+}
+
+$action = $_GET['action'] ?? 'feed';
+header('X-Content-Type-Options: nosniff');
+header('Referrer-Policy: no-referrer');
+if ($action === 'feed') {
+    header('Content-Type: application/json; charset=UTF-8');
+    header('Cache-Control: public, max-age=300');
+    try { $feed = $config ? igFeed($config) : ['connected' => false, 'items' => []]; }
+    catch (Throwable $error) { $feed = ['connected' => false, 'items' => []]; }
+    echo json_encode($feed, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE);
+    exit;
+}
+
+header('Cache-Control: no-store');
+header('Content-Security-Policy: default-src \'self\'; style-src \'self\'; font-src \'self\'; form-action \'self\'; frame-ancestors \'none\'; base-uri \'none\'');
+if (!in_array($action, ['connect', 'callback'], true)) igPage('Seite nicht gefunden', 'Dieser Link ist nicht gültig.', '', 404);
+if (!$config) igPage('Instagram vorbereiten', 'Die Verbindung ist vorbereitet. Vor der Freigabe müssen noch die Instagram-App und die Website-Adresse auf dem Server hinterlegt werden.', '', 503);
+if (empty($_SERVER['HTTPS']) || $_SERVER['HTTPS'] === 'off') igPage('Sichere Verbindung erforderlich', 'Bitte öffne diese Seite über die HTTPS-Adresse der Website.', '', 400);
+session_set_cookie_params(['secure' => true, 'httponly' => true, 'samesite' => 'Lax']);
+session_start();
+
+if ($action === 'callback') {
+    $state = (string) ($_GET['state'] ?? '');
+    $valid = isset($_SESSION['ig_state'], $_SESSION['ig_started']) && $state !== ''
+        && hash_equals($_SESSION['ig_state'], $state) && time() - $_SESSION['ig_started'] < 600;
+    unset($_SESSION['ig_state'], $_SESSION['ig_started']);
+    if (!$valid) igPage('Verbindung erneut starten', 'Der Anmeldelink ist abgelaufen. Bitte starte die Verbindung erneut.', '', 400);
+    if (isset($_GET['error']) || empty($_GET['code'])) igPage('Freigabe abgebrochen', 'Das Instagram-Konto wurde nicht verbunden. Du kannst die Freigabe später erneut starten.');
+    try {
+        $short = igRequest('https://api.instagram.com/oauth/access_token', [
+            'client_id' => $config['app_id'], 'client_secret' => $config['app_secret'],
+            'grant_type' => 'authorization_code', 'redirect_uri' => $config['redirect_uri'], 'code' => (string) $_GET['code'],
+        ], true);
+        if (empty($short['access_token'])) throw new RuntimeException('token');
+        $long = igRequest('https://graph.instagram.com/access_token', [
+            'grant_type' => 'ig_exchange_token', 'client_secret' => $config['app_secret'], 'access_token' => $short['access_token'],
+        ]);
+        if (empty($long['access_token']) || empty($long['expires_in'])) throw new RuntimeException('token');
+        $profile = igRequest('https://graph.instagram.com/me', ['fields' => 'user_id,username'], false, $long['access_token']);
+        if (strcasecmp($profile['username'] ?? '', $config['expected_username']) !== 0) {
+            igPage('Anderes Konto ausgewählt', 'Bitte verbinde das für diese Website vorgesehene Instagram-Konto.', '', 400);
+        }
+        igWrite($config['data_dir'] . '/token.json', [
+            'access_token' => $long['access_token'], 'username' => $profile['username'],
+            'expires_at' => time() + (int) $long['expires_in'], 'refreshed_at' => time(),
+        ]);
+        $cacheFile = $config['data_dir'] . '/feed.json';
+        if (is_file($cacheFile)) unlink($cacheFile);
+        igFeed($config);
+        igPage('Instagram ist verbunden', 'Die Website lädt eure aktuellen Beiträge jetzt automatisch.');
+    } catch (Throwable $error) {
+        igPage('Verbindung noch nicht möglich', 'Bitte prüfe die App-Einrichtung und starte die Verbindung erneut.', '', 502);
+    }
+}
+
+$_SESSION['ig_form'] = $_SESSION['ig_form'] ?? bin2hex(random_bytes(32));
+if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST') {
+    $csrf = (string) ($_POST['csrf'] ?? '');
+    if (!hash_equals($_SESSION['ig_form'], $csrf)) igPage('Bitte erneut versuchen', 'Die Anmeldung ist abgelaufen.', '', 400);
+    $lastAttempt = (int) ($_SESSION['ig_last_attempt'] ?? 0);
+    $_SESSION['ig_last_attempt'] = time();
+    if (time() - $lastAttempt < 3) igPage('Bitte kurz warten', 'Versuche die Anmeldung gleich erneut.', '', 429);
+    if (!password_verify((string) ($_POST['password'] ?? ''), $config['admin_password_hash'])) igPage('Anmeldung nicht möglich', 'Bitte prüfe dein Einrichtungspasswort.', '', 401);
+    session_regenerate_id(true);
+    $_SESSION['ig_state'] = bin2hex(random_bytes(32));
+    $_SESSION['ig_started'] = time();
+    $url = 'https://www.instagram.com/oauth/authorize?' . http_build_query([
+        'client_id' => $config['app_id'], 'redirect_uri' => $config['redirect_uri'],
+        'scope' => 'instagram_business_basic', 'response_type' => 'code',
+        'state' => $_SESSION['ig_state'], 'enable_fb_login' => '0', 'force_authentication' => '1',
+    ]);
+    header('Location: ' . $url, true, 303);
+    exit;
+}
+
+$csrf = htmlspecialchars($_SESSION['ig_form'], ENT_QUOTES, 'UTF-8');
+igPage('Instagram verbinden', 'Melde dich mit dem Einrichtungspasswort an. Anschließend kannst du Instagram den Zugriff auf das Profil und die Beiträge erlauben.',
+    '<form method="post" action="instagram.php?action=connect"><input type="hidden" name="csrf" value="' . $csrf . '"><label for="ig-password">Einrichtungspasswort</label><input id="ig-password" type="password" name="password" autocomplete="current-password" required><button class="btn" type="submit">Weiter zu Instagram ↗</button></form>');

@@ -48,17 +48,20 @@
                 };
             });
 
-            // Kubische Kurven mit senkrechten Kontrollpunkten: die Linie
-            // verlaesst jeden Knoten vertikal und schwingt zum naechsten
-            // hinueber, statt eine harte Ecke zu bilden.
             var d = 'M ' + points[0].x + ' ' + points[0].y;
             for (var i = 1; i < points.length; i++) {
                 var a = points[i - 1];
                 var b = points[i];
-                var k = (b.y - a.y) * 0.5;
-                d += ' C ' + a.x + ' ' + (a.y + k) +
-                     ', ' + b.x + ' ' + (b.y - k) +
+                if (Math.abs(a.x - b.x) < 1) {
+                    d += ' L ' + b.x + ' ' + b.y;
+                    continue;
+                }
+                // Der seitliche Schwung kommt erst unterhalb des nächsten Textblocks.
+                var turn = 6;
+                d += ' C ' + a.x + ' ' + (b.y - turn) +
+                     ', ' + b.x + ' ' + (b.y - turn) +
                      ', ' + b.x + ' ' + b.y;
+
             }
 
             svg.setAttribute('viewBox', '0 0 ' + trackRect.width + ' ' + trackRect.height);
@@ -123,7 +126,7 @@
     /* --------------------------------------------------------------
        2. Materialtextur (WebGL)
        -------------------------------------------------------------- */
-    (function initSurface() {
+    function initSurface() {
         var canvas = section.querySelector('.history-path-surface');
         if (!canvas || reduced.matches) return;
 
@@ -275,5 +278,15 @@
 
         window.addEventListener('resize', resize);
         resize();
-    }());
+    }
+
+    // Shader-Kompilierung erst nahe am Abschnitt, damit sie den Seitenstart nicht blockiert.
+    if ('IntersectionObserver' in window && !reduced.matches) {
+        var surfaceObserver = new IntersectionObserver(function (entries) {
+            if (!entries.some(function (entry) { return entry.isIntersecting; })) return;
+            surfaceObserver.disconnect();
+            initSurface();
+        }, { rootMargin: '120px 0px' });
+        surfaceObserver.observe(section);
+    }
 }());

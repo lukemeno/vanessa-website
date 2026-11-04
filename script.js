@@ -10,7 +10,7 @@ document.addEventListener('DOMContentLoaded', function() {
         rootMargin: "0px 0px -50px 0px"
     };
     
-    const appearOnScroll = new IntersectionObserver(function(entries, appearOnScroll) {
+    const appearOnScroll = 'IntersectionObserver' in window ? new IntersectionObserver(function(entries, appearOnScroll) {
         entries.forEach(entry => {
             if (entry.isIntersecting) {
                 // Element ist sichtbar - füge 'visible' Klasse hinzu und beobachte nicht mehr
@@ -20,10 +20,13 @@ document.addEventListener('DOMContentLoaded', function() {
             // WICHTIG: Wenn Element aus Viewport scrollt, entferne NICHT die 'visible' Klasse
             // Die Klasse bleibt erhalten, damit das Element sichtbar bleibt
         });
-    }, appearOptions);
+    }, appearOptions) : null;
     
     fadeElements.forEach(element => {
-        appearOnScroll.observe(element);
+        if (appearOnScroll && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+            element.classList.add('is-observed');
+            appearOnScroll.observe(element);
+        }
     });
 
     /* ----------------------------------------------------------------
@@ -136,7 +139,6 @@ document.addEventListener('DOMContentLoaded', function() {
        Hero-to-gallery Scroll Scene
     ---------------------------------------------------------------- */
     const heroJourney = document.querySelector('.hero-journey');
-    const galleryPreview = document.querySelector('.gallery-preview');
     const heroTitle = document.getElementById('hero-title');
     const heroLogoFlight = document.querySelector('.hero-logo-flight');
     const logoPlaceholder = document.querySelector('.logo-placeholder');
@@ -193,17 +195,14 @@ document.addEventListener('DOMContentLoaded', function() {
 
     function renderHeroJourney() {
         heroFrameRequested = false;
-        if (!heroJourney || !galleryPreview) return;
+        if (!heroJourney) return;
 
         const staticLayout = window.innerWidth <= 992 || reducedMotion.matches;
         heroJourney.classList.toggle('is-static', staticLayout);
         heroLogoFlight?.classList.toggle('is-static', staticLayout);
 
         if (staticLayout) {
-            heroJourney.classList.remove('deck-ready');
-            galleryPreview.tabIndex = 0;
-            galleryPreview.removeAttribute('aria-hidden');
-            galleryPreview.style.pointerEvents = 'auto';
+            heroJourney.classList.remove('deck-ready', 'copy-hidden');
             galleryDeckCards.forEach(card => {
                 card.tabIndex = -1;
                 card.style.pointerEvents = 'none';
@@ -225,12 +224,11 @@ document.addEventListener('DOMContentLoaded', function() {
         renderLogoFlight(progress);
 
         const outerInset = clamp(viewportWidth * 0.055, 44, 88);
-        const gap = clamp(viewportWidth * 0.028, 26, 42);
-        const finalGalleryWidth = clamp(viewportWidth * 0.23, 260, 330);
+
         const availableWidth = Math.min(viewportWidth - (outerInset * 2), 1240);
-        const finalImageWidth = availableWidth - finalGalleryWidth - gap;
+        const finalImageWidth = availableWidth;
         const finalHeight = Math.min(viewportHeight * 0.62, 520, finalImageWidth / 1.65);
-        const finalGroupWidth = finalImageWidth + gap + finalGalleryWidth;
+        const finalGroupWidth = finalImageWidth;
         const finalLeft = (viewportWidth - finalGroupWidth) / 2;
         const titleClearance = clamp(viewportHeight * 0.045, 24, 40);
         const finalTop = ((viewportHeight - finalHeight) / 2) + titleClearance;
@@ -242,11 +240,9 @@ document.addEventListener('DOMContentLoaded', function() {
         heroJourney.style.setProperty('--hero-radius', `${lerp(0, 18, imageProgress)}px`);
         heroJourney.style.setProperty('--hero-copy-opacity', `${1 - copyProgress}`);
         heroJourney.style.setProperty('--hero-copy-shift', `${lerp(0, -28, copyProgress)}px`);
+        // Ausgeblendeter Text: Button darf weder fokussierbar noch klickbar bleiben
+        heroJourney.classList.toggle('copy-hidden', copyProgress > 0.98);
         heroJourney.style.setProperty('--hero-shade-opacity', `${lerp(1, 0.28, imageProgress)}`);
-        heroJourney.style.setProperty('--gallery-left', `${finalLeft + finalImageWidth + gap}px`);
-        heroJourney.style.setProperty('--gallery-width', `${finalGalleryWidth}px`);
-        heroJourney.style.setProperty('--gallery-opacity', `${galleryProgress}`);
-        heroJourney.style.setProperty('--gallery-shift', `${lerp(120, 0, galleryProgress)}px`);
         heroJourney.style.setProperty('--gallery-stack-opacity', `${stackProgress}`);
         heroJourney.style.setProperty('--gallery-stack-shift', `${lerp(24, 0, stackProgress)}px`);
         heroJourney.style.setProperty('--gallery-title-opacity', `${galleryTitleProgress}`);
@@ -254,9 +250,6 @@ document.addEventListener('DOMContentLoaded', function() {
 
         const galleryReady = galleryProgress > 0.92;
         heroJourney.classList.toggle('deck-ready', galleryReady);
-        galleryPreview.tabIndex = galleryReady ? 0 : -1;
-        galleryPreview.toggleAttribute('aria-hidden', !galleryReady);
-        galleryPreview.style.pointerEvents = galleryReady ? 'auto' : 'none';
         galleryDeckCards.forEach(card => {
             const grabbable = galleryReady && card.classList.contains('is-active');
             card.tabIndex = grabbable ? 0 : -1;
@@ -291,7 +284,7 @@ document.addEventListener('DOMContentLoaded', function() {
     let igItems = igGrid ? [...igGrid.children] : [];
     let igFrameRequested = false;
 
-    const IG_STAGGER = 0.055;  // Versatz pro Kachel
+    const IG_STAGGER = 0.045;  // Versatz pro Kachel
     const IG_WINDOW = 0.45;    // Laenge des Einzelfensters
 
     function renderInstagramGrid() {
@@ -339,59 +332,85 @@ document.addEventListener('DOMContentLoaded', function() {
         reducedMotion.addEventListener('change', requestIgRender);
     }
 
-    /* ----------------------------------------------------------------
-       Instagram-Feed laden (assets/instagram/feed.json)
-       Faellt still auf die Location-Fotos im HTML zurueck.
-    ---------------------------------------------------------------- */
-    const IG_PERMALINK = /^https:\/\/(www\.)?instagram\.com\//;
-    const IG_SRC = /^assets\/instagram\/[\w.-]+$/;
+    const igProfile = document.getElementById('ig-profile');
+
+    function isInstagramLink(value) {
+        try {
+            const url = new URL(value);
+            return url.protocol === 'https:' && ['instagram.com', 'www.instagram.com'].includes(url.hostname);
+        } catch { return false; }
+    }
+
+    function isInstagramImage(value) {
+        try {
+            const url = new URL(value);
+            return url.protocol === 'https:' && /(^|\.)(cdninstagram\.com|fbcdn\.net)$/.test(url.hostname);
+        } catch { return false; }
+    }
 
     function buildIgTile(entry, index) {
         const item = document.createElement('li');
         item.className = 'ig-item';
         item.style.setProperty('--i', index);
-
         const link = document.createElement('a');
         link.className = 'ig-link';
         link.href = entry.permalink;
         link.target = '_blank';
-        link.rel = 'noopener';
-        link.setAttribute('aria-label', `Beitrag auf Instagram ansehen: ${entry.alt || ''}`.trim());
-
+        link.rel = 'noopener noreferrer';
+        link.setAttribute('aria-label', entry.caption ? `Auf Instagram ansehen: ${entry.caption.slice(0, 160)}` : 'Beitrag auf Instagram ansehen');
         const image = document.createElement('img');
         image.src = entry.src;
-        image.alt = entry.alt || '';
+        image.alt = entry.caption?.slice(0, 240) || 'Einblick in die Alte Hettner Fabrik';
         image.loading = 'lazy';
         image.decoding = 'async';
-
+        image.referrerPolicy = 'no-referrer';
+        image.addEventListener('error', () => { image.hidden = true; item.classList.add('ig-image-unavailable'); }, { once: true });
         link.appendChild(image);
+        if (entry.type === 'VIDEO' || entry.type === 'CAROUSEL_ALBUM') {
+            const badge = document.createElement('span');
+            badge.className = 'ig-media-badge';
+            badge.textContent = entry.type === 'VIDEO' ? 'Reel ↗' : 'Mehrere Bilder ↗';
+            link.appendChild(badge);
+        }
         item.appendChild(link);
         return item;
     }
 
+    async function loadInstagramFeed() {
+        igGrid.setAttribute('aria-busy', 'true');
+        try {
+            const response = await fetch('instagram.php?action=feed', { headers: { Accept: 'application/json' } });
+            if (!response.ok) throw new Error('Feed unavailable');
+            const feed = await response.json();
+            const entries = Array.isArray(feed.items) ? feed.items.filter(entry => entry
+                && typeof entry.src === 'string' && isInstagramImage(entry.src)
+                && typeof entry.permalink === 'string' && isInstagramLink(entry.permalink)
+                && (entry.caption === undefined || typeof entry.caption === 'string')) : [];
+            if (feed.username && /^[a-zA-Z0-9_.]{1,30}$/.test(feed.username)) {
+                igProfile.href = `https://www.instagram.com/${feed.username}/`;
+                igProfile.textContent = `@${feed.username} ↗`;
+                igProfile.hidden = false;
+            }
+            // Ohne Beiträge bleiben die eigenen Fotos aus dem HTML stehen
+            if (!entries.length) return;
+            igGrid.replaceChildren(...entries.slice(0, 12).map(buildIgTile));
+            igGrid.setAttribute('aria-label', 'Aktuelle Instagram-Beiträge');
+            igItems = [...igGrid.children];
+            requestIgRender();
+        } catch {
+            // Feed nicht erreichbar: eigene Fotos bleiben sichtbar
+        } finally {
+            igGrid.setAttribute('aria-busy', 'false');
+        }
+    }
+
     if (igGrid) {
-        fetch('assets/instagram/feed.json', { cache: 'no-cache' })
-            .then(response => (response.ok ? response.json() : null))
-            .then(entries => {
-                if (!Array.isArray(entries)) return;
-
-                // Nur wohlgeformte Eintraege - der Feed wird zwar selbst
-                // erzeugt, aber Captions und Pfade werden nie blind vertraut.
-                const valid = entries.filter(entry => entry
-                    && typeof entry.src === 'string' && IG_SRC.test(entry.src)
-                    && typeof entry.permalink === 'string' && IG_PERMALINK.test(entry.permalink));
-
-                if (!valid.length) return;
-
-                igGrid.replaceChildren(...valid.map(buildIgTile));
-                igItems = [...igGrid.children];
-
-                const handle = document.querySelector('.ig-handle');
-                if (handle) handle.hidden = false;
-
-                requestIgRender();
-            })
-            .catch(() => { /* Location-Fotos aus dem HTML bleiben stehen */ });
+        const feedObserver = new IntersectionObserver(entries => {
+            if (!entries.some(entry => entry.isIntersecting)) return;
+            feedObserver.disconnect();
+            loadInstagramFeed();
+        }, { rootMargin: '600px' });
+        feedObserver.observe(igGrid);
     }
 
     /* ----------------------------------------------------------------
@@ -407,6 +426,10 @@ document.addEventListener('DOMContentLoaded', function() {
             const distance = (activeGalleryCard - index + galleryDeckCards.length) % galleryDeckCards.length;
             card.classList.remove('is-active', 'is-back-1', 'is-back-2', 'is-back-3');
             card.classList.add(distance === 0 ? 'is-active' : `is-back-${distance}`);
+            const placeholder = card.querySelector('source[data-static-placeholder]');
+            if (placeholder) {
+                placeholder.media = distance === 0 ? 'not all' : '(max-width: 992px), (prefers-reduced-motion: reduce)';
+            }
             card.setAttribute('aria-pressed', distance === 0 ? 'true' : 'false');
             card.tabIndex = distance === 0 && deckReady ? 0 : -1;
             card.style.pointerEvents = distance === 0 && deckReady ? 'auto' : 'none';
@@ -556,18 +579,6 @@ document.addEventListener('DOMContentLoaded', function() {
     }
 
     galleryDeckCards.forEach(card => bindActionCursor(card, false, 'Ziehen'));
-    bindActionCursor(galleryPreview, true, 'Klicken');
-
-    /* ----------------------------------------------------------------
-       "Galerie ansehen" springt zur Instagram-Sektion
-    ---------------------------------------------------------------- */
-    if (galleryPreview) {
-        galleryPreview.addEventListener('click', () => {
-            hideActionCursor();
-            const target = document.querySelector(galleryPreview.dataset.scrollTo || '#gallery');
-            if (target) target.scrollIntoView({ behavior: 'smooth' });
-        });
-    }
 
     /* ----------------------------------------------------------------
        Smooth Scrolling for Anchor Links (Polyfill-like behavior)
