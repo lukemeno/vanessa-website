@@ -343,8 +343,9 @@ document.addEventListener('DOMContentLoaded', function() {
 
     function isInstagramImage(value) {
         try {
-            const url = new URL(value);
-            return url.protocol === 'https:' && /(^|\.)(cdninstagram\.com|fbcdn\.net)$/.test(url.hostname);
+            const url = new URL(value, location.href);
+            return url.origin === location.origin && url.pathname.endsWith('/instagram.php')
+                && url.searchParams.get('action') === 'image';
         } catch { return false; }
     }
 

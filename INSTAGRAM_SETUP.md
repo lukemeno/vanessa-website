@@ -4,7 +4,7 @@
 
 - Die zusätzliche Galerie-Vorschau ist entfernt.
 - Das Raster zeigt nach der Verbindung bis zu zwölf aktuelle Instagram-Beiträge. Bilder, Karussells und Reel-Vorschaubilder verlinken auf den jeweiligen Beitrag.
-- Vor der Verbindung zeigt die Website neutrale Platzhalter, keine angeblichen Instagram-Beiträge.
+- Vor der Verbindung zeigt das Raster sechs eigene Fotos. Sie bleiben auch stehen, wenn der Feed leer oder nicht erreichbar ist.
 - `instagram.php` übernimmt Anmeldung, Token-Austausch, Feed-Cache und Token-Erneuerung. Zugangsdaten und Token bleiben ausschließlich auf dem Server, außerhalb des öffentlichen Website-Ordners.
 
 ## Noch erforderlich
@@ -42,7 +42,7 @@ Beispielstruktur:
 - `admin_password_hash`: Hash eines separaten Einrichtungspassworts.
 - `data_dir`: absoluter Pfad zu `vanessa-instagram/data`.
 
-Passworthash auf dem Server mit `password_hash($passwort, PASSWORD_DEFAULT)` erzeugen. Passwort und App-Secret nicht in Git oder in öffentlich erreichbaren Dateien speichern. Private Ordner nur für den Website-Prozess zugänglich machen, beispielsweise Modus `0700`, Konfiguration `0600`.
+Das Einrichtungspasswort muss ein langes Zufallspasswort sein, zum Beispiel aus `openssl rand -base64 24`. Passworthash auf dem Server mit `password_hash($passwort, PASSWORD_DEFAULT)` erzeugen. Passwort und App-Secret nicht in Git oder in öffentlich erreichbaren Dateien speichern. Private Ordner nur für den Website-Prozess zugänglich machen, beispielsweise Modus `0700`, Konfiguration `0600`.
 
 Standardmäßig sucht die Website die Konfiguration unter `../vanessa-instagram/config.php`. Für einen anderen privaten Speicherort kann der Hoster `INSTAGRAM_CONFIG_FILE` als Server-Umgebungsvariable setzen. Die Anwendung lehnt Speicherorte innerhalb des öffentlichen Website-Ordners ab.
 
@@ -55,9 +55,11 @@ Standardmäßig sucht die Website die Konfiguration unter `../vanessa-instagram/
 
 Die Verbindung ist auf das konfigurierte Konto begrenzt. Abbruch oder abgelaufene Anmeldelinks verändern eine vorhandene Verbindung nicht. Nach einem Fehler erneut die Verbindungsseite öffnen.
 
+Fehlversuche zählt der Server in `data_dir/login-attempts.json`. Nach fünf Fehlversuchen wird die IP-Adresse eine Minute gesperrt, jeder weitere Fehlversuch verdoppelt die Sperre bis auf eine Stunde. Nach 20 Fehlversuchen innerhalb einer Stunde ist die Anmeldung für alle 15 Minuten gesperrt. IP-Adressen werden nur als Hash gespeichert und beim nächsten Anmeldeversuch nach 24 Stunden entfernt. Ist die Datei beschädigt, bleibt die Anmeldung gesperrt, bis sie vom Server gelöscht wird; das setzt auch alle Zähler zurück.
+
 ## Laufender Betrieb
 
-Der Feed wird höchstens einmal pro Stunde bei einem Website-Aufruf aktualisiert. Eine noch gültige ältere Kopie bleibt bei API-Fehlern für maximal 24 Stunden verfügbar. Die Instagram-Bilder werden vom Instagram-CDN geladen; es wird kein Instagram-Skript eingebettet. Ältere Beiträge sind über den Profil-Link erreichbar.
+Der Feed wird höchstens einmal pro Stunde bei einem Website-Aufruf aktualisiert. Eine noch gültige ältere Kopie bleibt bei API-Fehlern für maximal 24 Stunden verfügbar. Der Server lädt die Bilder selbst und speichert sie in `data_dir/media`; die Website liefert sie über `instagram.php?action=image` aus. Besucher haben dadurch keine Verbindung zu Meta, und es wird kein Instagram-Skript eingebettet. Bilder entfernter Beiträge werden bei der nächsten Aktualisierung gelöscht. Ältere Beiträge sind über den Profil-Link erreichbar.
 
 Der langlebige Token wird frühestens nach sieben Tagen erneuert. Zusätzlich täglich einen Cron-Aufruf einrichten, damit die Verbindung auch ohne Website-Besuche erhalten bleibt:
 
