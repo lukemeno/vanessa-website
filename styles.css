@@ -155,7 +155,7 @@ html { scrollbar-color: #3a3322 var(--nacht); }
 /* ---------- Kopf ---------- */
 .kopf { position: fixed; inset: 0 0 auto; z-index: 50; display: flex; align-items: center; gap: 32px; height: 76px; padding: 0 var(--rand); transition: background-color .4s var(--ease); }
 .kopf.ist-gescrollt { background: color-mix(in srgb, var(--nacht) 88%, transparent); backdrop-filter: blur(12px); }
-.kopf-marke { font: 400 1.75rem/1 var(--schrift-marke); color: var(--bone); text-decoration: none; white-space: nowrap; opacity: 0; transition: opacity .4s var(--ease); }
+.kopf-marke { font: 400 1.75rem/1 var(--schrift-marke); padding: 6px 0; color: var(--bone); text-decoration: none; white-space: nowrap; opacity: 0; transition: opacity .4s var(--ease); }
 .kopf.ist-gescrollt .kopf-marke, .kopf-marke:focus-visible { opacity: 1; }
 .kopf-nav { display: flex; gap: 28px; margin-left: auto; }
 .kopf-nav a { font-size: .875rem; letter-spacing: .04em; color: var(--bone-leise); text-decoration: none; padding: 8px 0; }
@@ -369,3 +369,42 @@ input[type="date"] { color-scheme: dark; }
 .ig-connect { display: grid; gap: 22px; max-width: 36rem; margin: 0 auto; padding: clamp(72px, 14vh, 160px) var(--rand); }
 .ig-connect h1 { font: 400 clamp(2.4rem, 6vw, 3.6rem)/1.05 var(--schrift-serif); }
 .ig-connect-marke { font: 400 1.75rem/1 var(--schrift-marke); color: var(--tan); }
+
+/* ---------- Rechtliches (Impressum, Datenschutz, AGB) ---------- */
+.recht .kopf-anfrage { margin-left: auto; }
+.recht .wrap, .recht .legal-shell { max-width: 62rem; margin: 0 auto; padding: clamp(112px, 16vh, 176px) var(--rand) clamp(72px, 10vw, 128px); }
+.recht .wrap { max-width: 48rem; }
+.recht h1 { font: 400 clamp(3rem, 7vw, 5.5rem)/1 var(--schrift-serif); letter-spacing: -0.015em; margin-bottom: clamp(32px, 5vw, 56px); }
+.recht h2 { font: 400 clamp(1.6rem, 2.6vw, 2.25rem)/1.15 var(--schrift-serif); letter-spacing: 0; margin: clamp(36px, 5vw, 56px) 0 12px; }
+.recht h3 { font: 500 .8125rem/1.4 var(--schrift-sans); letter-spacing: .1em; text-transform: uppercase; color: var(--tan); margin: 28px 0 10px; }
+.recht p { margin-bottom: .75em; }
+.recht a { color: var(--tan); }
+.recht a:hover { color: var(--bone); }
+.recht .knopf, .recht .knopf:hover { color: var(--nacht); }
+.recht .kopf-marke { color: var(--bone); }
+.recht .card p > a { display: inline-block; min-height: 24px; }
+.recht .back-link, .recht .legal-back-link { display: inline-block; padding: 10px 0; }
+.recht .back-link { margin-top: 32px; }
+.recht .legal-back-link { margin-bottom: 24px; }
+.legal-eyebrow { font-size: .8125rem; letter-spacing: .14em; text-transform: uppercase; color: var(--tan); }
+.legal-lead { font: 400 clamp(1.25rem, 1.8vw, 1.6rem)/1.4 var(--schrift-serif); }
+.legal-summary { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px; margin-top: 48px; }
+.legal-summary-item { border-top: 1px solid rgba(229,215,196,.14); padding-top: 20px; }
+.recht .legal-summary-item h2 { font-size: clamp(1.4rem, 2vw, 1.75rem); margin-top: 0; }
+.legal-grid { display: grid; grid-template-columns: minmax(200px, 16rem) minmax(0, 1fr); gap: clamp(32px, 6vw, 88px); align-items: start; margin-top: clamp(48px, 7vw, 88px); }
+.legal-toc { position: sticky; top: 96px; max-height: calc(100svh - 112px); overflow-y: auto; }
+.recht .legal-toc h2 { font-size: 1.5rem; margin-top: 0; }
+.legal-toc ul { list-style: none; margin: 0; padding: 0; }
+.recht .legal-toc a { display: block; padding: 8px 0; font-size: .9375rem; line-height: 1.35; color: var(--bone-leise); text-decoration: none; }
+.recht .legal-toc a:hover { color: var(--bone); }
+.legal-section { border-top: 1px solid rgba(229,215,196,.14); padding-top: 8px; margin-bottom: 48px; }
+.recht .legal-section > h2 { margin-top: 24px; }
+.legal-list { padding-left: 1.2em; margin: 12px 0 16px; }
+.legal-list li { margin-bottom: 8px; }
+.legal-footnote, .legal-footer { font-size: .875rem; color: var(--bone-leise); }
+.legal-footer { margin-top: 48px; }
+.recht-abspann { padding-block: 48px; }
+@media (max-width: 860px) {
+    .legal-summary, .legal-grid { grid-template-columns: 1fr; }
+    .legal-toc { position: static; max-height: none; }
+}

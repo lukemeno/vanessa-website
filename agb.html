@@ -7,251 +7,14 @@
     <meta name="robots" content="index,follow">
     <link rel="canonical" href="https://events-altehettnerfabrik.de/agb.html">
     <title>AGB und Hausordnung | Alte Hettner Fabrik</title>
-    <link rel="stylesheet" href="styles.css">
-    <style>
-        body.legal-body {
-            font-size: 18px;
-            background: linear-gradient(180deg, rgba(229, 215, 196, 0.88) 0%, rgba(255, 255, 255, 1) 18%, rgba(248, 248, 248, 1) 100%);
-            color: var(--color-text-dark);
-        }
-
-        .legal-shell {
-            max-width: 1180px;
-            margin: 0 auto;
-            padding: 48px 24px 72px;
-        }
-
-        .legal-back-link {
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            margin-bottom: 24px;
-            font-family: var(--font-sans);
-            font-size: 0.85rem;
-            letter-spacing: 0.08em;
-            text-transform: uppercase;
-            color: var(--color-kombu-green);
-        }
-
-        .legal-back-link:hover {
-            color: var(--color-cafe-noir);
-        }
-
-        .legal-hero,
-        .legal-card {
-            background: rgba(255, 255, 255, 0.88);
-            border: 1px solid rgba(76, 61, 25, 0.12);
-            border-radius: 24px;
-            box-shadow: 0 18px 55px rgba(76, 61, 25, 0.08);
-            backdrop-filter: blur(12px);
-        }
-
-        .legal-hero {
-            padding: 42px;
-            margin-bottom: 28px;
-        }
-
-        .legal-eyebrow {
-            margin-bottom: 10px;
-            font-family: var(--font-sans);
-            font-size: 0.85rem;
-            letter-spacing: 0.18em;
-            text-transform: uppercase;
-            color: var(--color-moss-green);
-        }
-
-        .legal-hero h1 {
-            margin-bottom: 14px;
-            font-size: clamp(2.8rem, 4.5vw, 4.4rem);
-            line-height: 1;
-            color: var(--color-cafe-noir);
-        }
-
-        .legal-lead {
-            max-width: 760px;
-            margin-bottom: 0;
-            font-size: 1.1rem;
-            line-height: 1.75;
-        }
-
-        .legal-summary {
-            display: grid;
-            grid-template-columns: repeat(2, minmax(0, 1fr));
-            gap: 20px;
-            margin-top: 28px;
-        }
-
-        .legal-summary-item {
-            padding: 20px 22px;
-            border-radius: 18px;
-            background: rgba(207, 187, 153, 0.18);
-            border: 1px solid rgba(136, 144, 99, 0.2);
-        }
-
-        .legal-summary-item h2 {
-            margin-bottom: 10px;
-            font-family: var(--font-sans);
-            font-size: 0.9rem;
-            font-weight: 600;
-            letter-spacing: 0.08em;
-            text-transform: uppercase;
-            color: var(--color-kombu-green);
-        }
-
-        .legal-summary-item p:last-child,
-        .legal-note p:last-child,
-        .legal-section p:last-child {
-            margin-bottom: 0;
-        }
-
-        .legal-note {
-            padding: 24px 26px;
-            margin-bottom: 28px;
-        }
-
-        .legal-note h2 {
-            font-size: 2rem;
-            color: var(--color-cafe-noir);
-        }
-
-        .legal-grid {
-            display: grid;
-            grid-template-columns: minmax(240px, 300px) minmax(0, 1fr);
-            gap: 28px;
-            align-items: start;
-        }
-
-        .legal-toc {
-            position: sticky;
-            top: 24px;
-            padding: 26px 24px;
-        }
-
-        .legal-toc h2 {
-            margin-bottom: 14px;
-            font-size: 2rem;
-            color: var(--color-cafe-noir);
-        }
-
-        .legal-toc ul {
-            display: grid;
-            gap: 10px;
-        }
-
-        .legal-toc a {
-            display: block;
-            padding: 10px 12px;
-            border-radius: 12px;
-            font-family: var(--font-sans);
-            font-size: 0.9rem;
-            line-height: 1.4;
-            color: var(--color-kombu-green);
-            background: rgba(229, 215, 196, 0.34);
-        }
-
-        .legal-toc a:hover {
-            color: var(--color-white);
-            background: var(--color-kombu-green);
-        }
-
-        .legal-content {
-            padding: 32px;
-        }
-
-        .legal-section + .legal-section {
-            margin-top: 36px;
-            padding-top: 32px;
-            border-top: 1px solid rgba(76, 61, 25, 0.12);
-        }
-
-        .legal-section h2 {
-            margin-bottom: 12px;
-            font-size: clamp(2rem, 3.2vw, 2.75rem);
-            color: var(--color-cafe-noir);
-        }
-
-        .legal-section h3 {
-            margin-top: 18px;
-            margin-bottom: 10px;
-            font-family: var(--font-sans);
-            font-size: 1rem;
-            font-weight: 600;
-            letter-spacing: 0.06em;
-            text-transform: uppercase;
-            color: var(--color-kombu-green);
-        }
-
-        .legal-section p {
-            font-size: 1rem;
-            line-height: 1.8;
-        }
-
-        .legal-list {
-            padding-left: 24px;
-            margin: 12px 0 16px;
-            list-style: disc;
-        }
-
-        .legal-list li {
-            margin-bottom: 10px;
-            line-height: 1.75;
-        }
-
-        .legal-sublist {
-            margin-top: 12px;
-        }
-
-        .legal-footnote {
-            margin-top: 40px;
-            padding-top: 18px;
-            border-top: 1px solid rgba(76, 61, 25, 0.12);
-            font-size: 0.92rem;
-            color: rgba(26, 26, 26, 0.8);
-        }
-
-        .legal-footer {
-            margin-top: 40px;
-            text-align: center;
-            font-family: var(--font-sans);
-            font-size: 0.88rem;
-            letter-spacing: 0.06em;
-            text-transform: uppercase;
-            color: var(--color-kombu-green);
-        }
-
-        @media (max-width: 992px) {
-            .legal-grid {
-                grid-template-columns: 1fr;
-            }
-
-            .legal-toc {
-                position: static;
-            }
-        }
-
-        @media (max-width: 768px) {
-            body.legal-body {
-                font-size: 17px;
-            }
-
-            .legal-shell {
-                padding: 28px 18px 56px;
-            }
-
-            .legal-hero,
-            .legal-note,
-            .legal-content,
-            .legal-toc {
-                padding: 24px 20px;
-            }
-
-            .legal-summary {
-                grid-template-columns: 1fr;
-            }
-        }
-    </style>
+    <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="styles.css?v=20261104-d">
 </head>
-<body class="legal-body">
+<body class="recht">
+    <header class="kopf ist-gescrollt">
+        <a class="kopf-marke" href="index.html" aria-label="Alte Hettner Fabrik, zur Startseite">Alte Hettner Fabrik</a>
+        <a class="knopf kopf-anfrage" href="index.html#anfrage">Anfrage<span class="lang"> stellen</span></a>
+    </header>
     <main class="legal-shell">
         <a class="legal-back-link" href="index.html">← Zurück zur Startseite</a>
 
@@ -487,5 +250,13 @@
 
         <p class="legal-footer">Alte Hettner Fabrik · Rechtstexte</p>
     </main>
+    <footer class="abspann recht-abspann">
+        <nav class="abspann-nav" aria-label="Rechtliches">
+            <a href="impressum.html">Impressum</a>
+            <a href="datenschutz.html">Datenschutz</a>
+            <a href="agb.html">AGB</a>
+        </nav>
+        <p class="abspann-copy">© 2026 Eventlocation Alte Hettner Fabrik</p>
+    </footer>
 </body>
 </html>

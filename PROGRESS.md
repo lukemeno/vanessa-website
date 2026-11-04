@@ -19,8 +19,9 @@
 
 - Leistungen als vier Vollbild-Szenen (04.11.2026): CSS-only mit `position: sticky`, jede Szene gleitet über die vorige. Auf dem Handy und bei reduzierter Bewegung ohne Stapeleffekt. Der alte Bildwechsel per `data-bild` ist entfernt. Bildausschnitte so gewählt, dass weder die Person in gallery-11 noch die Tischnummern auf breiten Bildschirmen zu sehen sind. Noch nicht committet.
 
+- Unterseiten (Impressum, Datenschutz, AGB) im Design von Variante B (04.11.2026): gemeinsamer Stil in `styles.css`, Kopf- und Fußzeile, Texte maschinell als unverändert geprüft. Noch nicht committet.
+
 ## Offen
-- Unterseiten (Impressum, Datenschutz, AGB) haben noch das alte helle Design.
 - Eckdaten-Block: wartet auf bestätigte Zahlen von Vanessa (Gästezahl, Fläche, Parken, Übernachtung, Außenfläche, Preis ja/nein). Danach `llms.txt` und Schema angleichen.
 - Sitzplan-Foto gallery-13: nicht mehr sichtbar, die Datei liegt aber weiter im öffentlichen Repo, auch in der Historie. Repo privat stellen oder Freigabe holen.
 - Foto gallery-15 im Filmstreifen zeigt persönliche Daten eines Paares (Verliebt, Verlobt, Verheiratet mit Datum): freigeben oder tauschen.
