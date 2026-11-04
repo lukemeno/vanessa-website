@@ -61,26 +61,6 @@ document.addEventListener('DOMContentLoaded', () => {
         stationen.forEach((s) => io.observe(s));
     }
 
-    /* Leistungen: Bild wechselt mit dem Eintrag, auf den man zeigt oder der in Lesehöhe steht */
-    const leistungen = document.querySelectorAll('.leistung[data-bild]');
-    const leistungsBilder = document.querySelectorAll('.leistungen-bild img[data-bild]');
-    if (leistungen.length && leistungsBilder.length) {
-        const aktiviere = (nr) => {
-            leistungen.forEach((l) => l.classList.toggle('ist-aktiv', l.dataset.bild === nr));
-            leistungsBilder.forEach((b) => b.classList.toggle('ist-aktiv', b.dataset.bild === nr));
-        };
-        leistungen.forEach((l) => {
-            l.addEventListener('mouseenter', () => aktiviere(l.dataset.bild));
-            l.addEventListener('focus', () => aktiviere(l.dataset.bild));
-        });
-        if ('IntersectionObserver' in window) {
-            const io = new IntersectionObserver((eintraege) => {
-                eintraege.forEach((e) => { if (e.isIntersecting) aktiviere(e.target.dataset.bild); });
-            }, { rootMargin: '-45% 0px -45% 0px' });
-            leistungen.forEach((l) => io.observe(l));
-        }
-    }
-
     /* Szenen, die am Scrollfortschritt hängen (Variante B/C):
        jedes [data-szene] bekommt --p von 0 bis 1, während es durch den Viewport läuft. */
     const szenen = document.querySelectorAll('[data-szene]');

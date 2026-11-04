@@ -257,22 +257,26 @@ html:not(.js) .streifen-band { transform: none; width: auto; overflow-x: auto; }
 }
 
 /* ---------- Leistungen ---------- */
-.leistungen { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); background: var(--kombu-nacht); }
-.leistungen-bild { position: sticky; top: 0; height: 100svh; overflow: hidden; }
-.leistungen-bild img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; filter: var(--licht); opacity: 0; transform: scale(1.06); transition: opacity .9s var(--ease), transform 1.4s var(--ease); }
-.leistungen-bild img.ist-aktiv { opacity: 1; transform: none; }
-.leistungen-text { padding: var(--abstand) var(--rand); }
+.leistungen { background: var(--nacht); }
+.leistungen-kopf { padding: var(--abstand) var(--rand) clamp(56px, 8vw, 104px); }
 .leistungen-lead { font: 400 clamp(1.25rem, 1.6vw, 1.5rem)/1.4 var(--schrift-serif); color: var(--bone-leise); margin-top: 20px; max-width: 32ch; }
-.leistungen-liste { list-style: none; margin: clamp(56px, 8vw, 104px) 0 0; padding: 0; }
-.leistung { padding: 8vh 0; border-top: 1px solid rgba(229,215,196,.14); outline: none; }
-.leistung h3 { font-size: clamp(2.1rem, 3.4vw, 3.4rem); color: var(--bone-leise); transition: color .5s var(--ease); }
-.leistung p { margin-top: 14px; max-width: 44ch; color: var(--bone-leise); }
-.leistung.ist-aktiv h3, .leistung:focus-visible h3 { color: var(--bone); }
+.szenen { list-style: none; margin: 0; padding: 0; }
+.szene { position: sticky; top: 0; height: 100svh; overflow: clip; display: flex; align-items: flex-end; padding: 0 var(--rand) clamp(56px, 10vh, 112px); background: var(--nacht); }
+.szene-bild { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; filter: var(--licht); }
+.szene::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, rgba(20,17,11,.9), rgba(20,17,11,.35) 45%, transparent 70%), linear-gradient(to right, rgba(20,17,11,.6), transparent 65%); }
+.szene-2 .szene-bild { transform: scale(1.3); transform-origin: 100% 100%; }
+.szene-3 .szene-bild { object-position: 50% 20%; }
+.szene-4 .szene-bild { object-position: 50% 30%; }
+.szene-text { position: relative; z-index: 1; max-width: 46ch; }
+.szene h3 { font-size: clamp(3rem, 6.4vw, 6.5rem); line-height: 1; color: var(--bone); text-shadow: 0 4px 30px rgba(0,0,0,.5); }
+.szene p { margin-top: 20px; color: var(--bone); font-weight: 400; }
+@media (prefers-reduced-motion: reduce) { .szene { position: relative; } }
 @media (max-width: 860px) {
-    .leistungen { grid-template-columns: 1fr; }
-    .leistungen-bild { position: relative; height: 56vh; }
-    .leistung { padding: 36px 0; }
-    .leistung h3 { color: var(--bone); }
+    .szene { position: relative; height: auto; display: block; padding: 0; }
+    .szene::after { display: none; }
+    .szene-bild { position: relative; height: auto; aspect-ratio: 4 / 5; }
+    .szene-text { padding: 24px var(--rand) clamp(48px, 12vw, 72px); }
+    .szene h3 { font-size: clamp(2.4rem, 10vw, 3.6rem); text-shadow: none; }
 }
 
 /* ---------- Vanessa ---------- */
@@ -355,7 +359,7 @@ input[type="date"] { color-scheme: dark; }
 /* ---------- Auftritt ---------- */
 .js .zeigen { opacity: 0; transform: translateY(32px); filter: blur(6px); transition: opacity 1s var(--ease), transform 1.2s var(--ease), filter 1s var(--ease); }
 .js .zeigen.ist-da { opacity: 1; transform: none; filter: none; }
-@media (prefers-reduced-motion: reduce) { .js .zeigen { opacity: 1; transform: none; filter: none; transition: none; } .leistungen-bild img { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .js .zeigen { opacity: 1; transform: none; filter: none; transition: none; } }
 
 @media (max-width: 480px) { .kopf-anfrage .lang { display: none; } .kopf-marke { font-size: 1.3rem; } }
 @media (max-width: 860px) { .vanessa-bild img { object-position: 50% 8%; } }

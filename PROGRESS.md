@@ -17,6 +17,8 @@
 
 - Variante B eingebaut (04.11.2026): Hero-Button, SEO-Kopf und Schema, sechs sichtbare FAQ, Telefonnummer, Instagram im Filmstreifen, abgesicherte Anmeldeseite im Design von B. Instagram-E2E 37/37, design-gates ohne offene Pflicht-Gates (Ausnahme Honeypot `#website`). Belege: `.playwright-mcp/e2e/variante-b-final/`.
 
+- Leistungen als vier Vollbild-Szenen (04.11.2026): CSS-only mit `position: sticky`, jede Szene gleitet über die vorige. Auf dem Handy und bei reduzierter Bewegung ohne Stapeleffekt. Der alte Bildwechsel per `data-bild` ist entfernt. Bildausschnitte so gewählt, dass weder die Person in gallery-11 noch die Tischnummern auf breiten Bildschirmen zu sehen sind. Noch nicht committet.
+
 ## Offen
 - Unterseiten (Impressum, Datenschutz, AGB) haben noch das alte helle Design.
 - Eckdaten-Block: wartet auf bestätigte Zahlen von Vanessa (Gästezahl, Fläche, Parken, Übernachtung, Außenfläche, Preis ja/nein). Danach `llms.txt` und Schema angleichen.
