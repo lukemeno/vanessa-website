@@ -58,3 +58,7 @@ Nach dem Upload sollten die Berechtigungen sein:
 ## Troubleshooting
 
 Falls etwas nicht funktioniert, siehe `DEPLOYMENT_GUIDE.md` für detaillierte Anleitung.
+
+## Instagram-Anbindung
+
+Zusätzlich `instagram.php` hochladen. Die ausgefüllte Instagram-Konfiguration und der Token-Ordner müssen außerhalb des öffentlichen Website-Ordners liegen; sie erhalten restriktivere Rechte als normale Website-Dateien. Siehe [INSTAGRAM_SETUP.md](INSTAGRAM_SETUP.md) für Meta-App, Rücksprungadresse, Freigabe und Cron-Aufruf.

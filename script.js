@@ -95,6 +95,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 const p = Math.min(1, Math.max(0, -r.top / strecke));
                 s.style.setProperty('--p', p.toFixed(4));
                 s.classList.toggle('ist-ende', p > 0.8);
+                s.classList.toggle('ist-titel-weg', p >= 0.2);
             });
         };
         const plane = () => { if (!geplant) { geplant = true; requestAnimationFrame(rechne); } };
@@ -103,6 +104,109 @@ document.addEventListener('DOMContentLoaded', () => {
             window.addEventListener('scroll', plane, { passive: true });
             window.addEventListener('resize', plane);
         }
+    }
+
+    /* Filmstreifen: ein verbundener Instagram-Feed ersetzt die eigenen Fotos.
+       Bei Fehler oder leerem Feed bleiben die Fotos aus dem HTML stehen. */
+    const streifen = document.querySelector('.streifen');
+    const band = document.querySelector('.streifen-band');
+    if (streifen && band) {
+        const profil = document.getElementById('ig-profile');
+        const setzeAnzahl = () => {
+            streifen.style.setProperty('--n', band.children.length);
+            window.dispatchEvent(new Event('resize'));
+        };
+        const istBeitrag = (wert) => {
+            try {
+                const url = new URL(wert);
+                return url.protocol === 'https:' && ['instagram.com', 'www.instagram.com'].includes(url.hostname);
+            } catch { return false; }
+        };
+        const istBild = (wert) => {
+            try {
+                const url = new URL(wert, location.href);
+                return url.origin === location.origin && url.pathname.endsWith('/instagram.php')
+                    && url.searchParams.get('action') === 'image';
+            } catch { return false; }
+        };
+        const kachel = (eintrag) => {
+            const text = eintrag.caption || '';
+            const li = document.createElement('li');
+            const link = document.createElement('a');
+            link.className = 'streifen-link';
+            link.href = eintrag.permalink;
+            link.target = '_blank';
+            link.rel = 'noopener noreferrer';
+            link.setAttribute('aria-label', text ? `Auf Instagram ansehen: ${text.slice(0, 160)}` : 'Beitrag auf Instagram ansehen');
+            const figur = document.createElement('figure');
+            const bild = document.createElement('img');
+            bild.src = eintrag.src;
+            bild.alt = text.slice(0, 240) || 'Einblick in die Alte Hettner Fabrik';
+            bild.loading = 'lazy';
+            bild.decoding = 'async';
+            bild.addEventListener('error', () => { li.remove(); setzeAnzahl(); }, { once: true });
+            figur.appendChild(bild);
+            if (eintrag.type === 'VIDEO' || eintrag.type === 'CAROUSEL_ALBUM') {
+                const marke = document.createElement('span');
+                marke.className = 'streifen-marke';
+                marke.textContent = eintrag.type === 'VIDEO' ? 'Reel ↗' : 'Mehrere Bilder ↗';
+                figur.appendChild(marke);
+            }
+            const zeile = text.split('\n')[0].trim().slice(0, 90);
+            if (zeile) {
+                const unterschrift = document.createElement('figcaption');
+                unterschrift.textContent = zeile;
+                figur.appendChild(unterschrift);
+            }
+            link.appendChild(figur);
+            li.appendChild(link);
+            return li;
+        };
+        const ladeFeed = async () => {
+            band.setAttribute('aria-busy', 'true');
+            try {
+                const antwort = await fetch('instagram.php?action=feed', { headers: { Accept: 'application/json' } });
+                if (!antwort.ok) throw new Error('Feed nicht erreichbar');
+                const feed = await antwort.json();
+                const eintraege = Array.isArray(feed.items) ? feed.items.filter((e) => e
+                    && typeof e.src === 'string' && istBild(e.src)
+                    && typeof e.permalink === 'string' && istBeitrag(e.permalink)
+                    && (e.caption === undefined || typeof e.caption === 'string')) : [];
+                if (profil && feed.username && /^[a-zA-Z0-9_.]{1,30}$/.test(feed.username)) {
+                    profil.href = `https://www.instagram.com/${feed.username}/`;
+                    profil.textContent = `@${feed.username} ↗`;
+                    profil.hidden = false;
+                }
+                if (!eintraege.length) return;
+                band.replaceChildren(...eintraege.slice(0, 12).map(kachel));
+                setzeAnzahl();
+            } catch {
+                // eigene Fotos bleiben sichtbar
+            } finally {
+                band.setAttribute('aria-busy', 'false');
+            }
+        };
+        if ('IntersectionObserver' in window) {
+            const io = new IntersectionObserver((eintraege) => {
+                if (!eintraege.some((e) => e.isIntersecting)) return;
+                io.disconnect();
+                ladeFeed();
+            }, { rootMargin: '600px' });
+            io.observe(streifen);
+        } else {
+            ladeFeed();
+        }
+
+        /* Das Band hängt am Scrollen: per Tastatur angesteuerte Beiträge dorthin scrollen */
+        band.addEventListener('focusin', (e) => {
+            if (ruhig) return;
+            const kacheln = [...band.children];
+            const nr = kacheln.indexOf(e.target.closest('li'));
+            const strecke = streifen.offsetHeight - window.innerHeight;
+            requestAnimationFrame(() => {
+                window.scrollTo({ top: streifen.offsetTop + strecke * nr / Math.max(1, kacheln.length - 1), behavior: 'auto' });
+            });
+        });
     }
 
     /* Tag-und-Nacht-Übergang (Variante C): Seitengrund folgt dem Fortschritt durch [data-daemmerung] */

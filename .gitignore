@@ -17,3 +17,5 @@ private/
 # Seite vor dem ersten Cron-Lauf keinen 404 in der Konsole erzeugt.
 assets/instagram/*
 !assets/instagram/feed.json
+
+instagram-config.php

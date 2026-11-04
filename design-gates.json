@@ -1,0 +1,31 @@
+{
+  "baseUrl": "http://127.0.0.1:18471",
+  "pages": [
+    "/index.html",
+    "/instagram.php?action=connect",
+    "/impressum.html",
+    "/datenschutz.html",
+    "/agb.html"
+  ],
+  "flows": [
+    {
+      "type": "visible",
+      "name": "Filmstreifen zeigt Bilder",
+      "page": "/index.html",
+      "expect": ".streifen-band img"
+    },
+    {
+      "type": "visible",
+      "name": "Besichtigung anfragen ist sofort da",
+      "page": "/index.html",
+      "expect": ".vorspann-knopf"
+    }
+  ],
+  "exceptions": [
+    {
+      "gate": "P1",
+      "selector": "#website",
+      "reason": "Honeypot-Feld gegen Spam: liegt außerhalb des Bildschirms, tabindex=-1 und aria-hidden, echte Besucher erreichen es nicht."
+    }
+  ]
+}

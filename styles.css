@@ -182,7 +182,9 @@ html { scrollbar-color: #3a3322 var(--nacht); }
 .vorspann-titel { position: absolute; inset: 0; display: grid; place-content: center; text-align: center; padding: 0 var(--rand);
     opacity: clamp(0, calc((.2 - var(--p)) / .14), 1); transform: translateY(calc(var(--p) * -120px)); }
 .vorspann h1 { font: 400 clamp(4.2rem, 13vw, 13rem)/.9 var(--schrift-marke); color: var(--bone); text-shadow: 0 10px 40px rgba(0,0,0,.35); }
-.vorspann-zeile { margin-top: 26px; font: 400 clamp(1.25rem, 2vw, 1.9rem)/1.3 var(--schrift-serif); color: var(--bone); letter-spacing: .01em; }
+.vorspann-zeile { display: block; margin-top: 26px; font: 400 clamp(1.25rem, 2vw, 1.9rem)/1.3 var(--schrift-serif); color: var(--bone); letter-spacing: .01em; text-shadow: none; }
+.vorspann-knopf { justify-self: center; margin-top: 34px; }
+.js .vorspann.ist-titel-weg .vorspann-knopf, .js .vorspann:not(.ist-ende) .vorspann-ende .knopf { visibility: hidden; }
 .vorspann-zwischen { position: absolute; left: 50%; bottom: 18vh; width: min(90vw, 30ch); translate: -50% 0; text-align: center;
     font: 400 clamp(1.7rem, 3.4vw, 3.2rem)/1.15 var(--schrift-serif); color: var(--bone); text-shadow: 0 4px 30px rgba(0,0,0,.5); }
 .vz1 { opacity: min(clamp(0, calc((var(--p) - .2) / .08), 1), clamp(0, calc((.42 - var(--p)) / .06), 1)); }
@@ -203,21 +205,29 @@ html { scrollbar-color: #3a3322 var(--nacht); }
     .vb2, .vb3, .vorspann-zwischen, .vorspann-hinweis { display: none; }
     .vb1, .vorspann-titel { opacity: 1; transform: none; }
     .vorspann-ende { opacity: 1; pointer-events: auto; bottom: 10vh; }
+    .js .vorspann.ist-titel-weg .vorspann-knopf { visibility: visible; }
+    .vorspann-ende .knopf { display: none; }
 }
 html:not(.js) .vorspann { height: auto; }
 html:not(.js) .vorspann-ende { opacity: 1; pointer-events: auto; }
+html:not(.js) .vorspann-ende .knopf { display: none; }
 
 /* ---------- Filmstreifen ---------- */
-.streifen { --p: 0; --n: 7; --w: 56vw; --g: 3vw; --bandbreite: calc(var(--n) * var(--w) + (var(--n) - 1) * var(--g) + 2 * var(--rand)); height: 360vh; position: relative; }
-.streifen-buehne { position: sticky; top: 0; height: 100svh; overflow: hidden; display: flex; flex-direction: column; justify-content: center; gap: 5vh; padding-top: 64px; }
-.streifen h2 { padding: 0 var(--rand); }
+.streifen { --p: 0; --n: 7; --w: 56vw; --g: 3vw; --bandbreite: calc(var(--n) * var(--w) + (var(--n) - 1) * var(--g) + 2 * var(--rand)); height: max(160vh, calc(var(--n) * 360vh / 7)); position: relative; }
+.streifen-buehne { position: sticky; top: 0; height: 100svh; overflow: clip; display: flex; flex-direction: column; justify-content: center; gap: 5vh; padding-top: 64px; }
+.streifen-kopf { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 8px 32px; padding: 0 var(--rand); }
+.streifen-profil { font-size: .9375rem; letter-spacing: .04em; color: var(--bone-leise); padding: 10px 0; }
+.streifen-profil:hover { color: var(--bone); }
 .streifen-band { list-style: none; margin: 0; padding: 0 var(--rand); display: flex; gap: var(--g); width: max-content;
-    transform: translateX(calc(var(--p) * -1 * (var(--bandbreite) - 100vw))); will-change: transform; }
+    transform: translateX(calc(var(--p) * -1 * max(0px, calc(var(--bandbreite) - 100vw)))); will-change: transform; }
 .streifen-band li { width: var(--w); flex: none; }
-.streifen-band figure { margin: 0; }
-.streifen-band img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; filter: var(--licht); }
+.streifen-band figure { margin: 0; position: relative; }
+.streifen-band img { width: 100%; max-height: 58svh; aspect-ratio: 16 / 9; object-fit: cover; filter: var(--licht); }
 .streifen-band figcaption { margin-top: 14px; font: 400 1.25rem/1.3 var(--schrift-serif); color: var(--bone-leise); }
-@media (max-width: 760px) { .streifen { --w: 80vw; --g: 4vw; height: 440vh; } .streifen-band img { aspect-ratio: 4 / 5; } }
+.streifen-link { display: block; color: inherit; text-decoration: none; }
+.streifen-link figcaption { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.streifen-marke { position: absolute; top: 14px; right: 14px; padding: 4px 12px; border-radius: 999px; background: color-mix(in srgb, var(--nacht) 72%, transparent); color: var(--bone); font-size: .75rem; letter-spacing: .08em; }
+@media (max-width: 760px) { .streifen { --w: 80vw; --g: 4vw; height: max(160vh, calc(var(--n) * 440vh / 7)); } .streifen-band img { aspect-ratio: 4 / 5; } }
 @media (prefers-reduced-motion: reduce) {
     .streifen { height: auto; padding: var(--abstand) 0; }
     .streifen-buehne { position: static; height: auto; overflow: visible; }
@@ -350,3 +360,8 @@ input[type="date"] { color-scheme: dark; }
 @media (max-width: 480px) { .kopf-anfrage .lang { display: none; } .kopf-marke { font-size: 1.3rem; } }
 @media (max-width: 860px) { .vanessa-bild img { object-position: 50% 8%; } }
 .kopf-anfrage .lang { white-space: pre; }
+
+/* ---------- Instagram verbinden (instagram.php) ---------- */
+.ig-connect { display: grid; gap: 22px; max-width: 36rem; margin: 0 auto; padding: clamp(72px, 14vh, 160px) var(--rand); }
+.ig-connect h1 { font: 400 clamp(2.4rem, 6vw, 3.6rem)/1.05 var(--schrift-serif); }
+.ig-connect-marke { font: 400 1.75rem/1 var(--schrift-marke); color: var(--tan); }
