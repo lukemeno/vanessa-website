@@ -21,13 +21,14 @@
 
 - Unterseiten (Impressum, Datenschutz, AGB) im Design von Variante B (04.11.2026): gemeinsamer Stil in `styles.css`, Kopf- und Fußzeile, Texte maschinell als unverändert geprüft. Noch nicht committet.
 
+- Datenschutz (09.11.2026): Absatz zu Schriftarten korrigiert, die Schriften liegen auf dem eigenen Server.
+
 ## Offen
 - Eckdaten-Block: wartet auf bestätigte Zahlen von Vanessa (Gästezahl, Fläche, Parken, Übernachtung, Außenfläche, Preis ja/nein). Danach `llms.txt` und Schema angleichen.
 - Sitzplan-Foto gallery-13: nicht mehr sichtbar, die Datei liegt aber weiter im öffentlichen Repo, auch in der Historie. Repo privat stellen oder Freigabe holen.
 - Foto gallery-15 im Filmstreifen zeigt persönliche Daten eines Paares (Verliebt, Verlobt, Verheiratet mit Datum): freigeben oder tauschen.
 - Instagram vor dem Livegang: echte Verbindung auf dem Webspace testen, Meta-Nutzungsbedingungen zum Speichern der Bilder prüfen.
-- `datenschutz.html` nennt „Systemschriftarten“, die Seite hostet aber eigene Schriften.
-- `design-gates`-Lauf steht aus.
+- Datenschutz beim Verbinden des Instagram-Feeds ergänzen: Absatz zu Instagram-Links und zum serverseitigen Abruf der Beiträge (Entwurf im Chat vom 09.11.2026, rechtlich noch prüfen lassen).
 - Prüfen, ob `instagram.php` schon auf dem Server liegt; falls ja, bis zum Upload dieser Korrektur offline nehmen.
 
 ## Nächster Schritt
